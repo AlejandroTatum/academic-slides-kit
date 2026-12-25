@@ -65,6 +65,7 @@ execute:
 
 website:
   title: Academic Slides Kit
+  favicon: docs/portal/favicon.svg
   page-navigation: true
   search: true
   sidebar:

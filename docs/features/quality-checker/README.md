@@ -75,7 +75,7 @@ Detalles que cambian el resultado:
 - **El PDF**: solo mira el HTML.
 - **Tamaños que no están en `px` o `pt`**, ni los de clases consideradas secundarias, como `.kicker` o `.note` (`CHROME_CLASSES`).
 - **Hojas de estilo remotas de otros hosts**: `local_sheets` las saltea sin avisar. Solo se detectan los hosts de `REMOTE_HOSTS`.
-- **Un `data-mode` ausente o distinto de `--mode`**: el script de `--dom` elige qué medir según el atributo `data-mode` del HTML. Un mazo sin `data-mode="deck"` puede dar `overflow: pass` sin que se mida ninguna diapositiva.
+- **Un `data-mode` ausente o distinto de `--mode`**: mide según `--mode` y no avisa de la diferencia.
 
 Los límites aceptados del control de colisiones están en [flujos](flows.md#límites-aceptados).
 

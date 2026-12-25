@@ -391,7 +391,7 @@ def anchor_lines(doc: Collected) -> list[str]:
     return sorted(set(missing)) or ["anchors: pass"]
 
 
-def dom_overflow(html_path: Path) -> list[str]:
+def dom_overflow(html_path: Path, mode: str) -> list[str]:
     # Measure the settled layout: entrance animations (assets/anim, per-theme --motion) would otherwise be
     # caught mid-flight at load and report slides that never overflow once they finish.
     script = """
@@ -464,7 +464,7 @@ function collisions() {
 }
 // assets/fit/fit.js resizes the content after load and the fonts; its listener runs first, so this waits for the same promise.
 addEventListener('load', () => document.fonts.ready.then(() => {
-  const mode = document.documentElement.dataset.mode || '';
+  const mode = '__MODE__'; // --mode decides, not the data-mode of the HTML, which may be missing
   const rootSel = mode === 'deck' ? '.slide' : '.page';
   const issues = [];
   const label = mode === 'deck' ? 'slide' : 'page';
@@ -489,7 +489,7 @@ addEventListener('load', () => document.fonts.ready.then(() => {
   document.body.appendChild(pre);
 }));
 </script>
-"""
+""".replace("__MODE__", mode)
     text = html_path.read_text(encoding="utf-8")
     # The copy lives in a temp dir; <base> keeps relative stylesheets, fonts and images resolving.
     base = f'<base href="{html_path.resolve().parent.as_uri()}/">'
@@ -602,7 +602,7 @@ def main(argv: list[str] | None = None) -> int:
         lines.extend(warning_lines(html))
     if args.dom:
         lines.append(f"overflow: scope: {DOM_SCOPE}")
-        lines.extend(dom_overflow(html_path))
+        lines.extend(dom_overflow(html_path, args.mode))
     else:
         lines.append("overflow: skipped")
     sys.stdout.write("\n".join(lines) + "\n")

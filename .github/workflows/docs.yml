@@ -52,7 +52,7 @@ jobs:
 
           root = Path('_site')
           expected = {re.sub(r'\.(qmd|md)$', '.html', source) for source in sources} | {
-              'search.json', 'docs/portal/fonts.css',
+              'search.json', 'docs/portal/fonts.css', 'docs/portal/favicon.svg',
               'docs/guia/temas.png', 'docs/guia/recorrido.png', 'docs/guia/recorrido.en.png',
           }
           absent = sorted(name for name in expected if not (root / name).is_file())

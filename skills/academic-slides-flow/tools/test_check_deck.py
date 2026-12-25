@@ -486,6 +486,19 @@ html, body { font-size: 10.5pt; }"""
         self.assertTrue(same)
         self.assertIn("overflow: slide 1 P.wide exceeds page\n", proc.stdout)
 
+    def test_dom_measures_the_requested_mode_whatever_the_html_declares(self):
+        wide = '<div style="width: 9000px">x</div>'
+        deck_html = deck(f'<section class="slide"><p>Idea</p>{wide}</section>')
+        guide_html = GUIDE_OK.replace("<p>Texto.</p>", f"<p>Texto.</p>{wide}")
+        for mode, name, html in (("deck", "slide", deck_html), ("guide", "page", guide_html)):
+            other = "guide" if mode == "deck" else "deck"
+            for declared in ("", f' data-mode="{other}"', f' data-mode="{mode}"'):
+                with self.subTest(mode=mode, declared=declared):
+                    proc, same = run(html.replace(f' data-mode="{mode}"', declared), "--mode", mode, "--expect", "1", "--dom")
+                    self.assertEqual(proc.returncode, 1, proc.stdout)
+                    self.assertIn(f"overflow: {name} 1 DIV exceeds page\n", proc.stdout)
+                    self.assertTrue(same)
+
     def test_dom_overflow_passes_when_the_linked_stylesheet_fits(self):
         html = """<!DOCTYPE html><html data-mode="deck"><head>
 <link rel="stylesheet" href="themes/t.css">

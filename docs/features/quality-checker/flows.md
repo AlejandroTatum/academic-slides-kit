@@ -52,7 +52,7 @@ sequenceDiagram
 
 - **Copia con `<base>`**: el original no se toca. La etiqueta apunta a la carpeta del HTML para que sigan resolviendo las hojas, fuentes e imágenes relativas.
 - **Diseño estable**: los estilos inyectados desactivan animaciones y transiciones. El script espera `load` y `document.fonts.ready`, para medir después de que `fit.js` ajusta el contenido.
-- **Desborde**: compara cada elemento con su `.slide` si el HTML declara `data-mode="deck"`; si no, con su `.page`. Tolera 1 px.
+- **Desborde**: compara cada elemento con su `.slide` en modo deck o con su `.page` en modo guide. Decide `--mode`, aunque el HTML no declare `data-mode` o declare otro. Tolera 1 px.
 - **Colisiones**: solo en deck. Antes de medir muestra los pasos ocultos (`[data-step]`).
 - **Navegador**: usa el primero instalado en ese orden. Si no hay ninguno, intenta `brave` y termina en `overflow: error FileNotFoundError`.
 - **Tiempo**: los 4000 ms son tiempo virtual del navegador (`--virtual-time-budget`). Los 30 s son el límite real del proceso.
@@ -79,4 +79,3 @@ Los límites de las notas están en la [guía de expositores](../speaker-guide/R
 ## Preguntas abiertas
 
 - ¿Conviene probar `--dom` con Brave? Es el primer navegador de la lista y no se probó.
-- ¿Debería fallar `--dom` cuando `data-mode` no coincide con `--mode`? Hoy no se avisa.
