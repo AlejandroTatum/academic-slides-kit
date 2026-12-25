@@ -1,0 +1,36 @@
+---
+title: Quality
+---
+
+There are two looks. The automatic check finds mechanical errors; a person decides whether the slides explain something and look right.
+
+## What the checker covers
+
+| Check | Rule | Deck | Guide |
+|---|---|---|---|
+| Count | Matches the outline or `--expect` | Yes | Yes |
+| Internal links | Each one has its target | Yes | Yes |
+| Fonts | They are local files and they exist | Yes | Yes |
+| Body text | Smallest size | 28 px | 10.5 pt |
+| Density | Up to 3 items and 30 words per slide | Yes | No |
+| Overflow, with `--dom` | Nothing leaves the page | Yes | Yes |
+| Collisions, with `--dom` | Nothing covers the footer or leaves the frame of its figure | Yes | No |
+
+The `warn:` lines point at titles that state nothing, repeated components and too many dense slides. They do not make the check fail: fix each one or have a reason to leave it.
+
+The density is a starting point. If the content needs more, mark that slide with `data-dense`, which allows up to 60 words, or change the limit of the whole deck with `--max-items` and `--max-words`.
+
+## What to look at yourself
+
+The checker does not see other overlaps, or the composition, or whether the message is supported. Before the second approval the agent looks at every slide, at least 640 px wide, in the HTML and in the PDF; thumbnails alone are not enough. You can ask yourself:
+
+- **Does the title state something?** “A ready process waits for its turn on the CPU” says more than “States”.
+- **Which detail shows it?** If the figure would fit any subject, evidence is missing.
+- **Does the sequence repeat itself?** Three cards on every slide are tiring, even if the colours change.
+- **Can everything be read?** Look for cut text, content pushed into a corner and covered characters.
+
+::: {.callout-note}
+Exit code 0 means that the mechanical check passed, not that someone approved the deck.
+:::
+
+The complete list of rules and limits is in [Control de calidad](../../../docs/features/quality-checker/README.md) (in Spanish).

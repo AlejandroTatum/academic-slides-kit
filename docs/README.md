@@ -1,6 +1,6 @@
 # academic-slides-kit: documentación de arquitectura
 
-Este repositorio mantiene la skill `academic-slides-flow`, con la que un agente de código arma diapositivas universitarias y guías de estudio. Esta carpeta explica cómo está hecha y por qué. Para **usarla**, leé el [README](../README.md) (en inglés).
+Este repositorio mantiene la skill `academic-slides-flow`, con la que un agente de código arma diapositivas universitarias y guías de estudio. Esta carpeta explica cómo está hecha y por qué. Para **usarla**, la referencia completa es `AGENT_GUIDE.md`, en la raíz y en inglés. El kit público tiene además un sitio con páginas de uso en español e inglés, que también publica estos documentos.
 
 ## Por dónde empezar
 
@@ -34,10 +34,11 @@ Este repositorio mantiene la skill `academic-slides-flow`, con la que un agente 
 | [0010](adr/0010-guia-de-expositores-con-senales.md) | aceptado | La guía de expositores da señales, no un discurso |
 | [0011](adr/0011-choques-sin-excepcion-por-etiqueta.md) | aceptado | Choques con el marco sin excepción para etiquetas |
 | [0012](adr/0012-original-privado-y-kit-publico.md) | aceptado | Original privado y kit público |
+| [0013](adr/0013-dos-documentos-y-sitio-del-kit.md) | aceptado | Dos documentos en el original y un sitio bilingüe en el kit |
 
 ## Operación
 
-- [Despliegue](architecture/deployment.md): los dos destinos, la skill instalada y el kit público.
+- [Despliegue](architecture/deployment.md): la skill instalada, el kit público y su sitio.
 - [Publicar y volver atrás](operations/deploy-and-rollback.md): comandos y verificación.
 - [Catálogo de errores](operations/errors.md): mensajes, causas y códigos de salida.
 
@@ -46,5 +47,7 @@ Este repositorio mantiene la skill `academic-slides-flow`, con la que un agente 
 No hay documentos de API, autenticación, configuración ni estados: el proyecto no tiene servidor ni usuarios, y sus herramientas no definen entidades con ciclo de vida. La única variable de entorno es `REPORT_CONTENT_ROOT`, que solo usa `scripts/export_public.sh`.
 
 ## Cómo mantenerla al día
+
+Estos documentos se publican en el sitio del kit: enlazá solo a otros documentos de `docs/` y nombrá los demás archivos por su ruta, sin enlace.
 
 Cada documento lista el código que describe (`sources`) y el commit contra el que se revisó (`verified`). Usá `/skill:architecture-docs check` para ver qué quedó desactualizado y `/skill:architecture-docs update` para corregirlo. En el kit público, `verified` figura como `TBD`, porque ese commit pertenece a la historia del original.

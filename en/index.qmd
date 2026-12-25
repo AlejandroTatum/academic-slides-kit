@@ -1,0 +1,28 @@
+---
+title: Academic Slides Kit
+---
+
+Turns your material into a university presentation or a study guide. It works as a skill for a coding agent (Claude Code, Codex or Pi) and also by hand, from the terminal. The kit takes care of the layout, the timing and the mechanical checks; what the slides say, and whether they are ready to show, is up to you.
+
+![From the request to the delivery. In red, your part.](../docs/guia/recorrido.en.png){fig-alt="A path of six steps, from the request to the delivery, with two approvals by a person: the outline and the PDF."}
+
+## Where to start
+
+| If you want to… | Read… |
+|---|---|
+| Install it and see a deck in a few minutes | [First deck and installation](docs/portal/primer-mazo.qmd) |
+| Know what the agent will ask and what you approve | [Flow and approvals](docs/portal/flujo.qmd) |
+| Choose a theme or a component | [Themes and components](docs/portal/temas-y-componentes.qmd) |
+| Make a study, class or speaker guide | [Guides](docs/portal/guias.qmd) |
+| Sign your decks or keep the rules of your course | [Customise](docs/portal/personalizar.qmd) |
+| Look up a command | [Tools](docs/portal/herramientas.qmd) |
+| Understand a finding of the checker | [Quality](docs/portal/calidad.qmd) |
+| Propose a change | [Contributing](docs/portal/contribuir.qmd) |
+
+The architecture documents are [in Spanish only](../docs/README.md); the complete reference in English is `AGENT_GUIDE.md`, in the repository.
+
+## The twelve themes
+
+![A sample cover in each deck theme.](../docs/guia/temas.png){fig-alt="Twelve sample covers, one for each deck theme, with the name of the theme below."}
+
+When each one fits: [Themes and components](docs/portal/temas-y-componentes.qmd).

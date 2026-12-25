@@ -4,13 +4,14 @@ owner: academic-slides-kit contributors
 sources:
   - scripts/sync_skills.sh
   - scripts/export_public.sh
+  - public/**
 verified: TBD
 status: current
 ---
 
 # Publicar y volver atrás
 
-El panorama de los dos destinos está en [despliegue](../architecture/deployment.md).
+El panorama de los destinos está en [despliegue](../architecture/deployment.md).
 
 ## Publicar la skill
 
@@ -55,6 +56,8 @@ export REPORT_CONTENT_ROOT=<carpeta privada con institution/private-terms.txt>
 ./scripts/export_public.sh <carpeta-nueva> <commit>   # o un commit determinado
 ```
 
+Lo que solo tiene el kit (sus README, el sitio y el workflow) se edita en `public/`, no en el kit: la próxima exportación lo reemplaza. En los hallazgos, las rutas son las de la carpeta exportada: `./README.md` es `public/README.md`.
+
 La segunda lista de términos está en el original y no se exporta, así que el script no funciona dentro del kit: ahí se niega con código 2.
 
 Si informa datos privados, corregí cada ruta, hacé un commit y volvé a exportar. Antes de publicar, mirá los archivos binarios que lista y pedí una revisión independiente: el script solo conoce los términos de sus listas.
@@ -62,7 +65,9 @@ Si informa datos privados, corregí cada ruta, hacé un commit y volvé a export
 ## Verificar
 
 - **Skill:** volvé a correr `./scripts/sync_skills.sh`. Si los destinos están al día, no aparecen archivos debajo de cada ruta.
-- **Kit público:** corré las pruebas y el primer mazo del [README](../../README.md) dentro de la carpeta exportada.
+- **Kit público:** corré las pruebas y el primer mazo de su `README.md` dentro de la carpeta exportada.
+- **Sitio, antes de publicar:** en una copia de la carpeta exportada, `quarto render` termina sin avisos.
+- **Sitio, después de publicar:** el workflow `Docs` del kit termina bien. La primera vez hay que elegir GitHub Actions como fuente en la configuración de Pages.
 
 ## Volver atrás
 
@@ -73,6 +78,6 @@ git revert <commit>               # usá -m 1 si es un merge
 ./scripts/sync_skills.sh --apply  # vuelve a publicar la skill
 ```
 
-Para el kit, exportá de nuevo después del `git revert` y publicá el resultado como un commit nuevo. Eso corrige la versión actual, pero no borra lo ya publicado: por eso la revisión va antes.
+Para el kit, exportá de nuevo después del `git revert` y publicá el resultado como un commit nuevo; el sitio se actualiza con él. Eso corrige la versión actual, pero no borra lo ya publicado: por eso la revisión va antes.
 
 Los mazos ya entregados no cambian, porque cada entrega tiene su propia copia de los archivos.

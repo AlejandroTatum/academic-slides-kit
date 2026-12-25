@@ -11,7 +11,7 @@ status: current
 
 # Contexto del sistema
 
-`academic-slides-flow` es una skill para agentes de código: les da instrucciones, plantillas y herramientas para armar diapositivas universitarias (modo `deck`) y guías de estudio (modo `guide`). Este repositorio es su fuente de verdad. El uso paso a paso está en el [README](../../README.md).
+`academic-slides-flow` es una skill para agentes de código: les da instrucciones, plantillas y herramientas para armar diapositivas universitarias (modo `deck`) y guías de estudio (modo `guide`). Este repositorio es su fuente de verdad. El uso paso a paso está en `AGENT_GUIDE.md`, en la raíz del repositorio.
 
 ```mermaid
 flowchart LR
@@ -20,7 +20,7 @@ flowchart LR
     skill["<b>academic-slides-flow</b><br/>Instrucciones, plantillas y herramientas"]
     browser["Navegador Chromium<br/>(externo)"]
     npm["Registro npm<br/>(externo)"]
-    kit["academic-slides-kit<br/>(repositorio público)"]
+    kit["academic-slides-kit<br/>(repositorio público y sitio)"]
     user -->|"Pide un mazo o una guía"| agent
     agent -->|"Lee instrucciones y ejecuta tools/"| skill
     skill -->|"Imprime el PDF y mide el DOM"| browser
@@ -34,7 +34,7 @@ flowchart LR
 | Agente de código | Ejecuta la skill desde su copia instalada | Archivos en su directorio de skills | `scripts/sync_skills.sh:TARGETS` |
 | Navegador Chromium | Convierte HTML en PDF y mide desbordes | Línea de comandos, sin interfaz | `tools/render.sh`, `tools/check_deck.py:dom_overflow` |
 | Registro npm | Origen de KaTeX y Lucide | `npm pack`, solo al actualizar esos recursos | `scripts/vendor_katex.sh`, `scripts/vendor_icons.sh` |
-| `academic-slides-kit` | Versión pública, con historia propia | Exportación de un commit, a mano | `scripts/export_public.sh` |
+| `academic-slides-kit` | Versión pública, con historia propia y un sitio de documentación | Exportación de un commit, a mano | `scripts/export_public.sh` |
 
 ## Contenedores
 

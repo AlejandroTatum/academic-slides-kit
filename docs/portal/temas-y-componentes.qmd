@@ -1,0 +1,49 @@
+---
+title: Temas y componentes
+---
+
+## Elegir un tema
+
+Podés nombrar uno. Si no, el agente propone uno con un motivo y espera tu respuesta. Un tema es *probado* cuando ya se aprobó un mazo real que lo usa; los experimentales se avisan como tales.
+
+![Una portada de ejemplo en cada tema de mazo.](../guia/temas.png){fig-alt="Doce portadas de ejemplo, una por cada tema de mazo, con el nombre del tema debajo."}
+
+| Tema de mazo | Estado | Va bien con |
+|---|---|---|
+| `deportivo` | Probado | Energía y demostraciones en vivo |
+| `terminal` | Probado | Programación, comandos y redes |
+| `metro-deck` | Aspecto probado en guías, nuevo en mazos | Categorías por color |
+| `pizarra` | Experimental | Matemática, simulación y fórmulas |
+| `editorial` | Experimental | Teoría y lecturas |
+| `bauhaus` | Experimental | Aperturas fuertes y conceptos clave |
+| `cuaderno` | Experimental | Repasos e introducciones |
+| `pop` | Experimental | Actividades grupales y para despertar al aula |
+| `retro` | Experimental | Sistemas operativos e historia de la computación |
+| `plano-lavanda`, `plano-durazno`, `plano-menta` | Experimental | Diagramas y modelos de datos; una ficha técnica en tres paletas |
+
+Los temas de las guías son otros: están en [Guías](guias.qmd).
+
+## Elegir componentes
+
+Un componente es una diapositiva lista para adaptar: un proceso, un gráfico, una comparación, código anotado. Hay 54 archivos; el catálogo muestra 39 en cada uno de los doce temas. Abrilo en el navegador: `skills/academic-slides-flow/catalog/index.html`.
+
+![Nueve componentes en el tema `editorial`.](img/componentes.png){fig-alt="Nueve diapositivas de ejemplo: ciclo, código anotado, fórmula, barras, líneas, mensajes de TCP, caché, búsqueda binaria y dos cronogramas."}
+
+Elegí según lo que tenés que explicar:
+
+| Para… | Mirá… |
+|---|---|
+| Contrastar alternativas | `deck-compare`, `schedule-compare` |
+| Mostrar un proceso | `flow-steps`, `pipeline-flow`, `cycle-grid` |
+| Mostrar qué cambia en un mecanismo | `trace-steps`, `cache-route`, `binary-search` |
+| Comparar cantidades | `chart-bars`, `chart-line`, `chart-slope`, `chart-dumbbell` |
+| Explicar código o una fórmula | `deck-annotated-code`, `formula-hero`, `math-transform` |
+| Mostrar una evidencia | `evidence-frame`, `figure-full` |
+| Preguntarle a la clase | `question-hook`, `quiz-choice` |
+
+Cada color de acento representa una categoría, nunca un adorno. El detalle del contrato entre temas y componentes está en [Runtime del mazo](../features/deck-runtime/README.md), y el del catálogo, en [Biblioteca de componentes](../features/component-library/README.md).
+
+## Íconos y personajes
+
+- **Íconos.** Son de Lucide. Se buscan por significado y se pegan una sola vez después de `<body>`: ver [`icons.py`](herramientas.qmd#iconos).
+- **Personajes.** Pingo, Salchi, Capi y Lechu son originales del kit. Señalan algo, advierten, preguntan o definen; va uno de cuerpo entero por diapositiva, como máximo.

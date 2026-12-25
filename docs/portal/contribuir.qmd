@@ -1,0 +1,42 @@
+---
+title: Contribuir
+---
+
+Se aceptan issues y pull requests.
+
+1. Cambiá la skill solo en `skills/`.
+2. Si tocás un componente, un tema o el shell, regenerá el catálogo: `python3 skills/academic-slides-flow/tools/build_catalog.py`.
+3. Corré las pruebas.
+4. No incluyas personas, docentes, instituciones, cursos ni trabajos reales, ni siquiera en un comentario.
+
+## Pruebas
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest
+.venv/bin/python -m pytest -q skills/academic-slides-flow/tools scripts
+```
+
+Sin un navegador, las pruebas que lo necesitan se omiten: mirá también la cantidad de `skipped`. Las pull requests solo comprueban este sitio, no las pruebas, así que correlas antes de abrir una.
+
+## Este sitio
+
+Se construye con [Quarto](https://quarto.org) 1.11.9:
+
+```bash
+quarto preview   # lo muestra mientras editás
+quarto render    # lo escribe en _site/
+```
+
+| Contenido | Dónde | Idioma |
+|---|---|---|
+| Inicio y páginas de uso | `index.qmd` y `docs/portal/` | Español, con su versión en inglés en `en/` |
+| Arquitectura, decisiones y operación | El resto de `docs/` | Solo español |
+| Referencia completa para agentes | `AGENT_GUIDE.md`, fuera del sitio | Solo inglés |
+
+**Dos idiomas, los mismos datos.** La versión en inglés de una página tiene la misma ruta dentro de `en/`. Si cambiás una, cambiá la otra en la misma pull request. El workflow falla si a una página le falta su par, pero no compara el contenido.
+
+**Enlaces.** Una página enlaza solo a otras páginas del sitio. Los archivos de afuera, como `AGENT_GUIDE.md`, `LICENSE` o los de `skills/`, se nombran por su ruta, sin enlace: Quarto copiaría al sitio cualquier archivo enlazado, y el workflow falla si encuentra uno que no espera.
+
+**Páginas nuevas.** Agregá el archivo a la lista `render` de `_quarto.yml` y a la barra lateral, en los dos idiomas. Las imágenes van en `docs/portal/img/`.
+
+El workflow construye el sitio en cada pull request y lo publica en GitHub Pages desde `main`.

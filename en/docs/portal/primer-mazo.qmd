@@ -1,0 +1,68 @@
+---
+title: First deck and installation
+---
+
+## Requirements
+
+| Needed for | Install |
+|---|---|
+| Every tool | Python 3, without extra packages |
+| PDF and checks with `--dom` | Brave, Chromium or Google Chrome, on the `PATH` |
+| Page thumbnails | Poppler (`pdftoppm`): `poppler-utils` on Debian and Ubuntu, `poppler` on Arch and Homebrew |
+| Installing the skill and running the tests | `pytest`, in a virtual environment, and `rsync` |
+
+It has been run on Linux, with Python 3.14 and Chromium. No other systems are recorded as tested.
+
+## Build a deck by hand {#a-mano}
+
+Clone the `academic-slides-kit` repository and run this from its root:
+
+```bash
+SKILL="$PWD/skills/academic-slides-flow"
+DECK="$HOME/my-first-deck"
+
+mkdir -p "$DECK"
+cp -r "$SKILL/themes" "$SKILL/assets" "$DECK/"
+sed 's|"\.\./|"|g' "$SKILL/shells/deck.html" > "$DECK/index.html"   # the links now start at the deck folder
+
+"$SKILL/tools/render.sh" "$DECK/index.html"
+python3 "$SKILL/tools/check_deck.py" "$DECK/index.html" --mode deck --expect 1 --dom
+```
+
+You get `index.pdf` and one thumbnail per page beside `index.html`, and the check ends with `overflow: pass`. The folder has its own copy of the themes and assets: it keeps working even if the kit changes.
+
+Then edit `index.html`:
+
+1. **Theme:** replace `themes/deportivo.css` with another one of [the list](temas-y-componentes.qmd).
+2. **Slides:** open `skills/academic-slides-flow/catalog/index.html`, choose a component and copy it from `components/`: its `<style>` once into `<head>`, and its `<section class="slide">` after the last slide. The comment at the top of each file says how to use it and what else it needs.
+3. **Notes:** write what you will say in the `<aside class="notes">` of each slide.
+4. **Check:** repeat the last two commands, with the number of slides in `--expect`.
+
+![The complete example deck: `skills/academic-slides-flow/examples/deck/index.html`.](../../../docs/portal/img/mazo.png){fig-alt="Six example slides about process scheduling: cover, question, scene, number, cycle and close."}
+
+## Present
+
+Open `index.html` in the browser.
+
+| Key | Does |
+|---|---|
+| Arrows, Page Up, Page Down, Space, Enter, Backspace | Move between slides |
+| Home, End | Go to the first or the last one |
+| `F` | Full screen |
+| `N` | Speaker notes, on the same screen the audience sees |
+
+## Install the skill {#instalar}
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest   # once
+./scripts/sync_skills.sh                                # dry run: shows what would change
+./scripts/sync_skills.sh --apply                        # writes the changes
+```
+
+It copies the skill to `~/.claude/skills`, `~/.codex/skills` and `~/.pi/agent/skills`, and skips the folders that do not exist. Before that it runs the tests, the examples and a catalog check, also in the dry run; if anything fails, it copies nothing.
+
+::: {.callout-warning}
+The installed copies are mirrors: syncing loses whatever you edited or added in them. Edit in `skills/` and sync again.
+:::
+
+That is all: ask your agent for a deck or a guide. What it needs to know and when it stops to ask you is in [Flow and approvals](flujo.qmd).

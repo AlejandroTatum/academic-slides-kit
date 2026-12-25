@@ -2,7 +2,7 @@
 title: Puesta en marcha local
 owner: academic-slides-kit contributors
 sources:
-  - README.md
+  - AGENT_GUIDE.md
   - scripts/**
   - skills/academic-slides-flow/tools/render.sh
 verified: TBD
@@ -24,6 +24,8 @@ El repositorio no fija versiones de Python ni del navegador. La columna «Compro
 
 Para regenerar fuentes, KaTeX o íconos hacen falta otras herramientas: ver [biblioteca de componentes](../features/component-library/README.md).
 
+El sitio del kit necesita además [Quarto](https://quarto.org) 1.11.9. En el original no se construye: sus fuentes están en `public/` y toman su lugar al [exportar](deploy-and-rollback.md#exportar-el-kit-público).
+
 ## Pasos
 
 Desde la raíz del repositorio:
@@ -36,7 +38,7 @@ python3 -m venv .venv && .venv/bin/pip install pytest
   --mode deck --outline skills/academic-slides-flow/examples/deck/outline.txt --dom
 ```
 
-Para ver los componentes, abrí `skills/academic-slides-flow/catalog/index.html` en el navegador. Para armar un primer mazo, seguí el [README](../../README.md).
+Para ver los componentes, abrí `skills/academic-slides-flow/catalog/index.html` en el navegador. Para armar un primer mazo, seguí `AGENT_GUIDE.md`, sección «First deck».
 
 ## Cómo saber que funciona
 

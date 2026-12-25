@@ -4,7 +4,7 @@ owner: academic-slides-kit contributors
 sources:
   - scripts/export_public.sh
   - scripts/test_export_public.py
-  - README.md
+  - public/**
 verified: TBD
 status: current
 ---
@@ -39,3 +39,5 @@ No hay alternativas registradas.
 ## Notas
 
 Los perfiles de curso quedan afuera a propósito; `references/profile-example.md` muestra el formato con datos inventados. El portal se dio de baja con esta decisión (ver [0006](0006-portal-con-lista-explicita.md)). Los pasos están en [publicar y volver atrás](../operations/deploy-and-rollback.md).
+
+**2026-12-25, más tarde:** lo que solo tiene el kit vive en `public/`, incluidos sus README y un sitio nuevo; el `README.md` del original ya no se publica (ver [0013](0013-dos-documentos-y-sitio-del-kit.md)).

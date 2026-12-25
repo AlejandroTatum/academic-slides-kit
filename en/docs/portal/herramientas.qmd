@@ -1,0 +1,71 @@
+---
+title: Tools
+---
+
+They are in `skills/academic-slides-flow/tools/`. In the examples, `$SKILL` and `$DECK` are the variables of the [first deck](primer-mazo.qmd#a-mano).
+
+| Tool | What it does |
+|---|---|
+| `outline.py` | Checks an outline and prints the plan of times and speakers |
+| `render.sh` | Turns the HTML into PDF and makes a thumbnail per page |
+| `check_deck.py` | Checks a deck or a guide; it never changes the HTML |
+| `speaker_guide.py` | Generates the [speaker guide](guias.qmd#expositores) |
+| `icons.py` | Finds icons and prints the sprite |
+| `build_catalog.py` | Regenerates the catalog |
+
+`check_deck.py`, `outline.py` and `speaker_guide.py` exit with 0 when all is well, 1 when something needs fixing and 2 for wrong usage. Each message is in the [catalogue of errors](../../../docs/operations/errors.md) (in Spanish).
+
+## Outline
+
+```bash
+python3 "$SKILL/tools/outline.py" "$DECK/outline.txt"
+```
+
+The `note:` lines are advice and do not change the exit code.
+
+## Render
+
+```bash
+"$SKILL/tools/render.sh" "$DECK/index.html"              # writes index.pdf beside it
+"$SKILL/tools/render.sh" "$DECK/index.html" output.pdf   # or where you say
+```
+
+## Check
+
+```bash
+python3 "$SKILL/tools/check_deck.py" "$DECK/index.html" --mode deck --outline "$DECK/outline.txt" --dom
+```
+
+| Option | For |
+|---|---|
+| `--mode deck` or `--mode guide` | Choosing the rules; required |
+| `--outline FILE` or `--expect N` | Saying how many slides or pages there must be |
+| `--dom` | Measuring the page in the browser; without it overflow is not checked |
+| `--max-items N`, `--max-words N` | Changing the density limits of the whole deck |
+
+What it checks and what it does not: [Quality](calidad.qmd).
+
+## Icons {#iconos}
+
+```bash
+python3 "$SKILL/tools/icons.py" search network
+python3 "$SKILL/tools/icons.py" sprite network wifi
+```
+
+The search words are in English. Paste the output of `sprite` once, after `<body>`, with the icons you use.
+
+## Catalog
+
+```bash
+python3 "$SKILL/tools/build_catalog.py"
+```
+
+Needed after changing a component, a theme or the shell.
+
+## Repository scripts
+
+| Script | What it does |
+|---|---|
+| `scripts/sync_skills.sh` | [Installs the skill](primer-mazo.qmd#instalar) |
+| `scripts/vendor_fonts.sh`, `vendor_icons.sh`, `vendor_katex.sh` | Rebuild the third-party files |
+| `scripts/export_public.sh` | Writes this kit from the private original; it refuses to run here, because it needs lists that are not published |

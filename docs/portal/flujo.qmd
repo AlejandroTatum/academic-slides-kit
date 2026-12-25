@@ -1,0 +1,79 @@
+---
+title: Flujo y aprobaciones
+---
+
+## Qué pedir
+
+Por ejemplo: «Armá un mazo de 10 minutos sobre planificación de procesos con estos apuntes, para mi clase de Sistemas Operativos, en `~/clases/procesos`». El agente necesita:
+
+- **El modo**, `deck` (mazo para exponer) o `guide` (guía para leer). No lo adivina: si falta, pregunta.
+- **La carpeta de destino.** También la pregunta si falta.
+- **El tema académico, la audiencia y tus fuentes.**
+- **La duración**, para un mazo, o la lista de términos, para una guía.
+- **Los expositores**, si es un trabajo grupal.
+
+| | `deck` | `guide` |
+|---|---|---|
+| Para | Acompañar una exposición, una idea por diapositiva | Leer y estudiar a solas |
+| Tamaño | 1920×1080 px | A4 vertical, 210×297 mm |
+| Se entrega como | HTML animado y PDF estático | PDF, con su HTML |
+
+## El recorrido
+
+```mermaid
+flowchart TD
+    A["Pedido<br/>modo, tema, fuentes, duración y carpeta"] --> B["Tema visual propuesto o elegido"]
+    B --> C["Outline y plan de tiempos"]
+    C --> D[/"APROBACIÓN 1: el outline"/]
+    D -->|cambios| C
+    D -->|aprobado| E["Armado del HTML"]
+    E --> F{"Render, control<br/>y mirada a cada diapositiva"}
+    F -->|para corregir| E
+    F -->|correcto| G[/"APROBACIÓN 2: el PDF"/]
+    G -->|cambios| E
+    G -->|aprobado| H["Listo; si es grupal,<br/>la guía de expositores"]
+
+    classDef human fill:#fbeae8,stroke:#b3291a,color:#1b2030
+    class D,G human
+```
+
+Decidís dos veces: sobre el outline, antes de que se arme nada, y sobre el PDF. El silencio no es una aprobación. Un control que pasa tampoco: no juzga la composición ni si las diapositivas son buenas.
+
+El agente, además:
+
+- corrige los errores que encuentre en las fuentes y te muestra cada corrección;
+- marca como `TIP` los términos que no estaban en tu lista;
+- no reemplaza un mazo o una guía existente si no se lo pedís.
+
+## El outline
+
+El outline, o esquema, es un archivo de texto con una línea por diapositiva. Conviene calcular alrededor de una por minuto.
+
+```text
+# Planificación de procesos
+# duration: 10 min
+# speakers: Ana, Luis
+cover | Planificación de procesos | portada | Presentamos el tema y el grupo.
+icon-row | Qué decide el planificador | 3 íconos | Entra, dura, espera. | Luis | 2:00
+```
+
+Los campos son componente, mensaje, visual y nota oral; el expositor y el tiempo son opcionales. `outline.py` revisa los componentes, los nombres y los tiempos, y reparte lo que dejes abierto:
+
+```bash
+python3 skills/academic-slides-flow/tools/outline.py skills/academic-slides-flow/examples/deck/outline.txt
+```
+
+Cómo reparte, campo por campo: [datos del outline](../features/outline/data.md).
+
+## Qué recibís
+
+```text
+destino/
+├── index.html              # el mazo animado, para presentar
+├── index.pdf               # la misma versión, estática
+├── outline.txt             # el outline aprobado
+├── themes/                 # el tema
+└── assets/                 # fuentes, animación y ajuste; KaTeX, si hay fórmulas
+```
+
+Funciona sin conexión. Mové siempre la carpeta completa, porque el HTML usa los archivos que la acompañan.

@@ -1,0 +1,49 @@
+---
+title: Themes and components
+---
+
+## Choose a theme
+
+You can name one. If you do not, the agent proposes one with a reason and waits for your answer. A theme is *proven* once a real deck that uses it has been approved; the experimental ones are announced as such.
+
+![A sample cover in each deck theme.](../../../docs/guia/temas.png){fig-alt="Twelve sample covers, one for each deck theme, with the name of the theme below."}
+
+| Deck theme | Status | Suits |
+|---|---|---|
+| `deportivo` | Proven | Energy and live demos |
+| `terminal` | Proven | Programming, commands and networks |
+| `metro-deck` | Look proven in guides, new in decks | Categories by colour |
+| `pizarra` | Experimental | Maths, simulation and formulas |
+| `editorial` | Experimental | Theory and readings |
+| `bauhaus` | Experimental | Strong openings and key concepts |
+| `cuaderno` | Experimental | Reviews and introductions |
+| `pop` | Experimental | Group activities and waking up the room |
+| `retro` | Experimental | Operating systems and history of computing |
+| `plano-lavanda`, `plano-durazno`, `plano-menta` | Experimental | Diagrams and data models; one technical sheet in three palettes |
+
+The guides have their own themes: see [Guides](guias.qmd).
+
+## Choose components
+
+A component is a slide ready to adapt: a process, a chart, a comparison, annotated code. There are 54 files; the catalog shows 39 of them in each of the twelve themes. Open it in the browser: `skills/academic-slides-flow/catalog/index.html`.
+
+![Nine components in the `editorial` theme.](../../../docs/portal/img/componentes.png){fig-alt="Nine example slides: cycle, annotated code, formula, bars, lines, TCP messages, cache, binary search and two schedules."}
+
+Choose by what you have to explain:
+
+| To… | Look at… |
+|---|---|
+| Contrast alternatives | `deck-compare`, `schedule-compare` |
+| Show a process | `flow-steps`, `pipeline-flow`, `cycle-grid` |
+| Show what changes in a mechanism | `trace-steps`, `cache-route`, `binary-search` |
+| Compare quantities | `chart-bars`, `chart-line`, `chart-slope`, `chart-dumbbell` |
+| Explain code or a formula | `deck-annotated-code`, `formula-hero`, `math-transform` |
+| Show evidence | `evidence-frame`, `figure-full` |
+| Ask the class | `question-hook`, `quiz-choice` |
+
+Each accent colour stands for a category, never decoration. The contract between themes and components is detailed in [Runtime del mazo](../../../docs/features/deck-runtime/README.md), and the catalog in [Biblioteca de componentes](../../../docs/features/component-library/README.md) (both in Spanish).
+
+## Icons and characters
+
+- **Icons.** They come from Lucide. Find them by meaning and paste them once after `<body>`: see [`icons.py`](herramientas.qmd#iconos).
+- **Characters.** Pingo, Salchi, Capi and Lechu are original to the kit. They point at something, warn, ask or define; use one full-size character per slide at most.

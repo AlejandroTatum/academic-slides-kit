@@ -71,8 +71,9 @@ También muestra los errores de `outline.py`. Si falla por alguna de estas causa
 | `sync_skills.sh` | `!! .venv not found …` | Falta el entorno de Python | 1 |
 | `sync_skills.sh` | `!! examples/deck/guia-expositores.html is stale …` | La guía de ejemplo no coincide con lo que genera la herramienta | 1 |
 | `sync_skills.sh` | `!! catalog/ is stale …` | Falta regenerar el catálogo | 1 |
-| `export_public.sh` | `private data found, nothing was written` | Un archivo o un nombre contiene un término privado; muestra solo la ruta y la línea | 1 |
+| `export_public.sh` | `private data found, nothing was written` | Un archivo o un nombre contiene un término privado; muestra solo la ruta y la línea dentro de la carpeta exportada, donde `public/` ya está en la raíz | 1 |
 | `export_public.sh` | `symbolic links found, nothing was written` | El commit contiene enlaces simbólicos | 1 |
 | `export_public.sh` | `missing …`, `… has no terms`, `set REPORT_CONTENT_ROOT first`, `… already exists`, `… is not a commit` | Falta una de las dos listas de términos, está vacía, el destino ya existe o lo pedido no es un commit | 2 |
+| `export_public.sh` | `… has no public/README.md: the private README.md would be published` | El commit no tiene el README del kit; suele ser anterior a `public/` | 2 |
 
 `render.sh` no define mensajes de error propios: corta en el primer comando que falla (`set -eu`) y muestra el error de ese comando.

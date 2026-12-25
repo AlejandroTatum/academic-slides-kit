@@ -7,6 +7,8 @@
 # (shared with academic-report-kit) and odd/private-terms.txt of this checkout. One case-insensitive
 # extended regular expression per line, "#" starts a comment. Carriage returns and trailing spaces are
 # ignored.
+# public/ holds what only the kit has: its files take the place of the ones at the root, so the private
+# README.md is not published.
 # In the front matter of docs/, "owner:" becomes the contributors and "verified:" becomes TBD: that
 # commit does not exist in the public history.
 # Exit codes: 0 written, 1 private data or a symbolic link found (nothing written), 2 wrong use.
@@ -45,6 +47,11 @@ if [[ -n "$links" ]]; then
   { echo "export_public: symbolic links found, nothing was written:"; echo "$links"; } >&2
   exit 1
 fi
+[[ -s public/README.md ]] || fail "$commit has no public/README.md: the private README.md would be published"
+cp -r public/. .
+rm -rf public
+# Again, in case public/ brings one of them back.
+for path in "${PRIVATE_PATHS[@]}"; do rm -rf "${work:?}/tree/$path"; done
 # A file that does not open with front matter is left as it is (the first expression runs to its end).
 find . -path './docs/*' -name '*.md' -exec sed -i -E -e '1{/^---$/!{:a;n;ba}}' \
   -e '2,/^---$/{s/^owner: .*/owner: academic-slides-kit contributors/;s/^verified: .*/verified: TBD/}' {} +

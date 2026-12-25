@@ -1,0 +1,90 @@
+name: Docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Render Quarto
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+      # The sources do not name the repository: link the site to the one that publishes it, forks included.
+      - name: Link the site to this repository
+        run: |
+          cat > _quarto-repo.yml <<YML
+          website:
+            repo-url: https://github.com/${{ github.repository }}
+            repo-actions: [source, issue]
+            page-footer: "[GitHub](https://github.com/${{ github.repository }})"
+          YML
+          echo QUARTO_PROFILE=repo >> "$GITHUB_ENV"
+      - uses: quarto-dev/quarto-actions/render@v2
+      # Quarto copies into the site every file a page links to. Fail rather than publish one nobody chose.
+      - name: Check both languages and the files of the site
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          listed = re.search(r'^  render:\n((?:    - .+\n)+)', Path('_quarto.yml').read_text(encoding='utf-8'), re.M)
+          sources = set(re.findall(r'- (\S+)', listed[1])) if listed else set()
+          usage = {'index.qmd', *(p.as_posix() for p in Path('docs/portal').glob('*.qmd'))}
+          english = {p.relative_to('en').as_posix() for p in Path('en').rglob('*.qmd')}
+          if usage != english:
+              raise SystemExit(f'Pages in only one language: {sorted(usage ^ english)}')
+          wanted = usage | {f'en/{page}' for page in usage}
+          if not wanted <= sources:
+              raise SystemExit(f'Not in the render list of _quarto.yml: {sorted(wanted - sources)}')
+
+          root = Path('_site')
+          expected = {re.sub(r'\.(qmd|md)$', '.html', source) for source in sources} | {
+              'search.json', 'docs/portal/fonts.css',
+              'docs/guia/temas.png', 'docs/guia/recorrido.png', 'docs/guia/recorrido.en.png',
+          }
+          absent = sorted(name for name in expected if not (root / name).is_file())
+          if absent:
+              raise SystemExit(f'Missing from the site: {absent}')
+          allowed = re.compile(
+              r'site_libs/.+\.(css|js|woff2?|ttf|svg|png)'
+              r'|docs/portal/img/[\w-]+\.png'
+              r'|skills/academic-slides-flow/assets/fonts/[\w-]+\.woff2')
+          for path in sorted(root.rglob('*')):
+              name = path.relative_to(root).as_posix()
+              if path.is_symlink() or not path.is_dir() and name not in expected and not allowed.fullmatch(name):
+                  raise SystemExit(f'Unexpected file in the site: {name}')
+              if path.suffix in {'.css', '.html'} and re.search(r'fonts\.(googleapis|gstatic)\.com', path.read_text(encoding='utf-8')):
+                  raise SystemExit(f'Remote font in the site: {name}')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,43 @@
+---
+title: "Customise: signature and profiles"
+---
+
+## Sign with Pingo {#firma}
+
+Decks are not signed. To put a small portrait of Pingo on every slide, on screen and in the PDF, ask the agent for it or add the attribute to the `<html>` tag:
+
+```html
+<html lang="es" data-mode="deck" data-signature="pingo">
+```
+
+![The same slide without and with the signature.](../../../docs/portal/img/firma.png){fig-alt="Two versions of a slide; the second one has a small portrait of Pingo in the top right corner."}
+
+If a slide already has a full-size Pingo, the portrait is not added.
+
+## Course profiles {#perfiles}
+
+A profile keeps the rules of a course or your preferences: language, allowed sources, what the teacher expects, whether you sign your decks. They are optional and their rules win over the ones of the skill.
+
+```bash
+mkdir -p skills/academic-slides-flow/references/profiles
+cp skills/academic-slides-flow/references/profile-example.md skills/academic-slides-flow/references/profiles/my-course.md
+```
+
+The header of the file says when it applies:
+
+```yaml
+---
+match:
+  subject: Sistemas Operativos   # "*" fits every subject
+---
+```
+
+Several can apply at once; the one of a course wins over the one with `"*"`. After editing it, [sync the skill](primer-mazo.qmd#instalar).
+
+::: {.callout-important}
+A profile usually names real people and courses. Git ignores that folder in the kit; do not push it to a public repository.
+:::
+
+## Your own themes and components
+
+Add them in `skills/academic-slides-flow/themes/` or `components/`, never in the installed copy. The steps are in [Contributing](contribuir.qmd).

@@ -24,7 +24,7 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 - Mark terms absent from the user's source list as `TIP`. Correct inaccurate source definitions before styling them, and list each correction.
 - Fonts are local files. Never use `fonts.googleapis.com`. Run `tools/render.sh` and `tools/check_deck.py` before showing work.
 - Do not overwrite an existing deck or guide unless the user explicitly asks.
-- Load every matching file in `references/profiles/`, if that folder exists. Profile rules win.
+- If `references/profiles/` exists, open every file in it and load each one whose `match:` fits; `subject: "*"` fits every subject. Do not choose by file name. Profile rules win.
 - Artifact language follows the course profile or the course repo.
 
 ## Deck Composition
@@ -61,7 +61,7 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 2. Intake: mode, subject, audience, duration or term list, sources, destination folder.
 3. Deck: turn the duration into slides (about 1 per minute). Read `references/writing.md` and `references/visual-direction.md`. Propose the theme. Show `catalog/index.html` so the user picks components by sight. For quantitative claims, use `references/data-visualization.md` to choose the comparison before the chart.
 4. Draft the outline (`component | message | visual | spoken note [| speaker [| m:ss]]`), run `tools/outline.py`, then read just the titles in order. Repair missing links, vague claims and unsupported conclusions. Review the component mix and repeated structures. Show the outline + plan and a brief diversity rationale. For decks, compare three compositions of one representative content slide at this same review and recommend one. Stop for gate 1.
-5. Copy the shell, `themes/deck-base.css` + the theme (or `metro.css` for a Metro guide; for an experimental A4 guide, follow its copy instructions below), `assets/fonts/`, `assets/anim/` and `assets/fit/` for a deck (the shell links both; never ship an unanimated deck HTML or a separate animated copy), `assets/katex/` if a formula is used, and the components into the destination. No ad-hoc CSS unless it becomes a component.
+5. Copy the shell, `themes/deck-base.css` + the theme (or `metro.css` for a Metro guide; for an experimental A4 guide, follow its copy instructions below), `assets/fonts/`, `assets/anim/` and `assets/fit/` for a deck (the shell links both; never ship an unanimated deck HTML or a separate animated copy), `assets/katex/` if a formula is used, and the components into the destination. No ad-hoc CSS unless it becomes a component. For a deck, new or revised, set `data-signature="pingo"` on `<html>` when a loaded profile or the user asks for the signature; the shell and the examples come without it.
 6. Run `tools/render.sh` and `tools/check_deck.py --mode … --outline … --dom`. Look at every slide at ≥ 640 px wide, in the live HTML (screen mode) and in the PDF, not only thumbnails or a contact sheet; then as a sequence for structural diversity, hierarchy, purposeful whitespace and content fit. For a deck, rehearse each reveal in order: the audience should know where to look and the static version should explain the same result without interaction. In a signed deck, check that Pingo appears once per slide without covering text, data or page numbers; in an unsigned deck, that no portrait appears. Fix accidental emptiness, overflow, clipped characters or text, a squeezed side title, empty pages, and density without filling space for its own sake.
 7. Open the PDF in the user's viewer (`setsid -f xdg-open destination/index.pdf`), give the HTML (animated) and PDF paths. Stop for gate 2.
 8. Group talk: build the speaker guide with `tools/speaker_guide.py` as a separate guide (comic theme, `08` panels; write `.notes` as labelled cues, `references/flow.md`), or adapt `bauhaus-a4` manually if approved; render, check and open it for review.
@@ -107,7 +107,7 @@ Sustituí el contenido por el del curso. Actualizá valores, escalas y pies en l
 
 ## Output Contract
 
-Return the mode, theme (and whether it is experimental), destination path, outline status and plan, checker stdout, HTML path (animated) and PDF path (a deck always has both), speaker guide path if built, and whether gate 2 is still open. Do not claim the deck is approved.
+Return the mode, theme (and whether it is experimental), destination path, outline status and plan, checker stdout, for a deck the signature (`pingo` or none) and the profile or request that decided it, HTML path (animated) and PDF path (a deck always has both), speaker guide path if built, and whether gate 2 is still open. Do not claim the deck is approved.
 
 ## References
 

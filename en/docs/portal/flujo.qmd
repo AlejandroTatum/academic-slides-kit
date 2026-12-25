@@ -1,0 +1,79 @@
+---
+title: Flow and approvals
+---
+
+## What to ask for
+
+For example: “Build a 10-minute deck about process scheduling from these notes, for my Operating Systems class, in `~/classes/scheduling`”. The agent needs:
+
+- **The mode**, `deck` (to speak over) or `guide` (to read). It does not guess: if it is missing, it asks.
+- **The destination folder.** It asks for this too if it is missing.
+- **The subject, the audience and your sources.**
+- **The duration**, for a deck, or the list of terms, for a guide.
+- **The speakers**, for group work.
+
+| | `deck` | `guide` |
+|---|---|---|
+| For | Supporting a talk, one idea per slide | Reading and studying alone |
+| Size | 1920×1080 px | A4 portrait, 210×297 mm |
+| Delivered as | Animated HTML and static PDF | PDF, with its HTML |
+
+## The path
+
+```mermaid
+flowchart TD
+    A["Request<br/>mode, subject, sources, duration and folder"] --> B["Theme proposed or chosen"]
+    B --> C["Outline and time plan"]
+    C --> D[/"APPROVAL 1: the outline"/]
+    D -->|changes| C
+    D -->|approved| E["Build the HTML"]
+    E --> F{"Render, check<br/>and look at every slide"}
+    F -->|to fix| E
+    F -->|correct| G[/"APPROVAL 2: the PDF"/]
+    G -->|changes| E
+    G -->|approved| H["Done; for a group talk,<br/>the speaker guide"]
+
+    classDef human fill:#fbeae8,stroke:#b3291a,color:#1b2030
+    class D,G human
+```
+
+You decide twice: on the outline, before anything is built, and on the PDF. Silence is not approval. Neither is a check that passes: it does not judge the composition or whether the slides are any good.
+
+The agent also:
+
+- corrects the errors it finds in the sources and shows you each correction;
+- marks as `TIP` the terms that were not in your list;
+- does not replace an existing deck or guide unless you ask for it.
+
+## The outline
+
+It is a text file with one line per slide. Count on about one slide per minute.
+
+```text
+# Planificación de procesos
+# duration: 10 min
+# speakers: Ana, Luis
+cover | Planificación de procesos | portada | Presentamos el tema y el grupo.
+icon-row | Qué decide el planificador | 3 íconos | Entra, dura, espera. | Luis | 2:00
+```
+
+The fields are component, message, visual and spoken note; the speaker and the time are optional. `outline.py` checks the components, the names and the times, and shares out what you leave open:
+
+```bash
+python3 skills/academic-slides-flow/tools/outline.py skills/academic-slides-flow/examples/deck/outline.txt
+```
+
+How it shares them out, field by field: [outline data](../../../docs/features/outline/data.md) (in Spanish).
+
+## What you get
+
+```text
+destination/
+├── index.html              # the animated deck, to present
+├── index.pdf               # the same version, static
+├── outline.txt             # the approved outline
+├── themes/                 # the theme
+└── assets/                 # fonts, animation and fit; KaTeX, if there are formulas
+```
+
+It works offline. Always move the whole folder, because the HTML uses the files beside it.

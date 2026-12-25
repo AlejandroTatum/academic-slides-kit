@@ -1,0 +1,62 @@
+/*-- scss:defaults --*/
+// Cosmo asks Google for its font on every visit; the site uses the fonts of the kit.
+$web-font-path: false;
+// The ink and the red of the plates in docs/guia.
+$body-color: #1b2030;
+$primary: #b3291a;
+$link-color: #b3291a;
+$border-color: #cfd3da;
+$sidebar-bg: #f4f5f7;
+$code-bg: #f4f5f7;
+$code-color: #1b2030;
+$font-family-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, monospace;
+$headings-font-family: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+$headings-font-weight: 500;
+
+/*-- scss:rules --*/
+h1, h2, h3, h4 {
+  font-weight: 500;
+}
+
+.language-switch {
+  margin-bottom: 1rem;
+}
+
+figcaption {
+  color: #5d6472;
+}
+
+// Quarto derives these from the link colour, which leaves red text on every diagram and dark groups.
+:root {
+  --mermaid-bg-color: #ffffff;
+  --mermaid-edge-color: #5d6472;
+  --mermaid-fg-color: #1b2030;
+  --mermaid-fg-color--lighter: #5d6472;
+  --mermaid-fg-color--lightest: #cfd3da;
+  --mermaid-node-bg-color: #f4f5f7;
+  --mermaid-node-fg-color: #1b2030;
+  --mermaid-label-bg-color: #ffffff;
+  --mermaid-label-fg-color: #1b2030;
+}
+
+.mermaid-js .cluster rect {
+  fill: #ffffff !important;
+  stroke: #cfd3da !important;
+}
+
+// On a phone, wide diagrams and tables keep their size and scroll on their own.
+@media (max-width: 767px) {
+  .cell-output-display {
+    overflow-x: auto;
+  }
+
+  svg.mermaid-js {
+    width: 640px !important; // Mermaid caps it at the natural width of each diagram.
+  }
+
+  main table {
+    display: block;
+    overflow-x: auto;
+  }
+}

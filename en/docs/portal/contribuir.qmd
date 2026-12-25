@@ -1,0 +1,42 @@
+---
+title: Contributing
+---
+
+Issues and pull requests are welcome.
+
+1. Change the skill only in `skills/`.
+2. If you touch a component, a theme or the shell, regenerate the catalog: `python3 skills/academic-slides-flow/tools/build_catalog.py`.
+3. Run the tests.
+4. Never include real people, teachers, institutions, courses or assignments, not even in a comment.
+
+## Tests
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest
+.venv/bin/python -m pytest -q skills/academic-slides-flow/tools scripts
+```
+
+Without a browser, the tests that need one are skipped: look at the `skipped` count too. Pull requests only check this site, not the tests, so run them before opening one.
+
+## This site
+
+It is built with [Quarto](https://quarto.org) 1.11.9:
+
+```bash
+quarto preview   # shows it while you edit
+quarto render    # writes it to _site/
+```
+
+| Content | Where | Language |
+|---|---|---|
+| Home and usage pages | `index.qmd` and `docs/portal/` | Spanish, with the English version in `en/` |
+| Architecture, decisions and operation | The rest of `docs/` | Spanish only |
+| Complete reference for agents | `AGENT_GUIDE.md`, outside the site | English only |
+
+**Two languages, the same facts.** The English version of a page has the same path inside `en/`. If you change one, change the other in the same pull request. The workflow fails if a page has no counterpart, but it does not compare the content.
+
+**Links.** A page links only to other pages of the site. Files outside it, such as `AGENT_GUIDE.md`, `LICENSE` or the ones in `skills/`, are named by their path, without a link: Quarto would copy any linked file into the site, and the workflow fails when it finds one it does not expect.
+
+**New pages.** Add the file to the `render` list of `_quarto.yml` and to the sidebar, in both languages. The images go in `docs/portal/img/`.
+
+The workflow builds the site on every pull request and publishes it to GitHub Pages from `main`.

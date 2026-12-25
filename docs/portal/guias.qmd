@@ -1,0 +1,66 @@
+---
+title: Guías y guía de expositores
+---
+
+Una guía se entiende sin que nadie la explique. Todas son A4 vertical.
+
+![Hoja de clase, guía para enseñar, Editorial y Plano lavanda.](img/guias.png){fig-alt="Cuatro páginas de ejemplo: una hoja de clase en Metro, una guía para enseñar en estilo cómic, y los temas A4 Editorial y Plano lavanda."}
+
+## Elegir un punto de partida
+
+Las plantillas están en `skills/academic-slides-flow/examples/`.
+
+| Necesitás | Archivo | Tema |
+|---|---|---|
+| Comparar conceptos con los mismos criterios | `guide-templates/01-comparacion.html` | `metro` |
+| Enseñar un procedimiento paso a paso | `guide-templates/02-problema.html` | `metro` |
+| Practicar sin apuntes | `guide-templates/03-recuperacion.html` | `metro` |
+| Ensayar una exposición, a solas o en grupo | `guide-templates/04-guion-solo.html`, `05-guion-grupal.html` | `metro` |
+| Tener a mano una hoja durante la clase | `guide-templates/06-hoja-clase.html` | `metro` |
+| **Enseñar**: das clase a alguien, como en una tutoría | `guide-templates/07-guia-ensenar.html` | `comic` |
+| **Explicar**: exponés ante la clase y el docente | `guide-templates/08-guia-explicar.html` | `comic` |
+| Explicar un hallazgo | `temas-a4/01-editorial.html` | `editorial-a4` |
+| Mostrar un montaje | `temas-a4/02-plano-lavanda.html` | `plano-lavanda-a4` |
+| Registrar observaciones | `temas-a4/03-cuaderno.html` | `cuaderno-a4` |
+| Ensayar una exposición, a solas | `temas-a4/04-terminal.html` | `terminal-a4` |
+| Ensayar una exposición, en grupo | `temas-a4/05-bauhaus.html` | `bauhaus-a4` |
+
+`metro` y `comic` están probados; los cinco temas A4 son experimentales. Si la guía acompaña un mazo, el agente te pregunta si es para enseñar o para explicar.
+
+## Copiar una plantilla
+
+Copiá el HTML a tu carpeta junto con lo que necesita, y quitá el `../../` inicial del enlace a `themes/`:
+
+| Plantilla | Qué copiar además |
+|---|---|
+| `guide-templates/01` a `06` | `plantillas.css`, `themes/metro.css` y `assets/fonts/` |
+| `guide-templates/07` y `08` | `themes/guides/comic-guide.css` |
+| `temas-a4/04-terminal.html` | `themes/guides/terminal-guide.css` |
+| Las demás de `temas-a4/` | Nada |
+
+Para una guía de estudio propia, empezá por `shells/guide.html`: es el mismo procedimiento del [primer mazo](primer-mazo.qmd#a-mano), con `guide.html` en lugar de `deck.html`. En el control usá `--mode guide` y la cantidad de páginas en `--expect`; el shell trae dos.
+
+## Guía de expositores {#expositores}
+
+Para un trabajo grupal: un panel por diapositiva con quién habla, cuánto tiempo y qué señales mirar de reojo. Se genera a partir del mazo aprobado y su outline.
+
+![Guía de expositores del mazo de ejemplo.](img/expositores.png){fig-alt="Primera parte de una guía de expositores: reparto entre Ana, Luis y Sofía, y un panel por diapositiva con la idea, las señales y las preguntas probables."}
+
+`$SKILL` es la variable del [primer mazo](primer-mazo.qmd#a-mano).
+
+```bash
+python3 "$SKILL/tools/speaker_guide.py" "$SKILL/examples/deck/index.html" "$SKILL/examples/deck/outline.txt" \
+  --out "$HOME/speaker-guide/index.html"
+"$SKILL/tools/render.sh" "$HOME/speaker-guide/index.html"
+python3 "$SKILL/tools/check_deck.py" "$HOME/speaker-guide/index.html" --mode guide --expect 1 --dom
+```
+
+Las señales salen de las notas de cada diapositiva, con estas etiquetas:
+
+```text
+Idea: una frase. Decir: señal · señal · señal
+Pregunta: ¿pregunta probable? → respuesta corta Transición: hacia la siguiente
+Fuente: de dónde sale
+```
+
+Son señales, no un discurso: si una nota es demasiado larga, la herramienta nombra la diapositiva y no escribe nada. `Fuente` no se imprime. No reemplaza una guía existente sin `--force`. Las notas de los componentes de ejemplo son prosa: escribí las tuyas antes. Los límites de cada etiqueta están en [Guía de expositores](../features/speaker-guide/README.md).

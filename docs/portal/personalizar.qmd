@@ -1,0 +1,43 @@
+---
+title: "Personalizar: firma y perfiles"
+---
+
+## Firmar con Pingo {#firma}
+
+Los mazos salen sin firma. Para poner un retrato pequeño de Pingo en cada diapositiva, en pantalla y en el PDF, pedíselo al agente o agregá el atributo a la etiqueta `<html>`:
+
+```html
+<html lang="es" data-mode="deck" data-signature="pingo">
+```
+
+![La misma diapositiva sin firma y con firma.](img/firma.png){fig-alt="Dos versiones de una diapositiva; la segunda tiene un retrato pequeño de Pingo en la esquina superior derecha."}
+
+Si en una diapositiva ya hay un Pingo de cuerpo entero, no se agrega el retrato.
+
+## Perfiles de curso {#perfiles}
+
+Un perfil guarda las reglas de un curso o tus preferencias: idioma, fuentes permitidas, qué espera el docente, si firmás los mazos. Son optativos y sus reglas tienen prioridad sobre las de la skill.
+
+```bash
+mkdir -p skills/academic-slides-flow/references/profiles
+cp skills/academic-slides-flow/references/profile-example.md skills/academic-slides-flow/references/profiles/mi-curso.md
+```
+
+El encabezado del archivo indica cuándo se aplica:
+
+```yaml
+---
+match:
+  subject: Sistemas Operativos   # "*" vale para todas las materias
+---
+```
+
+Pueden aplicarse varios a la vez; el de un curso tiene prioridad sobre el de `"*"`. Después de editarlo, [sincronizá la skill](primer-mazo.qmd#instalar).
+
+::: {.callout-important}
+Un perfil suele nombrar personas y cursos reales. Git ignora esa carpeta en el kit; no la subas a un repositorio público.
+:::
+
+## Temas y componentes propios
+
+Agregalos en `skills/academic-slides-flow/themes/` o `components/`, nunca en la copia instalada. Los pasos están en [Contribuir](contribuir.qmd).

@@ -1,0 +1,153 @@
+# Documentation site. How it works and what may be linked: docs/portal/contribuir.qmd.
+project:
+  type: website
+  output-dir: _site
+  # Only these files become pages, one path per line and no globs: Quarto skips README.md in a glob, and the
+  # workflow reads this list to know what _site may hold.
+  render:
+    - index.qmd
+    - docs/portal/primer-mazo.qmd
+    - docs/portal/flujo.qmd
+    - docs/portal/temas-y-componentes.qmd
+    - docs/portal/guias.qmd
+    - docs/portal/personalizar.qmd
+    - docs/portal/herramientas.qmd
+    - docs/portal/calidad.qmd
+    - docs/portal/contribuir.qmd
+    - en/index.qmd
+    - en/docs/portal/primer-mazo.qmd
+    - en/docs/portal/flujo.qmd
+    - en/docs/portal/temas-y-componentes.qmd
+    - en/docs/portal/guias.qmd
+    - en/docs/portal/personalizar.qmd
+    - en/docs/portal/herramientas.qmd
+    - en/docs/portal/calidad.qmd
+    - en/docs/portal/contribuir.qmd
+    - docs/README.md
+    - docs/glossary.md
+    - docs/architecture/c4-context.md
+    - docs/architecture/deployment.md
+    - docs/features/outline/README.md
+    - docs/features/outline/data.md
+    - docs/features/deck-runtime/README.md
+    - docs/features/deck-runtime/flows.md
+    - docs/features/component-library/README.md
+    - docs/features/component-library/flows.md
+    - docs/features/quality-checker/README.md
+    - docs/features/quality-checker/flows.md
+    - docs/features/speaker-guide/README.md
+    - docs/features/speaker-guide/flows.md
+    - docs/operations/local-setup.md
+    - docs/operations/deploy-and-rollback.md
+    - docs/operations/errors.md
+    - docs/adr/0001-repositorio-como-fuente-de-verdad.md
+    - docs/adr/0002-dos-aprobaciones-humanas.md
+    - docs/adr/0003-contrato-de-tokens.md
+    - docs/adr/0004-recursos-incluidos-localmente.md
+    - docs/adr/0005-densidad-por-defecto.md
+    - docs/adr/0006-portal-con-lista-explicita.md
+    - docs/adr/0007-formatos-de-entrega.md
+    - docs/adr/0008-elenco-propio-y-firma-de-pingo.md
+    - docs/adr/0009-contenido-que-llena-la-diapositiva.md
+    - docs/adr/0010-guia-de-expositores-con-senales.md
+    - docs/adr/0011-choques-sin-excepcion-por-etiqueta.md
+    - docs/adr/0012-original-privado-y-kit-publico.md
+    - docs/adr/0013-dos-documentos-y-sitio-del-kit.md
+
+filters:
+  - mermaid-fence
+  - docs/portal/site.lua
+
+lang: es # en/_metadata.yml sets the English pages
+
+execute:
+  enabled: false
+
+website:
+  title: Academic Slides Kit
+  page-navigation: true
+  search: true
+  sidebar:
+    - id: es
+      title: Academic Slides Kit
+      style: docked
+      contents:
+        - href: index.qmd
+          text: Inicio
+        - section: Usar el kit
+          contents:
+            - docs/portal/primer-mazo.qmd
+            - docs/portal/flujo.qmd
+            - docs/portal/temas-y-componentes.qmd
+            - docs/portal/guias.qmd
+            - docs/portal/personalizar.qmd
+        - section: Comprobar y mejorar
+          contents:
+            - docs/portal/herramientas.qmd
+            - docs/portal/calidad.qmd
+            - docs/portal/contribuir.qmd
+        - section: Arquitectura
+          contents:
+            - href: docs/README.md
+              text: Mapa de la documentación
+            - docs/architecture/c4-context.md
+            - docs/architecture/deployment.md
+            - docs/glossary.md
+            - section: Funcionalidades
+              contents:
+                - docs/features/outline/README.md
+                - docs/features/outline/data.md
+                - docs/features/deck-runtime/README.md
+                - docs/features/deck-runtime/flows.md
+                - docs/features/component-library/README.md
+                - docs/features/component-library/flows.md
+                - docs/features/quality-checker/README.md
+                - docs/features/quality-checker/flows.md
+                - docs/features/speaker-guide/README.md
+                - docs/features/speaker-guide/flows.md
+            - section: Operación
+              contents:
+                - docs/operations/local-setup.md
+                - docs/operations/deploy-and-rollback.md
+                - docs/operations/errors.md
+            - section: Decisiones
+              contents:
+                - docs/adr/0001-repositorio-como-fuente-de-verdad.md
+                - docs/adr/0002-dos-aprobaciones-humanas.md
+                - docs/adr/0003-contrato-de-tokens.md
+                - docs/adr/0004-recursos-incluidos-localmente.md
+                - docs/adr/0005-densidad-por-defecto.md
+                - docs/adr/0006-portal-con-lista-explicita.md
+                - docs/adr/0007-formatos-de-entrega.md
+                - docs/adr/0008-elenco-propio-y-firma-de-pingo.md
+                - docs/adr/0009-contenido-que-llena-la-diapositiva.md
+                - docs/adr/0010-guia-de-expositores-con-senales.md
+                - docs/adr/0011-choques-sin-excepcion-por-etiqueta.md
+                - docs/adr/0012-original-privado-y-kit-publico.md
+                - docs/adr/0013-dos-documentos-y-sitio-del-kit.md
+    - id: en
+      title: Academic Slides Kit
+      style: docked
+      contents:
+        - href: en/index.qmd
+          text: Home
+        - section: Using the kit
+          contents:
+            - en/docs/portal/primer-mazo.qmd
+            - en/docs/portal/flujo.qmd
+            - en/docs/portal/temas-y-componentes.qmd
+            - en/docs/portal/guias.qmd
+            - en/docs/portal/personalizar.qmd
+        - section: Checking and improving
+          contents:
+            - en/docs/portal/herramientas.qmd
+            - en/docs/portal/calidad.qmd
+            - en/docs/portal/contribuir.qmd
+
+format:
+  html:
+    theme: [cosmo, docs/portal/theme.scss]
+    css: docs/portal/fonts.css
+    toc: true
+    code-copy: true
+    lightbox: true

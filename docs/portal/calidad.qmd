@@ -1,0 +1,36 @@
+---
+title: Calidad
+---
+
+Hay dos miradas. El control automático encuentra errores mecánicos; una persona decide si las diapositivas explican algo y se ven bien.
+
+## Qué revisa el control
+
+| Control | Regla | Mazo | Guía |
+|---|---|---|---|
+| Cantidad | Coincide con el outline o con `--expect` | Sí | Sí |
+| Enlaces internos | Cada uno tiene su destino | Sí | Sí |
+| Fuentes | Son archivos locales y existen | Sí | Sí |
+| Texto de cuerpo | Tamaño mínimo | 28 px | 10,5 pt |
+| Densidad | Hasta 3 ítems y 30 palabras por diapositiva | Sí | No |
+| Desborde, con `--dom` | Nada sale de la página | Sí | Sí |
+| Choques, con `--dom` | Nada pisa el pie ni sale del marco de su figura | Sí | No |
+
+Las líneas `warn:` señalan títulos que no afirman nada, componentes repetidos y demasiadas diapositivas densas. No hacen fallar el control: corregí cada una o tené un motivo para dejarla.
+
+La densidad es un punto de partida. Si el contenido lo necesita, marcá esa diapositiva con `data-dense`, que admite hasta 60 palabras, o cambiá el límite de todo el mazo con `--max-items` y `--max-words`.
+
+## Qué mirar vos
+
+El control no ve otras superposiciones, ni la composición, ni si el mensaje tiene sustento. Antes de la segunda aprobación, el agente mira cada diapositiva, a 640 px de ancho o más, en el HTML y en el PDF; las miniaturas solas no alcanzan. Vos podés preguntarte:
+
+- **¿El título afirma algo?** «Un proceso listo espera su turno de CPU» dice más que «Estados».
+- **¿Qué detalle lo demuestra?** Si la figura serviría para cualquier tema, falta evidencia.
+- **¿La secuencia se repite?** Tres tarjetas en cada diapositiva cansan, aunque cambien los colores.
+- **¿Se lee todo?** Buscá texto cortado, contenido arrinconado y personajes tapados.
+
+::: {.callout-note}
+Un código de salida 0 significa que pasó el control mecánico, no que alguien aprobó el mazo.
+:::
+
+La lista completa de reglas y límites está en [Control de calidad](../features/quality-checker/README.md).

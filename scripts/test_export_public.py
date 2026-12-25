@@ -30,7 +30,7 @@ def commit(repo: Path, name: str, text: str) -> None:
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     root = tmp_path / "repo"
-    for name, text in {"README.md": "Hola\n", "docs/guia.md": DOC, "docs/README.md": BODY, "odd/a.md": "Fulano de Tal\n",
+    for name, text in {"README.md": "Guía personal\n", "public/README.md": "Hola\n", "docs/guia.md": DOC, "docs/README.md": BODY, "odd/a.md": "Fulano de Tal\n",
                        "odd/private-terms.txt": "# deck titles\nmengano\n", "proposals/x.html": "Fulano\n",
                        "design/x.html": "Mengano\n", f"{PROFILES}/a.md": "Fulano\n",
                        "skills/academic-slides-flow/references/flow.md": "ok\n"}.items():
@@ -60,7 +60,40 @@ def test_exports_the_commit_without_the_private_folders(repo: Path, tmp_path: Pa
     assert done.returncode == 0, done.stderr
     assert sorted(p.name for p in target.iterdir()) == [".gitignore", "README.md", "docs", "logo.png", "scripts", "skills"]
     assert (target / PROFILES).parent.is_dir() and not (target / PROFILES).exists()
+    assert (target / "README.md").read_text(encoding="utf-8") == "Hola\n"  # the public one, not the private one
     assert "logo.png" in done.stdout  # binary files are listed for a person to look at
+
+
+def test_public_files_replace_the_root_ones_and_join_its_folders(repo: Path, tmp_path: Path) -> None:
+    commit(repo, "public/docs/portal/uso.qmd", "Uso\n")
+    commit(repo, "public/README.en.md", "Hello\n")
+    commit(repo, "public/.github/workflows/docs.yml", "on: push\n")
+    target = tmp_path / "out"
+    done = run(repo, target)
+    assert done.returncode == 0, done.stderr
+    assert (target / "README.en.md").read_text(encoding="utf-8") == "Hello\n"
+    assert (target / "docs/portal/uso.qmd").is_file() and (target / "docs/guia.md").is_file()
+    assert (target / ".github/workflows/docs.yml").is_file() and not (target / "public").exists()
+
+
+def test_the_private_readme_is_neither_searched_nor_published(repo: Path, tmp_path: Path) -> None:
+    commit(repo, "README.md", "Fulano\n")
+    assert run(repo, tmp_path / "out").returncode == 0
+    commit(repo, "public/README.md", "Hola\nFulano\n")
+    done = run(repo, tmp_path / "with-term")
+    assert done.returncode == 1 and not (tmp_path / "with-term").exists()
+    assert "README.md:2" in done.stderr and "Fulano" not in done.stdout + done.stderr
+
+
+def test_without_a_public_readme_nothing_is_exported(repo: Path, tmp_path: Path) -> None:
+    git(repo, "mv", "public/README.md", "public/index.qmd")
+    git(repo, "commit", "-qm", "no public README")
+    git(repo, "rm", "-rq", "public")
+    git(repo, "commit", "-qm", "no public folder")
+    for commit_name in ("HEAD~1", "HEAD"):
+        done = run(repo, tmp_path / "out", None, commit_name)
+        assert done.returncode == 2 and not (tmp_path / "out").exists()
+        assert "public/README.md" in done.stderr
 
 
 def test_owner_and_verified_are_rewritten_only_in_the_front_matter_of_the_export(repo: Path, tmp_path: Path) -> None:
@@ -154,6 +187,16 @@ def test_a_symbolic_link_stops_the_export_and_only_its_path_is_listed(repo: Path
     assert "/srv/privado" not in done.stdout + done.stderr
 
 
+def test_a_public_folder_that_is_a_link_is_not_followed(repo: Path, tmp_path: Path) -> None:
+    git(repo, "mv", "public", "otra")
+    (repo / "public").symlink_to(repo / "otra")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "y")
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 1 and not (tmp_path / "out").exists()
+    assert "./public" in done.stderr
+
+
 def test_only_a_commit_can_be_exported(repo: Path, tmp_path: Path) -> None:
     # In a subfolder the private paths have other names, so nothing would remove them.
     (repo / PROFILES / "a.md").write_text("Nombre sin lista\n", encoding="utf-8")
@@ -168,3 +211,13 @@ def test_the_export_ignores_the_profiles_its_users_add(repo: Path, tmp_path: Pat
     assert run(repo, tmp_path / "out").returncode == 0
     assert (tmp_path / "out/.gitignore").read_text(encoding="utf-8") == f".venv/\n/{PROFILES}/\n"
     assert (repo / ".gitignore").read_text(encoding="utf-8") == ".venv/\n"
+
+
+def test_public_cannot_bring_back_a_private_folder_nor_an_empty_readme(repo: Path, tmp_path: Path) -> None:
+    commit(repo, "public/odd/nota.md", "sin lista\n")
+    commit(repo, f"public/{PROFILES}/curso.md", "sin lista\n")
+    assert run(repo, tmp_path / "out").returncode == 0
+    assert not (tmp_path / "out/odd").exists() and not (tmp_path / "out" / PROFILES).exists()
+    commit(repo, "public/README.md", "")
+    done = run(repo, tmp_path / "empty")
+    assert done.returncode == 2 and not (tmp_path / "empty").exists()

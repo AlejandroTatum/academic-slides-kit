@@ -1,0 +1,27 @@
+---
+title: Academic Slides Kit
+---
+
+Convierte tu material en una presentación universitaria o una guía de estudio. Trabaja como skill de un agente de código (Claude Code, Codex o Pi) y también a mano, desde la terminal. El kit resuelve el diseño, los tiempos y los controles mecánicos; lo que dicen las diapositivas, y si están listas para mostrarse, lo decidís vos.
+
+![Del pedido a la entrega. En rojo, lo que te toca a vos.](docs/guia/recorrido.png){fig-alt="Recorrido en seis pasos, del pedido a la entrega, con dos aprobaciones de una persona: el outline y el PDF."}
+
+## Por dónde empezar
+
+| Si querés… | Leé… |
+|---|---|
+| Instalarlo y ver un mazo en unos minutos | [Primer mazo e instalación](docs/portal/primer-mazo.qmd) |
+| Saber qué te va a preguntar el agente y qué aprobás | [Flujo y aprobaciones](docs/portal/flujo.qmd) |
+| Elegir un tema o un componente | [Temas y componentes](docs/portal/temas-y-componentes.qmd) |
+| Hacer una guía de estudio, de clase o de expositores | [Guías](docs/portal/guias.qmd) |
+| Firmar tus mazos o guardar las reglas de tu curso | [Personalizar](docs/portal/personalizar.qmd) |
+| Consultar un comando | [Herramientas](docs/portal/herramientas.qmd) |
+| Entender un aviso del control | [Calidad](docs/portal/calidad.qmd) |
+| Proponer un cambio | [Contribuir](docs/portal/contribuir.qmd) |
+| Saber cómo está hecho y por qué | [Mapa de la documentación de arquitectura](docs/README.md) |
+
+## Los doce temas
+
+![Una portada de ejemplo en cada tema de mazo.](docs/guia/temas.png){fig-alt="Doce portadas de ejemplo, una por cada tema de mazo, con el nombre del tema debajo."}
+
+Cuándo conviene cada uno: [Temas y componentes](docs/portal/temas-y-componentes.qmd).

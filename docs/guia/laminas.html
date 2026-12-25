@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Source of temas.png (height 956), recorrido.png and recorrido.en.png (height 292). temas.png serves both languages:
+     outside the slides it has only the theme names. To redraw one, from the repository root:
+     chromium --headless --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1000,956
+       --screenshot=docs/guia/temas.png "file://$PWD/docs/guia/laminas.html#temas"
+     The sections are #temas, #recorrido and #recorrido-en. Each tema-NAME.png is the cover of the catalog in that theme:
+     chromium --headless --window-size=1920,1080 --virtual-time-budget=6000
+       --screenshot=docs/guia/tema-NAME.png "file://$PWD/skills/academic-slides-flow/catalog/NAME.html#1"
+     and then reduced to 576x324. The three plates are saved with a 256-colour palette.
+     Look at each capture: a busy machine can catch the entrance animation half way. -->
+<html lang="es"><meta charset="utf-8">
+<title>Láminas de la guía</title>
+<style>
+  @font-face { font-family:"Space Grotesk"; font-weight:500; src:url(../../skills/academic-slides-flow/assets/fonts/space-grotesk-500.woff2) }
+  @font-face { font-family:"IBM Plex Sans"; font-weight:400; src:url(../../skills/academic-slides-flow/assets/fonts/ibm-plex-sans-400.woff2) }
+  /* Ink and red are the ones of Pingo and his scarf. */
+  :root { --paper:#f4f5f7; --ink:#1b2030; --muted:#5d6472; --hair:#cfd3da; --red:#c8301f }
+  * { box-sizing:border-box; margin:0 }
+  body { width:1000px; background:var(--paper); color:var(--ink); font-family:"IBM Plex Sans",sans-serif }
+  section { display:none; width:1000px; background:var(--paper) }
+  section:target { display:block }
+  h3 { font:500 19px/1.25 "Space Grotesk",sans-serif; letter-spacing:-.01em }
+  p { font-size:15px; line-height:1.4; color:var(--muted); margin-top:5px }
+  #temas { height:956px; padding:44px }
+  .themes { display:grid; grid-template-columns:repeat(3,1fr); gap:28px 24px }
+  .themes img { display:block; width:288px; height:162px; box-shadow:0 0 0 1px var(--hair) }
+  .themes h3 { margin-top:11px }
+  .path { height:292px; padding:22px 44px }
+  .steps { display:grid; grid-template-columns:repeat(6,1fr); position:relative; margin-top:58px }
+  .steps::before { content:""; position:absolute; top:12px; left:12px; width:calc(100% * 5 / 6); border-top:1px solid var(--ink) }
+  .step { position:relative; padding-right:16px }
+  .dot { width:25px; height:25px; border-radius:50%; border:1.5px solid var(--ink); background:var(--paper); margin-bottom:18px }
+  .you .dot { background:var(--red); border-color:var(--red) }
+  .back { position:absolute; top:-30px; left:calc(100% * var(--to) / 6 + 12px); width:calc(100% / 6); height:42px; border:1px dashed var(--red); border-bottom:0 }
+  .back span { position:absolute; top:-11px; left:50%; transform:translateX(-50%); padding:0 8px; background:var(--paper); font-size:15px; color:var(--red); white-space:nowrap }
+  .back::after { content:""; position:absolute; left:-5px; bottom:12px; border:4.5px solid transparent; border-top:7px solid var(--red); border-bottom:0 }
+  .legend { display:flex; gap:32px; margin-top:28px; font-size:15px; color:var(--muted) }
+  .legend span { display:flex; align-items:center; gap:9px }
+  .legend i { width:12px; height:12px; border-radius:50%; border:1.5px solid var(--ink) }
+  .legend .on { background:var(--red); border-color:var(--red) }
+</style>
+<section id="temas"><div class="themes">
+  <div><img src="tema-deportivo.png"><h3>deportivo</h3></div>
+  <div><img src="tema-terminal.png"><h3>terminal</h3></div>
+  <div><img src="tema-metro-deck.png"><h3>metro-deck</h3></div>
+  <div><img src="tema-pizarra.png"><h3>pizarra</h3></div>
+  <div><img src="tema-editorial.png"><h3>editorial</h3></div>
+  <div><img src="tema-bauhaus.png"><h3>bauhaus</h3></div>
+  <div><img src="tema-cuaderno.png"><h3>cuaderno</h3></div>
+  <div><img src="tema-pop.png"><h3>pop</h3></div>
+  <div><img src="tema-retro.png"><h3>retro</h3></div>
+  <div><img src="tema-plano-lavanda.png"><h3>plano-lavanda</h3></div>
+  <div><img src="tema-plano-durazno.png"><h3>plano-durazno</h3></div>
+  <div><img src="tema-plano-menta.png"><h3>plano-menta</h3></div>
+</div></section>
+<section id="recorrido" class="path"><div class="steps">
+  <div class="back" style="--to:1"><span>tus cambios</span></div>
+  <div class="back" style="--to:3"><span>tus cambios</span></div>
+  <div class="step you"><div class="dot"></div><h3>Pedido</h3><p>Decís qué necesitás y das tus fuentes</p></div>
+  <div class="step"><div class="dot"></div><h3>Esquema</h3><p>Propone el tema y una línea por diapositiva</p></div>
+  <div class="step you"><div class="dot"></div><h3>Aprobación 1</h3><p>Leés el esquema y sus tiempos</p></div>
+  <div class="step"><div class="dot"></div><h3>Armado</h3><p>Arma, controla y mira cada diapositiva</p></div>
+  <div class="step you"><div class="dot"></div><h3>Aprobación 2</h3><p>Revisás el PDF terminado</p></div>
+  <div class="step"><div class="dot"></div><h3>Entrega</h3><p>HTML, PDF y, en grupo, guía de expositores</p></div>
+</div><div class="legend"><span><i class="on"></i>Te toca a vos</span><span><i></i>Lo hace el agente</span></div></section>
+<section id="recorrido-en" class="path" lang="en"><div class="steps">
+  <div class="back" style="--to:1"><span>your changes</span></div>
+  <div class="back" style="--to:3"><span>your changes</span></div>
+  <div class="step you"><div class="dot"></div><h3>Request</h3><p>You say what you need and give your sources</p></div>
+  <div class="step"><div class="dot"></div><h3>Outline</h3><p>Proposes the theme and one line per slide</p></div>
+  <div class="step you"><div class="dot"></div><h3>Approval 1</h3><p>You read the outline and its timing</p></div>
+  <div class="step"><div class="dot"></div><h3>Build</h3><p>Builds, checks and looks at every slide</p></div>
+  <div class="step you"><div class="dot"></div><h3>Approval 2</h3><p>You review the finished PDF</p></div>
+  <div class="step"><div class="dot"></div><h3>Delivery</h3><p>HTML, PDF and, for a group, the speaker guide</p></div>
+</div><div class="legend"><span><i class="on"></i>Your turn</span><span><i></i>Done by the agent</span></div></section>
+</html>

@@ -1,0 +1,68 @@
+---
+title: Primer mazo e instalación
+---
+
+## Requisitos
+
+| Para qué | Qué instalar |
+|---|---|
+| Todas las herramientas | Python 3, sin paquetes adicionales |
+| PDF y control con `--dom` | Brave, Chromium o Google Chrome, en el `PATH` |
+| Miniaturas de las páginas | Poppler (`pdftoppm`): `poppler-utils` en Debian y Ubuntu, `poppler` en Arch y Homebrew |
+| Instalar la skill y correr las pruebas | `pytest`, en un entorno virtual, y `rsync` |
+
+Se probó en Linux, con Python 3.14 y Chromium. No hay registro de pruebas en otros sistemas.
+
+## Armar un mazo a mano {#a-mano}
+
+Cloná el repositorio `academic-slides-kit` y corré esto desde su raíz:
+
+```bash
+SKILL="$PWD/skills/academic-slides-flow"
+DECK="$HOME/my-first-deck"
+
+mkdir -p "$DECK"
+cp -r "$SKILL/themes" "$SKILL/assets" "$DECK/"
+sed 's|"\.\./|"|g' "$SKILL/shells/deck.html" > "$DECK/index.html"   # los enlaces parten de la carpeta del mazo
+
+"$SKILL/tools/render.sh" "$DECK/index.html"
+python3 "$SKILL/tools/check_deck.py" "$DECK/index.html" --mode deck --expect 1 --dom
+```
+
+Junto a `index.html` quedan `index.pdf` y una miniatura por página, y el control termina con `overflow: pass`. La carpeta tiene su propia copia de los temas y recursos: sigue funcionando aunque el kit cambie.
+
+Después editá `index.html`:
+
+1. **Tema:** reemplazá `themes/deportivo.css` por otro de [la lista](temas-y-componentes.qmd).
+2. **Diapositivas:** abrí `skills/academic-slides-flow/catalog/index.html`, elegí un componente y copialo de `components/`: su `<style>` una sola vez dentro de `<head>`, y su `<section class="slide">` después de la última diapositiva. El comentario inicial de cada archivo explica cómo usarlo y qué más necesita.
+3. **Notas:** escribí lo que vas a decir en el `<aside class="notes">` de cada diapositiva.
+4. **Control:** repetí los dos últimos comandos, con la cantidad de diapositivas en `--expect`.
+
+![El mazo de ejemplo, completo: `skills/academic-slides-flow/examples/deck/index.html`.](img/mazo.png){fig-alt="Seis diapositivas de ejemplo sobre planificación de procesos: portada, pregunta, escena, número, ciclo y cierre."}
+
+## Presentar
+
+Abrí `index.html` en el navegador.
+
+| Tecla | Acción |
+|---|---|
+| Flechas, Re Pág, Av Pág, Espacio, Enter, Retroceso | Cambiar de diapositiva |
+| Inicio, Fin | Ir a la primera o a la última |
+| `F` | Pantalla completa |
+| `N` | Notas del orador, en la misma pantalla que ve el público |
+
+## Instalar la skill {#instalar}
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest   # una sola vez
+./scripts/sync_skills.sh                                # simulación: muestra qué cambiaría
+./scripts/sync_skills.sh --apply                        # escribe los cambios
+```
+
+Copia la skill a `~/.claude/skills`, `~/.codex/skills` y `~/.pi/agent/skills`, y omite las carpetas que no existen. Antes corre las pruebas, los ejemplos y un control del catálogo, incluso en la simulación; si algo falla, no copia nada.
+
+::: {.callout-warning}
+Las copias instaladas son espejos: al sincronizar se pierde lo que hayas editado o agregado en ellas. Editá en `skills/` y volvé a sincronizar.
+:::
+
+Listo: pedile a tu agente un mazo o una guía. Qué datos necesita y cuándo te consulta está en [Flujo y aprobaciones](flujo.qmd).

@@ -1,0 +1,66 @@
+---
+title: Guides and the speaker guide
+---
+
+A guide makes sense without anyone explaining it. All of them are A4 portrait.
+
+![Class sheet, guide to teach, Editorial and Plano lavanda.](../../../docs/portal/img/guias.png){fig-alt="Four example pages: a class sheet in Metro, a guide to teach in comic style, and the A4 themes Editorial and Plano lavanda."}
+
+## Choose a starting point
+
+The templates are in `skills/academic-slides-flow/examples/`.
+
+| You need to | File | Theme |
+|---|---|---|
+| Compare concepts with the same criteria | `guide-templates/01-comparacion.html` | `metro` |
+| Teach a procedure step by step | `guide-templates/02-problema.html` | `metro` |
+| Practise without notes | `guide-templates/03-recuperacion.html` | `metro` |
+| Rehearse a talk, alone or in a group | `guide-templates/04-guion-solo.html`, `05-guion-grupal.html` | `metro` |
+| Keep one sheet at hand during the class | `guide-templates/06-hoja-clase.html` | `metro` |
+| **Teach**: you give someone a lesson, as in tutoring | `guide-templates/07-guia-ensenar.html` | `comic` |
+| **Explain**: you present to the class and the teacher | `guide-templates/08-guia-explicar.html` | `comic` |
+| Explain a finding | `temas-a4/01-editorial.html` | `editorial-a4` |
+| Show a set-up | `temas-a4/02-plano-lavanda.html` | `plano-lavanda-a4` |
+| Record observations | `temas-a4/03-cuaderno.html` | `cuaderno-a4` |
+| Rehearse a talk, alone | `temas-a4/04-terminal.html` | `terminal-a4` |
+| Rehearse a talk, in a group | `temas-a4/05-bauhaus.html` | `bauhaus-a4` |
+
+`metro` and `comic` are proven; the five A4 themes are experimental. If the guide goes with a deck, the agent asks you whether it is to teach or to explain.
+
+## Copy a template
+
+Copy the HTML to your folder together with what it needs, and remove the `../../` at the start of the link to `themes/`:
+
+| Template | Copy also |
+|---|---|
+| `guide-templates/01` to `06` | `plantillas.css`, `themes/metro.css` and `assets/fonts/` |
+| `guide-templates/07` and `08` | `themes/guides/comic-guide.css` |
+| `temas-a4/04-terminal.html` | `themes/guides/terminal-guide.css` |
+| The others in `temas-a4/` | Nothing |
+
+For a study guide of your own, start from `shells/guide.html`: it is the same procedure as the [first deck](primer-mazo.qmd#a-mano), with `guide.html` instead of `deck.html`. In the check use `--mode guide` and the number of pages in `--expect`; the shell has two.
+
+## Speaker guide {#expositores}
+
+For group work: one panel per slide with who speaks, for how long and which cues to glance at. It is generated from the approved deck and its outline.
+
+![Speaker guide of the example deck.](../../../docs/portal/img/expositores.png){fig-alt="First part of a speaker guide: how Ana, Luis and Sofía share the talk, and one panel per slide with the idea, the cues and the likely questions."}
+
+`$SKILL` is the variable of the [first deck](primer-mazo.qmd#a-mano).
+
+```bash
+python3 "$SKILL/tools/speaker_guide.py" "$SKILL/examples/deck/index.html" "$SKILL/examples/deck/outline.txt" \
+  --out "$HOME/speaker-guide/index.html"
+"$SKILL/tools/render.sh" "$HOME/speaker-guide/index.html"
+python3 "$SKILL/tools/check_deck.py" "$HOME/speaker-guide/index.html" --mode guide --expect 1 --dom
+```
+
+The cues come from the notes of each slide. The labels are in Spanish: idea, what to say, question, transition and source.
+
+```text
+Idea: one sentence. Decir: cue · cue · cue
+Pregunta: likely question? → short answer Transición: line to the next slide
+Fuente: where it comes from
+```
+
+They are cues, not a speech: if a note is too long, the tool names the slide and writes nothing. `Fuente` is not printed. It does not replace an existing guide without `--force`. The notes of the example components are prose: write your own first. The limits of each label are in [Guía de expositores](../../../docs/features/speaker-guide/README.md) (in Spanish).
