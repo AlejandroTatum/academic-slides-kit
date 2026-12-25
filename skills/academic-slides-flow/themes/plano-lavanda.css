@@ -1,0 +1,117 @@
+/* Theme plano-lavanda — technical sheet: side rail, inner frame with crop marks, no grid.
+   Lilac paper, violet ink; soft ink, never near-black. Diagrams, models, systems.
+   Link after deck-base.css. a1 violet, a2 terracotta, a3 teal. Siblings: plano-lavanda, plano-durazno, plano-menta. */
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans-500.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans-600.woff2) format("woff2"); font-weight: 600 700; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Nimbus Sans Narrow"; src: url(../assets/fonts/nimbus-sans-narrow-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Sans Mono"; src: url(../assets/fonts/noto-sans-mono-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Sans Mono"; src: url(../assets/fonts/noto-sans-mono-700.woff2) format("woff2"); font-weight: 600 700; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #F3F0FA; --fg: #3F3762; --muted: #645D84;
+  --a1: #6E4BB8; --a2: #B84A33; --a3: #237365;
+  --alt-bg: #6E4BB8; --alt-fg: #FFFFFF;
+  --display: "Nimbus Sans Narrow", "Arial Narrow", sans-serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "Noto Sans Mono", monospace;
+  --dw: 700; --tt: uppercase; --ls: .005em;
+  --panel: #FCFBFF; --edge: #DCD5EE;
+  --motion: plot;
+  --surface: var(--bg); --rail: color-mix(in srgb, var(--a1) 10%, var(--panel)); --mark: var(--a1); --line: color-mix(in srgb, var(--fg) 30%, transparent);
+}
+.slide, .slide.alt { padding-left: 200px;
+  background: linear-gradient(to right, var(--rail) 0 104px, var(--mark) 104px 108px, transparent 108px), var(--surface); }
+.slide.alt { --surface: var(--alt-bg); --rail: color-mix(in srgb, var(--alt-fg) 14%, var(--alt-bg)); --mark: var(--alt-fg);
+  --line: color-mix(in srgb, var(--alt-fg) 45%, transparent); --a1: var(--alt-fg); --muted: var(--alt-fg);
+  --a1-ink: var(--alt-fg); --a2-ink: #FFDDD3; --a3-ink: #CFF2E8; }
+.slide::before { content: ""; position: absolute; inset: 32px 32px 32px 140px; border: 2px solid var(--line); z-index: 0; pointer-events: none; }
+.slide::after { content: ""; position: absolute; inset: 22px 22px 22px 130px; z-index: 0; pointer-events: none; background:
+  linear-gradient(var(--mark), var(--mark)) left top / 36px 4px no-repeat, linear-gradient(var(--mark), var(--mark)) left top / 4px 36px no-repeat,
+  linear-gradient(var(--mark), var(--mark)) right bottom / 36px 4px no-repeat, linear-gradient(var(--mark), var(--mark)) right bottom / 4px 36px no-repeat; }
+.title { line-height: .96; font-size: 112px; }
+.kicker { letter-spacing: .2em; }
+p { font-weight: 400; }
+.foot { left: 200px; right: 80px; bottom: 54px; }
+
+/* Identity: technical sheet. Cards are drawn boxes on the panel color with a thin outline, a category band and corner
+   ticks (the crop marks of the sheet, made with borders); markers are square mono tags; labels are mono, uppercase. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  --tick: var(--k, var(--a1)); position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 0; }
+.stat-cards li.k1 { --tick: var(--a1); } .stat-cards li.k2 { --tick: var(--a2); } .stat-cards li.k3 { --tick: var(--a3); }
+.stat-cards li:not([class]) { --tick: var(--muted); }
+.deck-compare .compare-side { --tick: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --tick: var(--node); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .stair-steps li, .pipeline-flow .stage { border-top: 8px solid var(--tick); }
+.cycle-grid .cyc, .stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-left: 8px solid var(--tick); }
+.stat-cards li::before, .deck-compare .compare-side::before, .deck-case-map .case-node::before, .stair-steps li::before, .cycle-grid .cyc::before {
+  content: ""; position: absolute; left: -12px; top: -16px; width: 26px; height: 26px; border-left: 4px solid var(--fg); border-top: 4px solid var(--fg); }
+.stat-cards li::after, .deck-compare .compare-side::after, .deck-case-map .case-node::after, .stair-steps li::after, .pipeline-flow .stage::after {
+  content: ""; position: absolute; right: -12px; bottom: -12px; width: 26px; height: 26px; border-right: 4px solid var(--fg); border-bottom: 4px solid var(--fg); }
+.pipeline-flow .stage.pass { background: var(--node); color: #fff; }
+.stair-steps li { background: color-mix(in srgb, var(--k) calc(var(--r) * 5%), var(--panel)); }
+.stat-cards .lbl, .stair-steps .lbl, .cycle-grid .lbl { font-family: var(--display); text-transform: uppercase; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip, .demo-script .expect, .demo-link, .block-role { border-radius: 0; }
+.deck-compare .compare-trait { border-top: 2px dashed var(--line); }
+/* Markers: square mono tags in the category color. */
+.flow-steps .dot, .recap .dot, .rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before, .pin {
+  border-radius: 0; font-family: var(--mono); font-weight: 700; }
+.flow-steps .dot, .recap .dot { background: var(--panel); color: var(--a1-ink); border: 4px solid currentColor; box-shadow: 10px 10px 0 color-mix(in srgb, currentColor 22%, transparent); }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { background: var(--panel); color: var(--a2-ink); }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { background: var(--panel); color: var(--a3-ink); }
+.alt :is(.flow-steps, .recap) li:nth-child(n) .dot { background: transparent; } /* the alt inks are light: no pale panel behind them */
+.stair-steps .n { font-family: var(--mono); font-size: 60px; }
+.rail-timeline .node:not(:last-child)::before { height: 4px; top: 38px; background: var(--fg); opacity: .6; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: color-mix(in srgb, var(--fg) 60%, transparent); }
+.avatar-cards li { border-radius: 0; background: var(--panel); border: 2px solid var(--line); }
+.avatar-cards .meter, .avatar-cards .meter::before { border-radius: 0; }
+.quiz-choice button { border-radius: 0; background: var(--panel); border-width: 2px; border-color: var(--line); }
+/* Code: a listing on the panel with a mono gutter rule. */
+.deck-annotated-code .code-block { background: var(--panel); border: 2px solid var(--line); border-left: 8px solid var(--a1); }
+.deck-annotated-code .code-block span::before { border-right: 2px solid var(--line); padding-right: .6ch; }
+/* Frames: drawn boxes, no offset shadow. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-width: 3px; border-radius: 0; box-shadow: none; }
+.browser-frame .bar i, .terminal-frame .bar i, .browser-frame .url, .terminal-frame .ttl { border-radius: 0; }
+.scatter-cards .paper { border-radius: 0; box-shadow: 10px 10px 0 color-mix(in srgb, var(--alt-fg) 30%, transparent); }
+/* Icons: square tiles on the panel, outlined. */
+.icon-row .icon { border-radius: 0; background: var(--panel); border: 2px solid var(--line); stroke-width: 1.5; }
+/* Figure: drafting strokes, square boxes, mono labels. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 4; stroke-linejoin: miter; }
+.figure-full svg:where(:not(.mascot)) rect { rx: 0; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--mono); font-weight: 700; }
+.figure-full figcaption { font-family: var(--mono); font-size: 30px; }
+.figure-full figcaption::before { content: "FIG. "; font-weight: 700; color: var(--a1-ink); }
+.chart-bars .unit { opacity: .9; }
+/* Kicker and foot: a dimension tick before the label; the foot as a title-block row. */
+.kicker::before { content: ""; display: inline-block; width: 30px; height: 4px; margin-right: 16px; vertical-align: middle; background: currentColor; }
+.foot { font-family: var(--mono); border-top: 2px solid var(--line); padding-top: 12px; }
+.foot .page { padding: 2px 14px; border: 2px solid currentColor; }
+
+/* Dimensioned process: a chain of dimension lines runs under the drawings, one segment per step, and its name is the measure. */
+.flow-steps:has(.state) { padding-inline: 48px; }
+.flow-steps:has(.state) > li { --dim: var(--a1-ink); color: var(--dim); font: 700 56px/1 var(--display); text-transform: uppercase; }
+.flow-steps:has(.state) > li:nth-child(3n+2) { --dim: var(--a2-ink); }
+.flow-steps:has(.state) > li:nth-child(3n) { --dim: var(--a3-ink); }
+.flow-steps .state { margin-bottom: 68px; stroke-width: 4; stroke-linejoin: miter; }
+.flow-steps:has(.state) > li::before { content: ""; position: absolute; left: -50px; right: -50px; top: 192px; height: 48px; background: var(--dim);
+  clip-path: polygon(0 0, 4px 0, 4px 22px, 28px 14px, 28px 22px, calc(100% - 28px) 22px, calc(100% - 28px) 14px, calc(100% - 4px) 22px, calc(100% - 4px) 0, 100% 0,
+  100% 100%, calc(100% - 4px) 100%, calc(100% - 4px) 26px, calc(100% - 28px) 34px, calc(100% - 28px) 26px, 28px 26px, 28px 34px, 4px 26px, 4px 100%, 0 100%); }
+.slide .flow-steps:has(.state) > li:not(:last-child)::after { top: 71px; width: 88px; height: 28px; background: var(--fg);
+  clip-path: polygon(0 12px, 60px 12px, 60px 4px, 100% 50%, 60px 24px, 60px 16px, 0 16px); }
+.slide.alt .flow-steps:has(.state) > li:not(:last-child)::after { background: var(--alt-fg); }
+.flow-steps:has(.state) .back { right: calc(50% - 2.5px); width: calc(var(--back, 1) * (100% + 96px) + 5px); font: 700 34px/1.2 var(--mono); text-transform: none; }
+.flow-steps:has(.state) .back::before { border-width: 5px 5px 0; border-style: dashed; }
+.flow-steps:has(.state) .back::after { left: -11.5px; width: 28px; height: 34px; }
+.flow-steps:has(.state) .desc { color: var(--fg); opacity: 1; font: 400 34px/1.25 var(--body); text-transform: none; }
+.alt .flow-steps:has(.state) .desc { color: inherit; }
+
+/* Dimensioned elevation: each claim is a level between two extension lines, measured on the left by its number. */
+.recap-close .recap > li:has(.claim) { --dim: var(--a1-ink); position: relative; padding: 34px 0; border: 0; border-top: 3px solid var(--line); gap: 8px 48px; }
+.recap-close .recap > li:last-child { border-bottom: 3px solid var(--line); }
+.recap-close .recap > li:nth-child(3n+2) { --dim: var(--a2-ink); }
+.recap-close .recap > li:nth-child(3n) { --dim: var(--a3-ink); }
+.recap-close .recap > li:has(.claim)::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; width: 28px; background: var(--dim);
+  clip-path: polygon(14px 0, 24px 28px, 16px 28px, 16px calc(100% - 28px), 24px calc(100% - 28px), 14px 100%, 4px calc(100% - 28px), 12px calc(100% - 28px), 12px 28px, 4px 28px); }
+.recap-close .recap li:has(.claim) .dot { z-index: 1; align-self: center; width: 96px; height: 80px; border: 0; box-shadow: none; background: var(--surface); }
+.recap-close .recap .claim { text-transform: uppercase; }
+.recap-close .recap .desc { font: 400 34px/1.25 var(--mono); }

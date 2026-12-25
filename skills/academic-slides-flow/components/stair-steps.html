@@ -1,0 +1,45 @@
+<!-- component: stair-steps | deck, every theme
+     A process that builds on itself, drawn as a staircase: the step number (.n), a display .lbl and a short .desc sit on
+     the front of each step. Set --r from 0 to 4 on every li: it is the height of the step.
+     Drawing (optional): an empty <i class="tread"> as first child of EVERY li turns the cards into joined solid steps
+     with a lit top face; a small SVG .goal (70x100 px) in the last li is the flag at the top. No full-size character here.
+     Without .tread the steps are separate cards of growing height.
+     On content slides labels never split a word: assets/fit picks the size where the longest one fits its column (not on .alt).
+     4-5 steps, one category color (--k for shapes and --k-ink for the number, default a1). Mark data-dense at 5.
+     Distribution: top (default, demo); the ladder needs the full width. -->
+<style>
+  :where(.stair-steps) { --k: var(--a1); --k-ink: var(--a1-ink, var(--a1)); list-style: none; margin: 0; padding: 0 12px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; align-items: end; } /* 12px: corner ticks of the plano themes, or assets/fit counts them as overflow */
+  :where(.stair-steps li) { --r: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: calc(250px + var(--r) * 52px); padding: 26px 22px 30px;
+    border-top: 14px solid var(--k); background: color-mix(in srgb, var(--k) calc(8% + var(--r) * 4%), transparent); }
+  :where(.stair-steps .n) { margin-bottom: auto; font: var(--dw) 76px/1 var(--display); color: var(--k-ink); }
+  :where(.stair-steps .lbl) { overflow-wrap: anywhere; font: var(--dw) 40px/1.05 var(--display); text-transform: var(--tt); letter-spacing: var(--ls); }
+  :where(.stair-steps .desc) { font-size: 30px; line-height: 1.25; }
+  /* Solid steps. This rule must win over the card look of any theme: steps join, stand straight and end in their tread. */
+  .stair-steps li:has(> .tread) { position: relative; isolation: isolate; border-top: 0; border-radius: 0; rotate: none; padding: 46px 22px 30px 26px; }
+  :where(.stair-steps:has(.tread)) { gap: 0; padding-top: 34px; }
+  :where(.stair-steps:has(.goal)) { padding-top: 124px; }
+  :where(.stair-steps li:has(> .tread)) { justify-content: flex-start; min-height: calc(270px + var(--r) * 76px); }
+  :where(.stair-steps li:has(> .tread) .n) { margin-bottom: 6px; }
+  :where(.stair-steps li:has(> .tread) .lbl) { font-size: 48px; }
+  :where(.stair-steps li:has(> .tread) .desc) { font-size: 36px; }
+  :where(.stair-steps .tread) { position: absolute; inset: 0; z-index: -1; border-top: 18px solid var(--k); background: color-mix(in srgb, var(--k) 16%, transparent); }
+  :where(.stair-steps .tread)::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% + 17px); height: 34px;
+    background: color-mix(in srgb, var(--k) 45%, var(--bg)); clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%); }
+  :where(.stair-steps .goal) { position: absolute; right: 44px; bottom: calc(100% + 14px); display: block; fill: var(--k); stroke: var(--fg); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .stair-steps > li[data-anim]:has(> .tread) { animation-name: stair-climb; }
+    @keyframes stair-climb { from { opacity: 0; translate: 0 60px; } }
+  }
+</style>
+<section class="slide" id="escalera" data-dense>
+  <p class="kicker">Método · ejemplo ilustrativo</p>
+  <h1 class="title sm">Cada paso apoya al siguiente</h1>
+  <ol class="stair-steps">
+    <li class="fx" style="--r: 0"><i class="tread"></i><span class="n">1</span><span class="lbl">Reglas</span><span class="desc">Acuerdos del equipo</span></li>
+    <li class="fx" style="--r: 1"><i class="tread"></i><span class="n">2</span><span class="lbl">Requisitos</span><span class="desc">Qué y para quién</span></li>
+    <li class="fx" style="--r: 2"><i class="tread"></i><span class="n">3</span><span class="lbl">Plan</span><span class="desc">Cómo se construye</span></li>
+    <li class="fx" style="--r: 3"><i class="tread"></i><span class="n">4</span><span class="lbl">Tareas</span><span class="desc">Trabajo por historia</span>
+      <svg class="goal" width="70" height="100" viewBox="0 0 70 100" aria-hidden="true"><path d="M10 8h54L50 26l14 18H10Z"/><path fill="none" stroke-width="7" d="M10 5v90"/></svg></li>
+  </ol>
+  <aside class="notes">Ejemplo ilustrativo sin datos medidos. La escalera sube porque cada archivo depende del anterior; la bandera marca el trabajo listo para empezar.</aside>
+</section>

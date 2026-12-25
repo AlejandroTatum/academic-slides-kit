@@ -1,0 +1,71 @@
+<!-- component: chart-bars | deck, every theme
+     Vertical column chart for 3-7 categories, HTML and CSS only (no canvas, no library).
+     Distributions: split (demo) and top (default); with split keep 3-5 bars and a one-word callout
+     (a longer one crosses the neighbor value).
+     Data contract: .chart-bars > .plot > .bar, one .bar per category, in display order.
+       style="--v: 72"   bar height as percent of the scale maximum (0-100). Choose the scale so that the
+                         four light gridlines (25, 50, 75, 100 %) are round values, and name it in .unit.
+       .val              value label above the bar (≥ 40px). Add class count to count it up on screen.
+       .fill             the bar itself (empty span).
+       .cat              category label below the baseline (≥ 28px, up to ~10 characters).
+       .call             optional callout inside one bar, drawn above its value with a leader line
+                         (centered; aligned to the bar edge on the first and last bar). One per chart.
+       .unit             figcaption: the unit and what the scale means (e.g. "ms · escala 0-20").
+     Variants: .bar.hi is the highlighted bar in --a1 (one per chart); the rest are a neutral tone of the
+     text color. Use .k1 .k2 .k3 on bars instead when bars are categories with named colors (--a1 --a2 --a3).
+     --h on .chart-bars sets the plot height (default 360px).
+     Motion (screen only): bars grow from the baseline with a stagger, values fade in after their bar,
+     the callout appears last (≤ 2 s). Print and reduced motion show the final chart. -->
+<style>
+  :where(.chart-bars) { margin: 0; display: flex; flex-direction: column; gap: 0; }
+  :where(.chart-bars .plot) { position: relative; height: var(--h, 360px); display: flex; align-items: flex-end; justify-content: center; gap: 64px;
+    padding: 0 48px; margin-bottom: 76px; border-bottom: 5px solid currentColor; }
+  :where(.chart-bars .plot)::before, :where(.chart-bars .plot)::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none;
+    border-top: 2px dashed color-mix(in srgb, currentColor 22%, transparent); border-bottom: 2px dashed color-mix(in srgb, currentColor 22%, transparent); }
+  :where(.chart-bars .plot)::before { top: 0; bottom: 25%; }
+  :where(.chart-bars .plot)::after { top: 25%; bottom: 50%; }
+  :where(.chart-bars .bar) { --k: color-mix(in srgb, currentColor 32%, transparent); --d: 0; position: relative; z-index: 1; flex: 1 1 0; max-width: 220px; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end; }
+  :where(.chart-bars .bar:nth-child(2)) { --d: 1; } :where(.chart-bars .bar:nth-child(3)) { --d: 2; }
+  :where(.chart-bars .bar:nth-child(4)) { --d: 3; } :where(.chart-bars .bar:nth-child(5)) { --d: 4; }
+  :where(.chart-bars .bar:nth-child(6)) { --d: 5; } :where(.chart-bars .bar:nth-child(7)) { --d: 6; }
+  :where(.chart-bars .bar.k1, .chart-bars .bar.hi) { --k: var(--a1); }
+  :where(.chart-bars .bar.k2) { --k: var(--a2); } :where(.chart-bars .bar.k3) { --k: var(--a3); }
+  :where(.chart-bars .fill) { display: block; width: 100%; height: calc(var(--v) * 1%); background: var(--k); border-radius: 6px 6px 0 0; transform-origin: bottom; }
+  :where(.chart-bars .val) { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * 1% + 12px); text-align: center;
+    font: var(--dw) 56px/1 var(--display); letter-spacing: var(--ls); font-variant-numeric: tabular-nums; }
+  :where(.chart-bars .bar.hi .val) { color: var(--a1-ink); }
+  :where(.chart-bars .cat) { position: absolute; left: -32px; right: -32px; top: calc(100% + 18px); text-align: center; font-size: 34px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+  :where(.chart-bars .bar.hi .cat) { color: var(--a1); }
+  :where(.chart-bars .call) { position: absolute; left: 50%; bottom: calc(var(--v) * 1% + 104px); transform: translateX(-50%); width: max-content; max-width: 460px;
+    padding: 14px 22px; border: 3px solid var(--a1); border-radius: 10px; background: var(--bg); color: var(--fg);
+    font-size: 30px; font-style: normal; font-weight: 600; line-height: 1.2; text-align: center; }
+  :where(.alt .chart-bars .call) { background: var(--alt-bg); color: var(--alt-fg); }
+  :where(.chart-bars .call)::after { content: ""; position: absolute; left: 50%; top: 100%; height: 30px; border-left: 3px solid var(--a1); }
+  :where(.chart-bars .bar:first-child .call) { left: 0; transform: none; }
+  :where(.chart-bars .bar:first-child .call)::after { left: 40px; }
+  :where(.chart-bars .bar:last-child .call) { left: auto; right: 0; transform: none; }
+  :where(.chart-bars .bar:last-child .call)::after { left: auto; right: 40px; }
+  :where(.chart-bars .unit) { font: 600 28px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75; text-align: right; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :where(body:not(.print) .slide.active .chart-bars .fill) { animation: chart-bars-grow .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * 110ms + 250ms); }
+    :where(body:not(.print) .slide.active .chart-bars .val) { animation: chart-bars-fade .35s ease both; animation-delay: calc(var(--d) * 110ms + 700ms); }
+    :where(body:not(.print) .slide.active .chart-bars .call) { animation: chart-bars-fade .35s ease both; animation-delay: 1.6s; }
+  }
+  @keyframes chart-bars-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes chart-bars-fade { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+</style>
+<section class="slide split" id="barras">
+  <p class="kicker">Planificación de CPU</p>
+  <h1 class="title sm">SJF minimiza la espera promedio</h1>
+  <figure class="chart-bars" role="img" aria-label="Espera promedio en milisegundos: FCFS 17, RR con quantum 10 9,7, RR con quantum 4 5,7, SJF 3">
+    <div class="plot">
+      <div class="bar" style="--v: 85"><b class="val count">17</b><span class="fill"></span><span class="cat">FCFS</span></div>
+      <div class="bar" style="--v: 48.5"><b class="val count">9,7</b><span class="fill"></span><span class="cat">RR q=10</span></div>
+      <div class="bar" style="--v: 28.5"><b class="val count">5,7</b><span class="fill"></span><span class="cat">RR q=4</span></div>
+      <div class="bar hi" style="--v: 15"><b class="val count">3</b><span class="fill"></span><span class="cat">SJF</span><em class="call">Mínimo</em></div>
+    </div>
+    <figcaption class="unit">Espera promedio · ms · escala 0-20</figcaption>
+  </figure>
+  <aside class="notes">Tres procesos llegan juntos: P1 dura 24 ms, P2 y P3 duran 3 ms. FCFS en orden P1, P2, P3 da esperas 0, 24 y 27: promedio 17 ms (efecto convoy). Round Robin con quantum 10 da 9,7 ms y con quantum 4 da 5,7 ms. SJF atiende primero a los cortos: esperas 0, 3 y 6, promedio 3 ms, el mínimo posible para este lote.</aside>
+</section>

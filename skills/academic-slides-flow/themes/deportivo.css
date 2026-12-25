@@ -1,0 +1,230 @@
+/* Theme deportivo — tokens and base slide chrome.
+   Font URLs are relative to this file. Copy themes/ and assets/ together. */
+
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-500.woff2) format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-600.woff2) format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-700.woff2) format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-800.woff2) format("woff2"); font-weight: 800; font-display: block; }
+
+:root {
+  --ink: #17181C;
+  --coal: #131316;
+  --paper: #F4F4F7;
+  --white: #FFFFFF;
+  --yellow: #FFD600;
+  --gold: #D9A800;
+  --blue: #3D6BFF;
+  --blue-l: #7395FF;
+  --muted: #6B6E7A;
+  --display: "Barlow", system-ui, sans-serif;
+  --text: "Barlow", system-ui, sans-serif;
+  /* deck-base token contract, so shared components work in this theme */
+  --bg: var(--paper); --fg: var(--ink);
+  --a1: var(--blue); --a2: var(--gold); --a3: var(--blue-l); --dot-fg: #000000;
+  --a1-ink: #2450E0; --a2-ink: #8A5F00; --a3-ink: #4D66B8;
+  --alt-bg: var(--coal); --alt-fg: var(--white);
+  --body: var(--text); --mono: var(--text);
+  --dw: 800; --tt: uppercase; --ls: -.01em;
+  --motion: sweep;
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: var(--text); color: var(--ink); }
+p { font-size: 32px; font-weight: 600; line-height: 1.3; margin: 0; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 96px 120px 150px; opacity: 0;
+  pointer-events: none; transition: opacity .4s; background: var(--paper); color: var(--ink); overflow: hidden; }
+.slide.active { opacity: 1; pointer-events: auto; }
+.slide.dark, .slide.alt { background: var(--coal); color: var(--white); }
+.dark, .alt { --a1: var(--yellow); --a2: var(--blue-l); --a3: var(--white); }
+.blue { --a1: var(--yellow); --a2: var(--white); --a3: var(--coal); }
+.dark, .alt, .blue { --a1-ink: var(--a1); --a2-ink: var(--a2); --a3-ink: var(--a3); }
+.slide.blue { background: var(--blue); color: var(--white); }
+.slide.yellow { background: var(--yellow); color: var(--ink); }
+.slide > * { position: relative; z-index: 1; }
+.notes { display: none; }
+
+.kicker { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; font: 800 26px/1 var(--text); letter-spacing: .2em;
+  text-transform: uppercase; color: var(--a1-ink); }
+.kicker::before { content: ""; width: 56px; height: 6px; background: currentColor; }
+.dark .kicker, .alt .kicker { color: var(--yellow); }
+.blue .kicker, .yellow .kicker { color: inherit; }
+.title { font: italic 800 104px/1 var(--display); letter-spacing: var(--ls); margin: 0; text-wrap: balance; }
+.title.xl { font-size: 128px; }
+.title.sm { font-size: 86px; }
+/* One display face: the broadcast italic of the cover also carries every hero number, the drawn cover and the claims of the close. */
+.big-number .num, .recap .claim, .stat-hero .hero-num .count, .slide.section-divider > .sec-num, .slide.editorial-cover h1 { font-style: italic; }
+.big-number .unit { margin-left: .12em; } /* the slant of the last digit eats the space */
+.recap .claim { text-transform: uppercase; }
+.a { color: var(--a1-ink); }
+.dark .a, .blue .a { color: var(--yellow); }
+
+.foot { position: absolute; left: 120px; right: 120px; bottom: 46px; display: flex; justify-content: space-between; align-items: center;
+  font: 800 22px var(--text); letter-spacing: .16em; z-index: 3; }
+.foot .page { border: 3px solid currentColor; border-radius: 999px; padding: 6px 20px; letter-spacing: .04em; }
+.foot .bar { position: absolute; left: -120px; bottom: -46px; height: 10px; background: var(--yellow); }
+.yellow .foot .bar { background: var(--ink); }
+
+/* Identity: team kit. Cards are white jerseys with a heavy color band across the top, numbers are heavy jersey
+   numerals on rounded patches, frames sit on the yellow hard shadow of the live monitor. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  --band: var(--k, var(--blue)); background: var(--white); color: var(--ink); border: 0; border-top: 22px solid var(--band); border-radius: 0 0 20px 20px; }
+.stat-cards li.k1 { --band: var(--a1); } .stat-cards li.k2 { --band: var(--a2); } .stat-cards li.k3 { --band: var(--a3); }
+.stat-cards li:not([class]) { --band: var(--ink); }
+.deck-compare .compare-side { --band: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --band: var(--node); }
+.cycle-grid .cyc { border-top: 0; border-left: 22px solid var(--band); border-radius: 0 20px 20px 0; }
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-top: 0; border-left: 16px solid var(--band); border-radius: 0 16px 16px 0; }
+.stair-steps li { background: var(--white); }
+.stat-cards .big { font-size: 96px; white-space: nowrap; color: var(--ink); } /* jersey numerals in ink; the band carries the category */
+.pipeline-flow .stage.pass { background: var(--coal); color: var(--white); }
+.pipeline-flow .stage.pass .lbl, .pipeline-flow .stage.pass .tag { color: var(--yellow); }
+.stat-cards .big, .stair-steps .n, .stat-hero .hero-num .count { font-family: var(--display); font-weight: var(--dw); }
+.stair-steps .n { color: var(--white); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--band); }
+.deck-case-map .case-role, .pipeline-flow .tag { font-weight: 800; letter-spacing: .2em; }
+/* Markers: jersey patches — rounded squares, heavy numerals, ink outline. */
+.flow-steps .dot, .recap .dot, .rail-timeline .pt, .cycle-grid .n, .deck-annotated-code .code-note::before {
+  border-radius: 26%; border: 6px solid var(--ink); font-family: var(--display); font-weight: var(--dw); }
+.rail-timeline .pt { box-shadow: 0 0 0 8px var(--bg); }
+.dark .flow-steps .dot, .dark .recap .dot, .alt .flow-steps .dot, .alt .recap .dot { border-color: var(--white); }
+.avatar-cards .avatar, .quiz-choice .key, .pin { border-radius: 26%; font-family: var(--display); font-weight: var(--dw); }
+.rail-timeline .node:not(:last-child)::before { height: 12px; top: 34px; background: var(--ink); }
+.rail-timeline .node:not(:last-child)::after { border-left-color: var(--ink); }
+.avatar-cards li { background: var(--white); }
+.quiz-choice button { background: var(--white); border-width: 5px; border-radius: 0 0 18px 18px; border-top-width: 16px; }
+/* Code: the coal board with a yellow band. */
+.deck-annotated-code .code-block { background: var(--coal); color: var(--white); border-left: 16px solid var(--yellow); border-radius: 0 20px 20px 0; }
+.deck-annotated-code .code-block span::before { color: #9B9DA8; }
+.deck-annotated-code .code-block .hl { background: color-mix(in srgb, var(--blue) 45%, transparent); }
+/* Frames: ink outline and the yellow monitor shadow. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border: 5px solid var(--ink); border-radius: 20px; box-shadow: 14px 14px 0 var(--yellow); }
+.sheet-frame { border-radius: 0; }
+.scatter-cards .paper { border-radius: 0 0 14px 14px; border-top: 16px solid var(--yellow); }
+/* Icons: coal tiles, category stroke (the plain accent: the ink tokens are for paper). */
+.icon-row .icon { --a1-ink: var(--a1); --a2-ink: var(--a2); --a3-ink: var(--a3); background: var(--coal); border-radius: 30%; stroke-width: 2.25; }
+/* Figure: bold strokes, rounded, uppercase labels. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 9; stroke-linejoin: round; }
+.figure-full svg:where(:not(.mascot)) text { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+
+#notes { position: absolute; left: 40px; right: 40px; bottom: 110px; z-index: 6; display: none; padding: 22px 28px; border-radius: 18px;
+  background: rgba(19, 19, 22, .95); color: #E6E6EC; border: 3px solid var(--yellow); font: 500 28px/1.4 var(--text); }
+body.show-notes #notes { display: block; }
+
+/* Broadcast opener: angled field behind Pingo, subject strap and lower third. */
+.slide.alt.cover.has-mascot:has(> .mascot.in) {
+  gap: 32px;
+  &::before { content: ""; position: absolute; inset: 0 auto 0 1220px; width: 450px;
+    transform: skewX(-20deg); transform-origin: bottom left; background: var(--blue);
+    border-left: 22px solid var(--coal); box-shadow: -22px 0 var(--yellow), 450px 0 #254dde; }
+  & > .kicker { align-self: flex-start; padding: 16px 48px 16px 24px; background: var(--yellow); color: var(--ink);
+    letter-spacing: .08em; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%); }
+  & > .kicker::before { content: none; }
+  & > .title { font: italic 800 108px/.98 var(--text); letter-spacing: -.025em; }
+  & > .title.xl { font-size: 144px; }
+  & > .lead { margin: 0 -540px 0 0; border-left: 28px solid var(--yellow); font-weight: 800; text-transform: uppercase; }
+  & > .lead::after { content: ""; margin-left: auto; width: 28px; height: 100%;
+    transform: skewX(-20deg); background: var(--ink);
+    box-shadow: -44px 0 var(--ink), -88px 0 var(--ink), -132px 0 var(--ink), -176px 0 var(--ink); }
+}
+
+/* A single scoreboard with contrasting team straps and aligned score cells. */
+.deck-compare:has(.compare-draw) {
+  & .compare-pair { padding: 0; column-gap: 8px; }
+  & .compare-side { justify-content: stretch; padding: 0; border: 0; border-radius: 0; }
+  & .compare-side h2 { align-self: stretch; display: flex; align-items: center; margin: 0; padding: 10px 36px;
+    background: #204bd1; color: var(--white); font: italic 800 60px/1 var(--text); text-transform: uppercase; }
+  & .compare-side + .compare-side h2 { background: var(--yellow); color: var(--ink); }
+  & .compare-draw { margin: 16px 30px; }
+  & .compare-trait { align-self: stretch; padding: 0 0 0 24px; background: var(--ink); color: var(--white); border-color: var(--white); }
+  & .compare-trait[data-mark="no"]::before { background: var(--paper); }
+  & .compare-trait b { align-self: stretch; display: grid; place-items: center; min-width: 128px; padding: 12px 24px;
+    background: var(--side); color: black; font: 800 54px/1 var(--text); }
+  & .compare-takeaway { background: none; color: var(--ink); border-left: 22px solid var(--blue); padding: 0 24px; font-style: italic; }
+}
+
+/* Match statistics: separate the headline from the measured plot. */
+.slide.split:not(.rev):has(.chart-bars) {
+  &::before { content: ""; position: absolute; inset: 0 62% 0 -120px; background: var(--coal);
+    transform: skewX(-6deg); border-right: 24px solid var(--yellow); box-shadow: 20px 0 var(--blue); }
+  & > .kicker { color: var(--yellow); }
+  & > .lead { color: var(--white); }
+  & > .title { --a1-ink: var(--yellow); color: var(--white); font: italic 800 96px/.98 var(--text); letter-spacing: -.025em; }
+}
+/* Include the leader and one-line callout above a full-scale bar in the fitted height. */
+.slide.split .chart-bars:has(.call) { padding-top: 170px; }
+.chart-bars {
+  & .bar:not(.hi, .k1, .k2, .k3) { --k: var(--blue); }
+  & .bar.hi { --k: var(--yellow); }
+  & .fill { border-radius: 0; }
+  & .val { font: italic 800 58px/1 var(--text); }
+  & .bar.hi .val { color: inherit; }
+  & .cat { top: 100%; padding: 6px 0; background: var(--ink); color: var(--white); font-weight: 800; }
+  & .bar.hi .cat, & .call { background: var(--yellow); color: var(--ink); }
+  & .call { padding-inline: 12px; border: 0; border-radius: 0; font-weight: 800; }
+  & .call::after { border-color: var(--ink); }
+  :is(.dark, .alt) & .call::after { border-color: var(--yellow); }
+}
+
+/* Race clock above the track, starting order in the lower ticker. */
+.slide:has(.illustrated-timeline) {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; gap: 16px 0;
+  & > .kicker { margin: 0; padding: 0 36px; background: var(--yellow); color: var(--ink); letter-spacing: .08em; }
+  & > .kicker::before { content: none; }
+  & > .title { --a1-ink: var(--yellow); padding: 14px 40px; background: var(--ink); color: var(--white); font: italic 800 88px/1 var(--text);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 44px) 100%, 0 100%); }
+  & > :is(.fit, .illustrated-timeline) { grid-column: 1 / -1; grid-row: 2; align-self: center; }
+  & > .lead { grid-area: 3 / 1 / 4 / -1; max-width: none; padding: 14px 32px; background: #204bd1;
+    border-left: 24px solid var(--yellow); color: var(--white); font-weight: 700; }
+  & .fcfs rect { fill: #204bd1; }
+  & .fcfs text { fill: var(--white); font-style: italic; }
+  & .fcfs g:nth-child(2) rect { fill: var(--ink); }
+  & .fcfs g:last-child rect, & .poses .rim { fill: var(--yellow); }
+  & .fcfs g:last-child text { fill: var(--ink); }
+  & .wait { stroke: var(--blue); }
+}
+
+/* Lineup: leave the 170px illustrations and arrow lanes in place. */
+.slide:has(.flow-steps .state) {
+  &:not(.split) { gap: 24px; }
+  & > .kicker { align-self: flex-start; justify-self: start; margin: 0; padding: 12px 28px; color: var(--white); background: #204bd1; }
+  &.center > .kicker { align-self: center; }
+  & > .kicker::before { background: var(--yellow); }
+  & > .title { font: italic 800 96px/1 var(--text); }
+  & .flow-steps > li { isolation: isolate; color: var(--white); font: italic 800 44px/1.1 var(--text);
+    text-transform: uppercase; padding-inline: 12px; padding-bottom: 20px; gap: 36px; }
+  & .flow-steps > li::before { content: ""; position: absolute; z-index: -1; inset: 186px 0 0;
+    background: var(--ink); border-top: 10px solid var(--blue); transform: skewX(-6deg); }
+  & .flow-steps > li:has(.back)::before { background: #204bd1; border-color: var(--yellow); }
+  & .flow-steps > li:not(:last-child)::after { color: var(--ink); }
+  & .flow-steps .back { color: #204bd1; }
+  &:is(.dark, .alt) .flow-steps > li:not(:last-child)::after { color: var(--white); }
+  &:is(.dark, .alt) .flow-steps .back { color: var(--yellow); }
+  & .flow-steps .desc { margin-top: -24px; padding-inline: 16px; font: 500 32px/1.2 var(--text); text-transform: none; opacity: 1; }
+}
+
+/* Final score: reverse the clock face and carry the verdict on a full-width strap. */
+.slide.visual-close {
+  & > svg { --bg: var(--coal); --turn: var(--yellow); --metal: var(--blue); }
+  background: var(--coal); color: var(--white); gap: 24px;
+  & > h2 { align-self: flex-start; padding: 0 0 0 36px; border-left: 26px solid var(--yellow);
+    text-align: left; text-transform: uppercase; font: italic 800 116px/1 var(--text); }
+  & .time { font: italic 800 84px var(--text); }
+  & > p { background: #204bd1; border-left: 26px solid var(--yellow); padding: 24px 36px;
+    text-align: left; font-weight: 700; clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%); }
+}
+
+@page { size: 1920px 1080px; margin: 0; }
+body.print { overflow: visible; height: auto; background: var(--paper); }
+body.print #stage { position: static; transform: none !important; height: auto; overflow: visible; }
+body.print #notes, body.print button.rerun { display: none; }
+body.print .slide { position: relative; opacity: 1; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+body.print .slide:last-child { break-after: auto; page-break-after: auto; }
+@media print {
+  html, body { overflow: visible; height: auto; background: var(--paper); }
+  #stage { position: static; transform: none !important; height: auto; overflow: visible; }
+  #notes, button.rerun { display: none; }
+  .slide { position: relative; opacity: 1; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+}

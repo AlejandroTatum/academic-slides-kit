@@ -1,0 +1,58 @@
+<!-- component: schedule-compare | deck, every theme
+     Distribution: top. Both rows use x = 320 + 120 × ms. Label each run at its midpoint.
+     Align each pointer with the first edge of C. The dashed seam marks a renewed quantum.
+     The arrow traces the earlier start; the static drawing needs no interaction. -->
+<style>
+  .schedule-compare { margin: 0; }
+  .schedule-compare svg { display: block; width: 100%; max-height: 550px; }
+  .schedule-compare text { fill: var(--fg); font: 700 38px var(--body); text-anchor: middle; }
+  .schedule-compare .ticks text { font: 600 36px var(--mono); }
+  .schedule-compare .policy { text-anchor: end; }
+  .schedule-compare rect { stroke: var(--fg); stroke-width: 4; }
+  .schedule-compare :is(.fcfs, .rr) text { font-size: 54px; }
+  .schedule-compare .starts { stroke: color-mix(in srgb, var(--a3) 48%, var(--fg)); stroke-width: 8; fill: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .schedule-compare .advance {
+      stroke-dasharray: 1; animation: schedule-advance 1.25s ease-in-out .5s both;
+    }
+    @keyframes schedule-advance { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+</style>
+<section class="slide" id="inicio-de-c" data-dense>
+  <p class="kicker">Simulación · FCFS frente a round robin</p>
+  <h1 class="title sm">C espera la mitad</h1>
+  <p class="lead">Sin costo de cambio, ambas terminan a los 10 ms.</p>
+  <figure class="schedule-compare">
+    <svg viewBox="0 0 1600 560" role="img" aria-label="FCFS: A de 0 a 6, B de 6 a 8 y C de 8 a 10 ms. Round robin con turnos de 2 ms: A, B, C, A y A. C empieza a los 4 ms en vez de a los 8. Ambos terminan a los 10 ms.">
+      <path d="M320 70V476 M560 70V476 M800 70V476 M1040 114V476 M1280 110V360 M1280 464V476 M1520 114V476" stroke="currentColor" stroke-width="3" stroke-dasharray="6 9" opacity=".38"/>
+      <text class="policy" x="280" y="48">Tiempo (ms)</text>
+      <g class="ticks">
+        <text x="320" y="48">0</text><text x="560" y="48">2</text>
+        <text x="800" y="48">4</text><text x="1040" y="48">6</text>
+        <text x="1280" y="48">8</text><text x="1520" y="48">10</text>
+      </g>
+      <text class="policy" x="280" y="211">FCFS</text>
+      <g class="fcfs">
+        <g><rect x="320" y="140" width="720" height="104" fill="color-mix(in srgb, var(--a1) 38%, var(--bg))"/><text x="680" y="211">A</text></g>
+        <g><rect x="1040" y="140" width="240" height="104" fill="color-mix(in srgb, var(--a2) 38%, var(--bg))"/><text x="1160" y="211">B</text></g>
+        <g><rect x="1280" y="140" width="240" height="104" fill="color-mix(in srgb, var(--a3) 38%, var(--bg))"/><text x="1400" y="211">C</text></g>
+      </g>
+      <text class="policy" x="280" y="399">Round robin</text>
+      <text class="policy" x="280" y="447">Turnos: 2 ms</text>
+      <g class="rr">
+        <g><rect x="320" y="360" width="240" height="104" fill="color-mix(in srgb, var(--a1) 38%, var(--bg))"/><text x="440" y="431">A</text></g>
+        <g><rect x="560" y="360" width="240" height="104" fill="color-mix(in srgb, var(--a2) 38%, var(--bg))"/><text x="680" y="431">B</text></g>
+        <g><rect x="800" y="360" width="240" height="104" fill="color-mix(in srgb, var(--a3) 38%, var(--bg))"/><text x="920" y="431">C</text></g>
+        <g><rect x="1040" y="360" width="480" height="104" fill="color-mix(in srgb, var(--a1) 38%, var(--bg))"/><text x="1280" y="431">A</text></g>
+      </g>
+      <path d="M1280 360v25m0 56v23" stroke="currentColor" stroke-width="4" stroke-dasharray="7 5"/>
+      <g class="starts">
+        <path d="M1280 110V244 M800 360V498"/>
+        <path class="advance" pathLength="1" d="M1280 244V302H800V349m-18-20 18 20 18-20"/>
+      </g>
+      <text x="1280" y="101">C empieza a los 8 ms</text>
+      <text x="800" y="541">C empieza a los 4 ms</text>
+    </svg>
+  </figure>
+  <aside class="notes">Simulación: llegada a los 0 ms en orden A, B, C; ráfagas de 6, 2 y 2 ms. Con un quantum de 2 ms, A vuelve al final de la cola. Cuando C termina, solo queda A: usa dos turnos consecutivos. Cambia la primera respuesta de C, no el trabajo total.</aside>
+</section>

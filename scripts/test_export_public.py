@@ -1,0 +1,170 @@
+"""The public export never carries private terms, private folders or the terms themselves."""
+from __future__ import annotations
+
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+SCRIPT = Path(__file__).resolve().parent / "export_public.sh"
+SHARED = "content/institution/private-terms.txt"
+OWN = "repo/odd/private-terms.txt"
+PROFILES = "skills/academic-slides-flow/references/profiles"
+BODY = "\nEjemplo:\n\nowner: quien corresponda\nverified: 50e67a2\n\n---\n"
+DOC = "---\ntitle: Guía\nowner: Fulano\nverified: 50e67a2\n---\n" + BODY
+PUBLIC_DOC = "---\ntitle: Guía\nowner: academic-slides-kit contributors\nverified: TBD\n---\n" + BODY
+
+
+def git(repo: Path, *args: str) -> None:
+    subprocess.run(["git", "-c", "user.name=T", "-c", "user.email=t@example.org", *args], cwd=repo, check=True, capture_output=True)
+
+
+def commit(repo: Path, name: str, text: str) -> None:
+    (repo / name).parent.mkdir(parents=True, exist_ok=True)
+    (repo / name).write_text(text, encoding="utf-8")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "y")
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    for name, text in {"README.md": "Hola\n", "docs/guia.md": DOC, "docs/README.md": BODY, "odd/a.md": "Fulano de Tal\n",
+                       "odd/private-terms.txt": "# deck titles\nmengano\n", "proposals/x.html": "Fulano\n",
+                       "design/x.html": "Mengano\n", f"{PROFILES}/a.md": "Fulano\n",
+                       "skills/academic-slides-flow/references/flow.md": "ok\n"}.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, encoding="utf-8")
+    (root / "logo.png").write_bytes(b"\x89PNG\x00\x00")
+    (root / "scripts").mkdir()
+    (root / "scripts" / SCRIPT.name).write_bytes(SCRIPT.read_bytes())
+    git(root, "init", "-q")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "x")
+    (tmp_path / SHARED).parent.mkdir(parents=True)
+    (tmp_path / SHARED).write_text("# people\nfulano\n\n", encoding="utf-8")
+    return root
+
+
+def run(repo: Path, target: Path, content: Path | None = None, *args: str) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "REPORT_CONTENT_ROOT": str(content or repo.parent / "content")}
+    return subprocess.run(["bash", str(repo / "scripts" / SCRIPT.name), str(target), *args], cwd=repo, env=env,
+                          capture_output=True, text=True, check=False)
+
+
+def test_exports_the_commit_without_the_private_folders(repo: Path, tmp_path: Path) -> None:
+    (repo / "uncommitted.txt").write_text("Fulano\n", encoding="utf-8")
+    target = tmp_path / "out"
+    done = run(repo, target)
+    assert done.returncode == 0, done.stderr
+    assert sorted(p.name for p in target.iterdir()) == [".gitignore", "README.md", "docs", "logo.png", "scripts", "skills"]
+    assert (target / PROFILES).parent.is_dir() and not (target / PROFILES).exists()
+    assert "logo.png" in done.stdout  # binary files are listed for a person to look at
+
+
+def test_owner_and_verified_are_rewritten_only_in_the_front_matter_of_the_export(repo: Path, tmp_path: Path) -> None:
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 0, done.stderr
+    assert (tmp_path / "out/docs/guia.md").read_text(encoding="utf-8") == PUBLIC_DOC
+    assert (tmp_path / "out/docs/README.md").read_text(encoding="utf-8") == BODY
+    assert (repo / "docs/guia.md").read_text(encoding="utf-8") == DOC
+
+
+@pytest.mark.parametrize("name, text", [("tools/b.py", "# FULANO\n"), ("tools/c.py", "x = 1  # Mengano\n"),
+                                        ("docs/otra.md", "---\nowner: x\n---\nowner: Fulano\n"), ("docs/fulano.md", "ok\n")])
+def test_a_term_of_either_file_stops_the_export_and_is_not_printed(repo: Path, tmp_path: Path, name: str, text: str) -> None:
+    commit(repo, name, text)
+    target = tmp_path / "out"
+    done = run(repo, target)
+    assert done.returncode == 1 and not target.exists()
+    assert name in done.stderr
+    if name != "docs/fulano.md":
+        assert f"{name}:{text.count(chr(10))}" in done.stderr
+        assert text.split()[-1] not in done.stdout + done.stderr
+
+
+def test_a_term_inside_a_binary_file_stops_the_export(repo: Path, tmp_path: Path) -> None:
+    (repo / "foto.bin").write_bytes(b"\x00\x01Fulano\x00")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "y")
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 1 and not (tmp_path / "out").exists()
+    assert "foto.bin" in done.stderr
+
+
+@pytest.mark.parametrize("terms", [SHARED, OWN])
+@pytest.mark.parametrize("text", [None, "# only a comment\n"])
+def test_without_either_terms_file_nothing_is_exported(repo: Path, tmp_path: Path, terms: str, text: str | None) -> None:
+    if text is None:
+        (tmp_path / terms).unlink()
+    else:
+        (tmp_path / terms).write_text(text, encoding="utf-8")
+    assert run(repo, tmp_path / "out").returncode == 2
+    assert not (tmp_path / "out").exists()
+
+
+def test_wrong_use_exports_nothing(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "busy").mkdir()
+    (tmp_path / "busy/keep").write_text("x", encoding="utf-8")
+    assert run(repo, tmp_path / "busy").returncode == 2
+    assert [p.name for p in (tmp_path / "busy").iterdir()] == ["keep"]
+    monkeypatch.delenv("REPORT_CONTENT_ROOT", raising=False)
+    unset = subprocess.run(["bash", str(repo / "scripts" / SCRIPT.name), str(tmp_path / "out")], cwd=repo,
+                           capture_output=True, text=True, check=False)
+    assert unset.returncode == 2 and not (tmp_path / "out").exists()
+
+
+def test_an_invalid_pattern_stops_the_export_instead_of_reading_as_nothing_found(repo: Path, tmp_path: Path) -> None:
+    (tmp_path / SHARED).write_text("fulano\n(sin cerrar\n", encoding="utf-8")
+    target = tmp_path / "out"
+    done = run(repo, target)
+    assert done.returncode == 2 and not target.exists()
+    assert "sin cerrar" not in done.stdout + done.stderr  # grep's own message may quote the term
+
+
+def test_a_term_saved_with_carriage_return_trailing_spaces_or_no_final_newline_is_still_found(repo: Path, tmp_path: Path) -> None:
+    (tmp_path / SHARED).write_bytes(b"# people\r\n\r\nzutano\r\nperengano  \nfulano")
+    commit(repo, "a.txt", "Zutano\n")
+    commit(repo, "b.txt", "Perengano\n")
+    commit(repo, "c.txt", "Fulano\n")
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 1 and not (tmp_path / "out").exists()
+    assert all(f"{name}.txt:1" in done.stderr for name in "abc")
+
+
+def test_an_accented_term_is_found_in_capitals_under_any_caller_locale(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("LC_ALL", "C")
+    (tmp_path / SHARED).write_text("ibáñez\n", encoding="utf-8")
+    commit(repo, "a.txt", "IBÁÑEZ\n")
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 1 and not (tmp_path / "out").exists()
+    assert "a.txt:1" in done.stderr
+
+
+def test_a_symbolic_link_stops_the_export_and_only_its_path_is_listed(repo: Path, tmp_path: Path) -> None:
+    (repo / "docs/enlace").symlink_to("/srv/privado/notas")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "y")
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 1 and not (tmp_path / "out").exists()
+    assert "docs/enlace" in done.stderr
+    assert "/srv/privado" not in done.stdout + done.stderr
+
+
+def test_only_a_commit_can_be_exported(repo: Path, tmp_path: Path) -> None:
+    # In a subfolder the private paths have other names, so nothing would remove them.
+    (repo / PROFILES / "a.md").write_text("Nombre sin lista\n", encoding="utf-8")
+    git(repo, "commit", "-qam", "z")
+    done = run(repo, tmp_path / "out", None, "HEAD:skills/academic-slides-flow")
+    assert done.returncode == 2 and not (tmp_path / "out").exists()
+    assert run(repo, tmp_path / "previous", None, "HEAD~1").returncode == 0
+
+
+def test_the_export_ignores_the_profiles_its_users_add(repo: Path, tmp_path: Path) -> None:
+    commit(repo, ".gitignore", ".venv/\n")
+    assert run(repo, tmp_path / "out").returncode == 0
+    assert (tmp_path / "out/.gitignore").read_text(encoding="utf-8") == f".venv/\n/{PROFILES}/\n"
+    assert (repo / ".gitignore").read_text(encoding="utf-8") == ".venv/\n"

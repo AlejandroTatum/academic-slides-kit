@@ -1,0 +1,118 @@
+<!-- component: binary-search | deck, every theme
+     Distribution: top. Tab / Shift+Tab or click a comparison to follow the search.
+     Expand the kept interval into the next row. SVG x coordinates use 105 units
+     (15 × 7 or 7 × 15); align the top edge with the kept cells.
+     Print, ?print and reduced motion show the complete search. -->
+<style>
+  .slide:has(.binary-search) > .kicker { font-size: 28px; }
+  .binary-search {
+    --range: color-mix(in srgb, var(--a1) 65%, var(--fg));
+    --found: color-mix(in srgb, var(--a3) 55%, var(--fg));
+    margin: 0; color: var(--fg); text-align: left;
+  }
+  .binary-search ol { list-style: none; margin: 0; padding: 0; }
+  .binary-search li {
+    display: grid; grid-template-columns: 340px 1fr; gap: 32px;
+    align-items: center; cursor: pointer; height: 112px;
+  }
+  .binary-search li + li { margin-top: 86px; }
+  .binary-search p { font: 600 32px/1.2 var(--body); }
+  .binary-search b { display: block; font: 700 58px/1.12 var(--mono); }
+  .binary-search li > div {
+    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    height: 112px; font: 700 44px/1 var(--mono);
+  }
+  .binary-search span { display: grid; place-items: center; position: relative; }
+  .binary-search span + span { border-left: 2px solid var(--bg); }
+  .binary-search .cut {
+    color: color-mix(in srgb, var(--fg) 72%, var(--bg));
+    background: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  }
+  .binary-search .cut::after {
+    content: ''; position: absolute; width: 74px; height: 4px;
+    background: currentColor; transform: rotate(-43deg);
+  }
+  .binary-search .kept {
+    background: color-mix(in srgb, var(--a1) 25%, var(--bg));
+    box-shadow: inset 0 -8px var(--range);
+  }
+  .binary-search .probe { background: var(--fg); color: var(--bg); }
+  .binary-search .probe::before {
+    content: ''; position: absolute; top: -18px;
+    border: solid transparent; border-width: 16px 14px 0;
+    border-top-color: var(--fg);
+  }
+  .binary-search svg {
+    position: absolute; top: 100%; width: 100%; height: 86px;
+    fill: color-mix(in srgb, var(--a1) 16%, transparent);
+    stroke: var(--range); stroke-width: .36; stroke-dasharray: 1 .6;
+  }
+  .binary-search li:nth-child(2) > div { font-size: 56px; }
+  .binary-search li:last-child > div { font-size: 68px; }
+  .binary-search li:last-child .probe {
+    display: flex; justify-content: center; gap: 24px;
+    box-shadow: inset 0 -10px var(--a3);
+  }
+  .binary-search li:last-child .probe::after {
+    content: ''; width: 44px; height: 22px; margin-bottom: 12px;
+    border: solid currentColor; border-width: 0 0 9px 9px; transform: rotate(-45deg);
+  }
+  .binary-search li:last-child p { color: var(--found); }
+  @media screen {
+    body:not(.print) .slide:not(.active) .binary-search { visibility: hidden; }
+    body:not(.print) .binary-search li:focus-visible { outline: 4px solid var(--fg); outline-offset: 6px; }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .binary-search li:focus p {
+      box-shadow: -10px 0 var(--range); transform: translateX(16px);
+    }
+    body:not(.print) .slide.active .binary-search li:focus .probe {
+      animation: binary-probe .35s ease-out; z-index: 1;
+    }
+    body:not(.print) .slide.active .binary-search li:focus svg {
+      animation: binary-expand .55s .25s ease-out backwards;
+    }
+    @keyframes binary-probe { from { transform: translateY(-18px) scale(1.12); } }
+    @keyframes binary-expand { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  }
+</style>
+<section class="slide" id="busqueda-binaria" data-dense="true">
+  <p class="kicker">Búsqueda binaria · 15 valores ordenados</p>
+  <h1 class="title sm">Tres comparaciones para encontrar el 48</h1>
+  <figure class="binary-search">
+    <ol aria-label="Búsqueda del 48 en una lista ordenada">
+      <li tabindex="0">
+        <p><b>34 &lt; 48</b>Mitad derecha</p>
+        <div>
+          <span class="cut">3</span><span class="cut">7</span><span class="cut">12</span>
+          <span class="cut">16</span><span class="cut">21</span><span class="cut">25</span>
+          <span class="cut">29</span><span class="probe">34</span>
+          <span class="kept">41</span><span class="kept">48</span><span class="kept">55</span>
+          <span class="kept">63</span><span class="kept">72</span><span class="kept">84</span>
+          <span class="kept">96</span>
+          <svg viewBox="0 0 105 8" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M56 0L0 8H105V0"/>
+          </svg>
+        </div>
+      </li>
+      <li tabindex="0">
+        <p><b>63 &gt; 48</b>Mitad izquierda</p>
+        <div>
+          <span class="kept">41</span><span class="kept">48</span><span class="kept">55</span>
+          <span class="probe">63</span><span class="cut">72</span>
+          <span class="cut">84</span><span class="cut">96</span>
+          <svg viewBox="0 0 105 8" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0V8H105L45 0"/>
+          </svg>
+        </div>
+      </li>
+      <li tabindex="0">
+        <p><b>48 = 48</b>Posición 10</p>
+        <div>
+          <span class="cut">41</span><span class="probe">48</span><span class="cut">55</span>
+        </div>
+      </li>
+    </ol>
+  </figure>
+  <aside class="notes">La lista está ordenada de menor a mayor. Si el centro vale 34, ni él ni los valores anteriores pueden ser 48. Ampliamos los siete de la derecha. Ahora el centro vale 63: descartamos ese valor y los mayores. De los tres que quedan, el del medio es 48. Contando desde uno, ocupa la décima posición de la lista original.</aside>
+</section>

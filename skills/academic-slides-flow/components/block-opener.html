@@ -1,0 +1,52 @@
+<!-- component: block-opener | deck, every theme
+     Opens a speaker block (or a section) in color, with a role label that says who and what:
+     .block-role is a .kicker pill ("Implementación · Ana"); it never counts toward density.
+     Two forms, both full-bleed:
+     .opener-mark   on an .alt slide (cover): a huge outlined glyph, decorative, aria-hidden.
+     .block-split   a full-height color panel (--blk, default a2) with the role, title and lead on the left
+                    and the slide's real content (a frame, a figure) on the right in .block-main.
+     The evidence owns the right side. assets/fit skips this slide, so the component sizes it: a .terminal-frame alone in
+     .block-main is set large while it has up to three lines. For the opening give it exactly three: what goes in, a
+     .hl.status line with the code and a <small> (it fills the height), and the one field of the answer that proves the
+     title. Any other frame or figure keeps its own size: give it the width of .block-main (about 940 px).
+     Category color: the panel color is the block's category (a1 theory and design, a2 implementation, a3 quality).
+     Distribution: its own; block-split is a left panel + right content split and takes no deck-base distribution class. -->
+<style>
+  :where(.block-role) { align-self: flex-start; padding: 10px 26px; border: 3px solid currentColor; border-radius: 999px; color: inherit; }
+  .slide.alt > .opener-mark { position: absolute; z-index: 0; right: 90px; bottom: 100px; margin: 0; font: var(--dw) 300px/.8 var(--display); letter-spacing: var(--ls);
+    color: transparent; -webkit-text-stroke: 4px color-mix(in srgb, var(--alt-fg) 40%, transparent); pointer-events: none; user-select: none; }
+  /* Only the left padding is ours: the other three belong to the theme (rules, windows and stripes live there). */
+  .slide.block-split { --blk: var(--a2); flex-direction: row; align-items: stretch; gap: 72px; padding-left: 800px; }
+  .slide.block-split::after { text-indent: 650px; } /* retro writes the window name there: out from under the panel */
+  .slide.block-split > .block-panel { position: absolute; left: 0; top: 0; bottom: 0; width: 740px; padding: 96px 40px 150px 140px; display: flex; flex-direction: column; justify-content: center; gap: 36px;
+    background: var(--blk); color: var(--dot-fg, var(--bg)); }
+  .slide.block-split > .block-panel .kicker, .slide.block-split > .block-panel .lead { color: inherit; }
+  .slide.block-split > .block-panel .kicker { font-size: 30px; line-height: 1.2; letter-spacing: .06em; text-wrap: balance; }
+  .slide.block-split > .block-panel .title { max-width: none; font-size: 74px; }
+  .slide.block-split .foot > :first-child { max-width: 480px; line-height: 1.4; color: var(--dot-fg, var(--bg)); }
+  .slide.block-split > .block-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+  :where(.block-main > .terminal-frame) pre { white-space: pre-wrap; overflow-wrap: anywhere; } /* a long line wraps instead of being cut */
+  .block-main > .terminal-frame:only-child .ttl { font-size: 34px; }
+  .block-main > .terminal-frame:only-child pre:not(:has(span:nth-child(4))) { font-size: 52px; }
+  .block-main > .terminal-frame:has(.status) { flex: 1; }
+  .block-main > .terminal-frame:has(.status) pre { display: flex; padding: 0; }
+  .block-main > .terminal-frame:has(.status) code { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .block-main > .terminal-frame:has(.status) code > span:not(.status) { padding: 28px 44px; line-height: 1.3; }
+  .block-main > .terminal-frame code > .status { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 0 44px; border-block: 4px solid color-mix(in srgb, currentColor 35%, var(--k));
+    background: var(--k); color: var(--dot-fg, var(--bg)); font: var(--dw) 240px/.9 var(--display); letter-spacing: var(--ls); }
+  .block-main > .terminal-frame .status small { font-size: 76px; line-height: 1; letter-spacing: 0; }
+</style>
+<section class="slide block-split" id="bloque" style="--blk: var(--a2)">
+  <div class="block-panel">
+    <p class="kicker block-role">Implementación · Ana</p>
+    <h1 class="title sm">El préstamo se guarda</h1>
+    <p class="lead">Entra un libro y sale una fecha de devolución.</p>
+  </div>
+  <div class="block-main">
+    <figure class="terminal-frame k2 fx">
+      <figcaption class="bar"><span class="ttl">POST /prestamos/</span></figcaption>
+      <pre><code><span>{"libro": "C-042"}</span><span class="hl status">201 <small>Created</small></span><span>{"vence": "2027-01-09"}</span></code></pre>
+    </figure>
+  </div>
+  <aside class="notes">Ejemplo ilustrativo, sin datos reales. Presentar a quien toma la palabra y leer la evidencia de arriba abajo: qué se envió, el 201 que confirma el préstamo y la fecha que calculó el servidor. Usa evidence-frame para el marco de la derecha.</aside>
+</section>

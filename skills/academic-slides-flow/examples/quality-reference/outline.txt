@@ -1,0 +1,8 @@
+# Referencia ilustrativa: préstamo bibliotecario
+# duration: 4 min
+# Datos inventados, iguales en las cuatro: PP-01 sale 12 vence 26, PP-02 sale 3 vence 17, PP-03 sale 14 vence 28 de marzo; hoy es 10
+# Colores: azul = en el estante, dorado = prestada, neutro = lo demás
+figure-full | Salió PP-02, no la obra | Centrada: estante con el hueco de PP-02 y su papeleta | Señalar el hueco; hoy quedan PP-01 y PP-03. Ejemplo ilustrativo.
+evidence-frame | Ana debe devolver PP-02 | Dividida: registro P-118 y dos tapas iguales con etiqueta distinta | Comparar la etiqueta con la celda Copia; PP-01 no cierra P-118.
+schedule-compare | Del 14 al 17 no hay copias | Ancho completo: 31 días por copia y conteo de libres | Leer 3, 2, 1, 0; el 18 vuelve PP-02. El día de vencimiento cuenta como prestado.
+deck-annotated-code | El 10 quedan dos libres | Dos columnas: código y las tres copias pasando por su condición | Seguir PP-02: 3 ≤ 10 ≤ 17. Con dia = 15 imprime [].

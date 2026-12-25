@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="guide">
+<head>
+<meta charset="utf-8">
+<title>Guía de expositores · Planificación de procesos</title>
+<link rel="stylesheet" href="../../themes/guides/comic-guide.css">
+<style>
+  .page { padding: 16px 26px 12px; }
+  .page:not(:last-child) { break-after: page; }
+  .mast { padding: 7px 110px 7px 12px; }
+  .mast h1 { white-space: normal; font-size: 28px; margin-top: 6px; }
+  .burst { width: 100px; height: 100px; top: -10px; }
+  .intro { margin-top: 6px; padding: 5px 10px; }
+  .intro a, .cont a { color: inherit; }
+  .intro .txt > * { display: inline-block; margin-right: 14px; }
+  .panel { margin-top: 6px; border-width: 2.5px; }
+  .ph { min-height: 26px; }
+  .who { margin-left: auto; padding: 0 10px; font-size: 14px; font-weight: 800; }
+  .tb > div { padding: 5px 10px; }
+  .tb.one { grid-template-columns: 1fr; }
+  .tb.one .l { border-right: 0; }
+  .kwrow { margin-top: 4px; }
+  ul.kw li { border-width: 1.5px; padding: 0 7px; }
+  ul.ask + .tr { margin-top: 4px; }
+  .tr:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+<article class="page">
+<header class="mast" id="reparto"><p class="kicker">Guía de expositores</p><h1>Planificación de procesos</h1><svg class="burst" viewBox="0 0 140 140" role="img" aria-label="6 min"><polygon points="70,4 82,36 112,14 104,48 138,46 110,68 136,92 102,92 112,128 80,106 70,138 58,106 26,128 36,92 2,92 30,68 2,46 36,48 28,14 58,36" fill="#d62839" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><text y="76" font-size="36" x="70" text-anchor="middle" font-family="Impact, Nimbus Sans Narrow, Arial Narrow, sans-serif" font-weight="700" fill="#fff">6</text><text y="98" font-size="20" x="70" text-anchor="middle" font-family="Impact, Nimbus Sans Narrow, Arial Narrow, sans-serif" font-weight="700" fill="#fff">MIN</text></svg></header>
+<div class="intro"><p class="txt"><strong>6 diapositivas · 3 expositores</strong> <a href="#s1"><b>Ana</b> · 2 diapositivas (1–2) · 2:00</a> <a href="#s3"><b>Luis</b> · 2 diapositivas (3–4) · 2:00</a> <a href="#s5"><b>Sofía</b> · 2 diapositivas (5–6) · 2:00</a></p></div>
+<section class="panel" id="s1">
+<div class="ph"><h2 class="cap">01 · Planificación de procesos<small class="sl">1 min · 0:00–1:00</small></h2><p class="who">Ana</p></div>
+<div class="tb one"><div class="l"><div class="kwrow"><span class="lab in">Qué decir</span><ul class="kw"><li>grupo tres</li><li>cómo se reparte la CPU</li></ul></div></div></div>
+</section>
+<section class="panel" id="s2">
+<div class="ph"><h2 class="cap">02 · ¿Quién usa la CPU ahora?<small class="sl">1 min · 1:00–2:00</small></h2><p class="who">Ana · pasa a Luis</p></div>
+<div class="tb"><div class="l"><div class="kwrow"><span class="lab in">Qué decir</span><ul class="kw"><li>pregunta abierta al aula</li></ul></div></div><div class="r"><p class="tr"><span class="lab in">Transición</span> → qué decide el planificador</p></div></div>
+</section>
+<section class="panel" id="s3">
+<div class="ph"><h2 class="cap">03 · Qué decide el planificador<small class="sl">1 min · 2:00–3:00</small></h2><p class="who">Luis</p></div>
+<div class="tb one"><div class="l"><p class="idea"><span class="lab in">La idea</span> Son tres decisiones del mismo planificador.</p><div class="kwrow"><span class="lab in">Qué decir</span><ul class="kw"><li>B, C y D esperan</li><li>pasa A</li><li>turno limitado</li></ul></div></div></div>
+</section>
+<section class="panel" id="s4">
+<div class="ph"><h2 class="cap">04 · El quantum de round robin<small class="sl">1 min · 3:00–4:00</small></h2><p class="who">Luis · pasa a Sofía</p></div>
+<div class="tb"><div class="l"><p class="idea"><span class="lab in">La idea</span> El quantum suele estar entre 10 y 100 ms.</p><div class="kwrow"><span class="lab in">Qué decir</span><ul class="kw"><li>parpadeo: 100–400 ms</li><li>referencia, no medida</li></ul></div></div><div class="r"><span class="lab">Si el profe pregunta</span><ul class="ask"><li>¿Y si el quantum es muy corto?<b>se pierde tiempo en cambios de contexto</b></li><li>¿Y si es muy largo?<b>los demás tardan en recibir respuesta</b></li></ul></div></div>
+</section>
+<section class="panel" id="s5">
+<div class="ph"><h2 class="cap">05 · El proceso vuelve a la cola<small class="sl">1 min · 4:00–5:00</small></h2><p class="who">Sofía</p></div>
+<div class="tb"><div class="l"><p class="idea"><span class="lab in">La idea</span> Si vence el quantum y falta trabajo, el proceso vuelve al final de la cola.</p><div class="kwrow"><span class="lab in">Qué decir</span><ul class="kw"><li>elige al primero</li><li>flecha de regreso</li></ul></div></div><div class="r"><span class="lab">Si el profe pregunta</span><ul class="ask"><li>¿Y si se bloquea antes?<b>sale de la cola hasta que ocurra el evento</b></li></ul></div></div>
+</section>
+<section class="panel" id="s6">
+<div class="ph"><h2 class="cap">06 · Para llevarse<small class="sl">1 min · 5:00–6:00</small></h2><p class="who">Sofía</p></div>
+<div class="tb"><div class="l"><div class="kwrow"><span class="lab in">Qué decir</span><ul class="kw"><li>solo elige entre los listos</li></ul></div></div><div class="r"><span class="lab">Si el profe pregunta</span><ul class="ask"><li>¿Puede usar la CPU libre un proceso que espera datos del disco?<b>no; cuando llegan, vuelve a la cola de listos</b></li></ul></div></div>
+</section>
+<footer><span>Guía de expositores</span><span>1 / 1</span></footer>
+</article>
+</body>
+</html>

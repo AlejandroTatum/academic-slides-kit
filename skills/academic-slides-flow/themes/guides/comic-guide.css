@@ -1,0 +1,98 @@
+/* Comic A4 guide theme: masthead with burst, panels with a yellow caption, mascot speech bubbles,
+   mini-matrices. Default theme for the teach (07), explain (08) and class-sheet (06) guides.
+   System font stacks only; body ≥ 14 px; one .page = one A4 sheet.
+   Mascots: paste the <svg> block of components/mascot-sprite.html once after <body>. */
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+.page{position:relative;width:210mm;height:297mm;display:flex;flex-direction:column;margin:0 auto}
+.page>*{flex-shrink:0}
+.page>footer{margin-top:auto}
+p{margin:0}
+@media print{html,body{width:210mm;height:297mm}.page{break-after:avoid;break-inside:avoid}}
+:root{--paper:#fffdf6;--ink:#111;--cap:#ffe14d;--dot:#f3b7bd;--red:#d62839;--bg:#fffdf6;--sans:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "DejaVu Sans", sans-serif;--cond:"Impact", "Haettenschweiler", "Arial Narrow", "Nimbus Sans Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", sans-serif}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.page{padding:22px 30px 18px}
+
+/* Masthead, intro and panels */
+.mast{position:relative;border:3.5px solid var(--ink);padding:10px 120px 10px 14px;background:radial-gradient(circle,var(--dot) 0 32%,transparent 36%) 0 0/9px 9px,var(--paper)}
+.kicker{display:inline-block;background:var(--cap);border:2.5px solid var(--ink);padding:3px 8px;font:800 14px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1deg)}
+h1{margin:8px 0 0;font-family:var(--cond);font-stretch:condensed;font-weight:700;font-size:31px;line-height:1;white-space:nowrap;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-shadow:3px 3px 0 #fff,-1px -1px 0 #fff}
+.burst{position:absolute;right:-8px;top:-16px;width:118px;height:118px}
+.intro{margin-top:8px;display:flex;gap:16px;align-items:center;font-size:14px;line-height:1.4;background:var(--cap);border:2.5px solid var(--ink);padding:7px 10px;box-shadow:4px 4px 0 var(--ink)}
+.intro .txt{flex:1}
+.intro .mats{display:flex;gap:4px;flex-shrink:0}
+.panel{position:relative;border:3px solid var(--ink);margin-top:8px;background:var(--paper)}
+.ph{position:relative;display:flex;align-items:center;min-height:29px;border-bottom:2.5px solid var(--ink);background:radial-gradient(circle,var(--dot) 0 30%,transparent 34%) 0 0/8px 8px,var(--paper)}
+.cap{margin:0;background:var(--cap);border-right:2.5px solid var(--ink);padding:3px 10px;font:800 14px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.06em;align-self:stretch;display:flex;align-items:center}
+.cap small{font:inherit;font-weight:600;margin-left:8px;letter-spacing:.04em}
+.cap small.sl{margin-left:10px}
+.say{position:absolute;right:70px;top:50%;transform:translateY(-50%);max-width:240px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:2px 11px;font:800 14px/1.2 var(--sans);z-index:2}
+.say::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-6px;width:14px;height:12px;background:#fff;border:2.5px solid var(--ink);border-left:0;border-bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,0 0);transform:translateY(-2px)}
+.mascot{position:absolute;right:4px;bottom:-3px;width:54px;height:54px;z-index:2;--m-ink:#111;--m-belly:#fffdf6;--m-accent:#d62839;--m-accent2:#f2a33a;--m-rim:#fffdf6}
+footer{display:flex;justify-content:space-between;padding-top:6px;font:800 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;border-top:3px solid var(--ink)}
+
+/* Panel body shared by teach (07) and explain (08): two columns, labelled blocks, answer strip */
+.tb{display:grid;grid-template-columns:1.3fr 1fr}
+.tb>div{padding:7px 12px 8px}
+.tb .l{border-right:2.5px solid var(--ink)}
+.lab{display:block;font:800 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 3px}
+.lab:first-child{margin-top:0}
+.idea{font-weight:800;font-size:16px;line-height:1.3}
+ol.how{margin:0;padding-left:20px;font-size:14px;line-height:1.35}
+ol.how li{margin:2px 0}
+ul.ask{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35}
+ul.ask li{margin:3px 0 5px}
+ul.ask b{display:block;margin-left:2px;padding-left:8px;border-left:4px solid var(--ink);font-size:15px}
+.stuck{margin-top:7px;background:var(--cap);border:2.5px dashed var(--ink);padding:4px 8px;font-size:14px;line-height:1.35}
+.stuck p{margin:1px 0}
+.strip{border-top:2.5px solid var(--ink);background:#fff;padding:4px 12px 5px;font-size:14px;line-height:1.4}
+.strip .lab{display:inline;margin-right:8px}
+.strip .it{display:inline-block;margin-right:14px}
+.strip .it b{font:700 16px/1 var(--cond);font-stretch:condensed;margin-right:4px}
+
+/* Explain mode (08): keywords to say, never sentences to read */
+ul.kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;font-size:14px;line-height:1.3}
+ul.kw li{border:2px solid var(--ink);border-radius:4px;background:#fff;padding:1px 7px;font-weight:700}
+.lab.in{display:inline;margin:0 8px 0 0}
+.kwrow{display:flex;align-items:baseline;margin-top:6px}
+.kwrow .lab.in{flex-shrink:0}
+.tr{margin-top:6px;font-size:14px;line-height:1.35}
+
+/* After the panels: if late, dictation */
+.after{margin-top:8px;display:grid;grid-template-columns:1fr 2.2fr;gap:10px;font-size:14px;line-height:1.38}
+.after.solo{grid-template-columns:1fr}
+.after p{border:2.5px solid var(--ink);padding:4px 9px;background:#fff}
+.after strong{display:block;font:800 14px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.after .late{background:var(--cap)}
+.dict .mats{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.after.solo .dict .mxg{font-size:20px;column-gap:16px;padding:2px 12px}
+.after.solo .dict .mx{margin:8px 26px 8px 0}
+.after.solo .dict .mx>i{font-size:18px}
+.cont{font:800 14px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;border-bottom:3px solid var(--ink);padding-bottom:6px}
+
+/* Real mini-matrices instead of [[...]] lists */
+.mx{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:3px 14px 3px 0;white-space:nowrap}
+.mx>i{font-style:normal;font-weight:800}
+.mxg{position:relative;display:inline-grid;grid-template-columns:repeat(var(--c),auto);column-gap:11px;padding:1px 8px;font:700 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;text-align:right}
+.mxg::before,.mxg::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:2px solid var(--ink)}
+.mxg::before{left:0;border-right:0}.mxg::after{right:0;border-left:0}
+.nw{white-space:nowrap}
+.ln{display:block}
+
+/* Class sheet (06) in comic: column header + one table panel per block */
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+col.n{width:40px}col.t{width:48px}col.do{width:168px}col.trap{width:158px}
+td{padding:2px 7px;vertical-align:top;line-height:1.3;border-top:1.5px solid #c9c4b8}
+tr:first-child td{border-top:0}
+td.n{font:700 19px/1.1 var(--cond);font-stretch:condensed;letter-spacing:.02em;padding-top:4px}
+td.t{color:#3d3d3d;font-variant-numeric:tabular-nums;white-space:nowrap;border-right:1.5px dotted #b5ae9f}
+td.ans{font-weight:800;font-size:15.5px;line-height:1.33;border-left:2.5px solid var(--ink);border-right:2.5px solid var(--ink);background:#fff}
+td.trap{font-style:italic}
+td.trap em{font-style:normal;font-weight:900;color:var(--red);margin-right:4px}
+tr.pause td{background:repeating-linear-gradient(-45deg,transparent 0 6px,#efe9da 6px 9px)}
+tr.pause td.ans{background:#fff}
+thead th{font:800 13px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:4px 7px}
+.colhead{margin-top:8px;border:3px solid var(--ink);border-bottom:0}
+.colhead th.ans{border-left:2.5px solid var(--ink);border-right:2.5px solid var(--ink);font-size:14px}
+.colhead + .panel{margin-top:0}

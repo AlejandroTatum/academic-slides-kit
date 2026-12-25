@@ -1,0 +1,40 @@
+<!-- component: section-divider | guide: metro · deck, every theme
+     guide: stripe color is the category of this section.
+     deck: tells the class where the talk is. Big section number (.sec-num), the section title, and .sec-path: every
+     section of the talk in order, one or two words each (3 to 6), with aria-current="step" on this one
+     (the sections before it get a tick). Repeat the same
+     row on every divider and move only the mark. No body paragraph and no full-size character: the shell signs it.
+     Distribution: .alt, its own grid. A plain .slide.alt with kicker and title still works for a short pause. -->
+<section class="page" id="seccion">
+  <div class="stripe"><span class="bg-a"></span></div>
+  <div class="top"><div><div class="kicker">Línea · categoría</div><h2>Nombre de la sección</h2></div></div>
+</section>
+
+<style>
+  .slide.section-divider { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr auto;
+    column-gap: 88px; row-gap: 44px; padding-bottom: 132px; }
+  .section-divider > .sec-num { grid-column: 1; grid-row: 1 / 5; align-self: center; font: var(--dw) 620px/.8 var(--display); letter-spacing: var(--ls); }
+  .section-divider > :is(.kicker, .title) { grid-column: 2; align-self: start; justify-self: start; margin: 0; }
+  .section-divider > .kicker { grid-row: 2; font-size: 36px; }
+  .section-divider > .title { grid-row: 3; }
+  .section-divider > .sec-path { grid-column: 1 / -1; grid-row: 5; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 116px;
+    background: var(--bg); color: var(--fg); font-size: 32px; line-height: 1.1; }
+  .sec-path > * { display: flex; align-items: center; padding: 0 28px; }
+  /* A drawn tick marks the sections already covered. The accent frame keeps the current one from reading as a hole
+     where --fg is close to --alt-bg. */
+  .sec-path > :has(~ [aria-current])::before { content: ""; flex: none; width: 12px; height: 24px; margin: -8px 20px 0 4px; border: solid currentColor; border-width: 0 5px 5px 0; rotate: 45deg; }
+  .sec-path > [aria-current] { background: var(--fg); color: var(--bg); font-weight: 700; outline: 12px solid var(--a1); }
+</style>
+<section class="slide alt section-divider" id="seccion-2">
+  <p class="sec-num" aria-hidden="true">2</p>
+  <p class="kicker">Sección 2 de 5</p>
+  <h1 class="title">Algoritmos de planificación</h1>
+  <nav class="sec-path fx" aria-label="Secciones de la charla">
+    <span>Procesos</span>
+    <span aria-current="step">Algoritmos</span>
+    <span>Comparación</span>
+    <span>Caso real</span>
+    <span>Cierre</span>
+  </nav>
+  <aside class="notes">Ya sabemos qué es un proceso listo. Ahora vemos cómo se elige el siguiente; después comparamos los tiempos.</aside>
+</section>

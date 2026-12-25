@@ -1,0 +1,210 @@
+/* Deck animation layer: slide entrances, staggered items, count-up, progress bar.
+   Link it after the theme. Screen only: ?print (the PDF) and reduced-motion keep the final static state.
+   Mark extra elements with class "fx" to stagger them; data-step elements are left alone.
+   anim.js sets on every item --i (order), --enter-side (-1/1, alternating) and on the slide --stagger (shrinks on busy slides);
+   body[data-motion] comes from the theme token --motion (D3). Charts (chart-bars, chart-line) animate themselves. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:not(.print) .slide { transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); transform: translateX(60px) scale(.985); }
+  body:not(.print) .slide.active { transform: none; }
+  body:not(.print) .slide.back { transform: translateX(-60px) scale(.985); }
+
+  body:not(.print) .slide.active [data-anim] { animation: anim-rise .75s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms)); }
+  body:not(.print) .slide.active :where(.title)[data-anim] { animation-name: anim-rise-title; animation-duration: .9s; }
+  body:not(.print) .slide.active :where(.kicker)[data-anim] { animation-name: anim-slide-in; }
+
+  body:not(.print) .slide.active .flow-steps .dot,
+  body:not(.print) .slide.active .recap .dot { animation: anim-pop .6s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) + 140ms); }
+  body:not(.print) .slide.active .icon-row .icon { stroke-dasharray: 120; animation: anim-draw 1.4s ease both, anim-pop .6s cubic-bezier(.3,1.6,.5,1) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) + 180ms); }
+  body:not(.print) .slide.active .icon-row li:hover .icon { animation: anim-wiggle .6s ease; }
+
+  body:not(.print) .slide.active .stat-cards li,
+  body:not(.print) .slide.active .compare-side { transition: transform .3s ease; }
+  body:not(.print) .slide.active .stat-cards li:hover,
+  body:not(.print) .slide.active .compare-side:hover { transform: translateY(-8px); }
+  body:not(.print) .slide.active .compare-trait[data-mark]::before { animation: anim-pop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: 900ms; }
+
+  /* Flat themes: no gradients. The progress bar is one solid accent; alt slides keep their theme decoration. */
+  #progress { position: fixed; left: 0; top: 0; height: 6px; z-index: 10; transition: width .6s cubic-bezier(.2,.8,.2,1);
+    background: var(--a1, #3D6BFF); }
+}
+#progress { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) { body:not(.print) #progress { display: block; } }
+@keyframes anim-rise { from { opacity: 0; translate: 0 46px; } to { opacity: 1; translate: none; } }
+/* clip-path top/bottom -30%: the reveal must not cut the tilde of Ñ or the accents of capitals (the box ends at the cap height) */
+@keyframes anim-rise-title { from { opacity: 0; translate: 0 30px; clip-path: inset(-30% -5% 100% -5%); } to { opacity: 1; translate: none; clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes anim-slide-in { from { opacity: 0; translate: -40px 0; letter-spacing: .4em; } to { opacity: 1; translate: none; } }
+@keyframes anim-pop { from { scale: 0; } to { scale: 1; } }
+@keyframes anim-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+@keyframes anim-wiggle { 30% { transform: rotate(-8deg) scale(1.06); } 60% { transform: rotate(6deg) scale(1.06); } }
+
+/* Nested rings, case map, screenshots and terminal lines. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:not(.print) .slide.active .nested-rings circle { transform-box: fill-box; transform-origin: center; animation: anim-grow .8s cubic-bezier(.3,1.5,.5,1) both; }
+  body:not(.print) .slide.active .nested-rings circle:nth-of-type(2) { animation-delay: 250ms; }
+  body:not(.print) .slide.active .nested-rings circle:nth-of-type(3) { animation-delay: 500ms; }
+  body:not(.print) .slide.active .nested-rings circle:nth-of-type(4) { animation-delay: 750ms; }
+  body:not(.print) .slide.active .nested-rings circle:nth-of-type(5) { animation-delay: 850ms; }
+  body:not(.print) .slide.active .nested-rings .r-dcu { animation: anim-grow .8s cubic-bezier(.3,1.5,.5,1) both, anim-march 6s linear 1s 1; }
+  body:not(.print) .slide.active .nested-rings text { animation: anim-fade .6s ease both; animation-delay: 1100ms; }
+  body:not(.print) .slide.active .case-link::after { animation: anim-arrow 1.6s ease-in-out 3; animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + 600ms); }
+  body:not(.print) .slide.active .case-node { transition: translate .3s ease; }
+  body:not(.print) .slide.active .case-node:hover, body:not(.print) .slide.active .stat-cards li:hover, body:not(.print) .slide.active .compare-side:hover { transform: none; translate: 0 -8px; }
+  body:not(.print) .slide.active .shot .pin.abs { animation: anim-pop .5s cubic-bezier(.3,1.6,.5,1) both, anim-pulse 2.2s ease-out 3; animation-delay: 900ms, 1.6s; }
+  body:not(.print) .slide.active .shot .pin.abs:nth-of-type(2) { animation-delay: 1200ms, 1.9s; }
+  body:not(.print) .slide.active .shot .pin.abs:nth-of-type(3) { animation-delay: 1500ms, 2.2s; }
+  body:not(.print) .slide.active .pin-legend .pin { animation: anim-pop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + 300ms); }
+  body:not(.print) .slide.active .shot img { animation: anim-focus 1s ease both; animation-delay: 250ms; }
+  body:not(.print) .slide.active .terminal-frame pre span { animation: anim-type .7s steps(28, end) both; }
+  body:not(.print) .slide.active .terminal-frame pre span:nth-child(1) { animation-delay: 500ms; }
+  body:not(.print) .slide.active .terminal-frame pre span:nth-child(2) { animation-delay: 1300ms; }
+  body:not(.print) .slide.active .terminal-frame pre span:nth-child(3) { animation-delay: 2100ms; }
+}
+@keyframes anim-grow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes anim-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes anim-march { to { stroke-dashoffset: -200; } }
+@keyframes anim-arrow { 0%, 100% { translate: 0 0; } 50% { translate: 14px 0; } }
+@keyframes anim-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pin, #0057FF) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 26px transparent; } }
+@keyframes anim-focus { from { opacity: 0; filter: blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
+@keyframes anim-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Theme motion (D3): body[data-motion] picks the slide transition and the character of title, kicker and item entrances.
+   :where() keeps these rules at the default specificity (the default title and kicker rules use :where too),
+   so a motion rule overrides the default entrance and component rules below still win.
+   Entrances end on the element's own state (fill backwards), so theme transforms such as pop's tilted cards survive. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:not(.print):where([data-motion]) .slide.active [data-anim] { animation-fill-mode: backwards; }
+
+  /* sweep (deportivo): fast skewed slide-in like a broadcast graphic. */
+  body:not(.print):where([data-motion="sweep"]) .slide { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.2,1); transform: translateX(160px) skewX(-6deg); }
+  body:not(.print):where([data-motion="sweep"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="sweep"]) .slide.back { transform: translateX(-160px) skewX(-6deg); }
+  body:not(.print):where([data-motion="sweep"]) .slide.active [data-anim] { animation-name: anim-sweep; animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.9,.2,1); }
+
+  /* line (metro-deck): items rise while the bottom stripe draws from the left. */
+  body:not(.print):where([data-motion="line"]) .slide { transform: translateY(40px); }
+  body:not(.print):where([data-motion="line"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="line"]) .slide.back { transform: translateY(-40px); }
+  body:not(.print):where([data-motion="line"]) .slide.active [data-anim] { animation-name: anim-rise-soft; animation-duration: .6s; }
+  body:not(.print):where([data-motion="line"]) .slide.active .title[data-anim] { animation-name: anim-rise-title; animation-duration: .7s; }
+  body:not(.print):where([data-motion="line"]) .slide.active::after { transform-origin: left center; animation: anim-scale-x .9s cubic-bezier(.6,0,.2,1) backwards; }
+
+  /* type (terminal): text is typed from the left in steps; the title cursor blinks when the line is done. */
+  body:not(.print):where([data-motion="type"]) .slide { transition: opacity .25s steps(3, end); transform: none; }
+  body:not(.print):where([data-motion="type"]) .slide.active [data-anim] { animation-name: anim-type-in; animation-duration: .45s; animation-timing-function: steps(14, end); }
+  body:not(.print):where([data-motion="type"]) .slide.active .title[data-anim] { animation-duration: .8s; animation-timing-function: steps(24, end); }
+  body:not(.print):where([data-motion="type"]) .slide.active .title[data-anim]::after { animation: anim-blink 1s steps(1, end) 6; animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) + .8s); }
+
+  /* chalk (pizarra): each line is written left to right in strokes. */
+  body:not(.print):where([data-motion="chalk"]) .slide { transition: opacity .5s ease; transform: none; }
+  body:not(.print):where([data-motion="chalk"]) .slide.active [data-anim] { animation-name: anim-wipe; animation-duration: .7s; animation-timing-function: steps(12, end); }
+
+  /* fade (editorial): slow fade with a small rise; the top rule draws first. */
+  body:not(.print):where([data-motion="fade"]) .slide { transition: opacity .8s ease, transform .9s ease; transform: translateY(16px); }
+  body:not(.print):where([data-motion="fade"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="fade"]) .slide.back { transform: translateY(-16px); }
+  body:not(.print):where([data-motion="fade"]) .slide.active [data-anim] { animation-name: anim-fade-rise; animation-duration: .9s; animation-timing-function: ease; }
+  body:not(.print):where([data-motion="fade"]) .slide.active::before { transform-origin: left center; animation: anim-scale-x .8s ease backwards; }
+
+  /* shape (bauhaus): items arrive from alternating sides and scale up; the disc and the bar build the page. */
+  body:not(.print):where([data-motion="shape"]) .slide { transform: scale(.94); }
+  body:not(.print):where([data-motion="shape"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="shape"]) .slide.back { transform: scale(1.04); }
+  body:not(.print):where([data-motion="shape"]) .slide.active [data-anim] { animation-name: anim-shape; animation-duration: .65s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  body:not(.print):where([data-motion="shape"]) .slide.active::before { animation: anim-pop .6s cubic-bezier(.3,1.5,.5,1) backwards; }
+  body:not(.print):where([data-motion="shape"]) .slide.active::after { transform-origin: center top; animation: anim-scale-y .6s cubic-bezier(.6,0,.2,1) backwards; }
+
+  /* ink (cuaderno): wiped in like a pen stroke. */
+  body:not(.print):where([data-motion="ink"]) .slide { transition: opacity .5s ease, transform .6s ease; transform: translateY(20px); }
+  body:not(.print):where([data-motion="ink"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="ink"]) .slide.back { transform: translateY(-20px); }
+  body:not(.print):where([data-motion="ink"]) .slide.active [data-anim] { animation-name: anim-wipe; animation-duration: .6s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  body:not(.print):where([data-motion="ink"]) .slide.active::before { transform-origin: center top; animation: anim-scale-y .7s ease backwards; }
+
+  /* pop (pop): elastic overshoot; comic panels snap into place. */
+  body:not(.print):where([data-motion="pop"]) .slide { transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); transform: scale(.9) rotate(-1.5deg); }
+  body:not(.print):where([data-motion="pop"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="pop"]) .slide.back { transform: scale(1.06) rotate(1.5deg); }
+  body:not(.print):where([data-motion="pop"]) .slide.active [data-anim] { animation-name: anim-pop-in; animation-duration: .6s; animation-timing-function: cubic-bezier(.34,1.7,.6,1); }
+
+  /* window (retro): the window frame opens from the top; then the content rolls down inside it. */
+  body:not(.print):where([data-motion="window"]) { --base: 420ms; }
+  body:not(.print):where([data-motion="window"]) .slide { transition: opacity .25s ease; transform: none; }
+  body:not(.print):where([data-motion="window"]) .slide.active::before { transform-origin: center top; animation: anim-scale-y .35s cubic-bezier(.2,.8,.2,1) backwards; }
+  body:not(.print):where([data-motion="window"]) .slide.active::after { animation: anim-fade .2s ease .3s backwards; }
+  body:not(.print):where([data-motion="window"]) .slide.active [data-anim] { animation-name: anim-roll; animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  /* plot (plano-*): crop marks and frame first; then each part slides in from the left with a mechanical ease-out. */
+  body:not(.print):where([data-motion="plot"]) { --base: 380ms; }
+  body:not(.print):where([data-motion="plot"]) .slide { transition: opacity .35s linear, transform .5s cubic-bezier(.16,1,.3,1); transform: translateX(-50px); }
+  body:not(.print):where([data-motion="plot"]) .slide.active { transform: none; }
+  body:not(.print):where([data-motion="plot"]) .slide.back { transform: translateX(50px); }
+  body:not(.print):where([data-motion="plot"]) .slide.active::after { animation: anim-marks .3s cubic-bezier(.16,1,.3,1) backwards; }
+  body:not(.print):where([data-motion="plot"]) .slide.active::before { animation: anim-fade .3s linear .15s backwards; }
+  body:not(.print):where([data-motion="plot"]) .slide.active [data-anim] { animation-name: anim-plot; animation-duration: .55s; animation-timing-function: cubic-bezier(.16,1,.3,1); }
+}
+@keyframes anim-sweep { from { opacity: 0; translate: -140px 0; transform: skewX(-14deg); } 60% { opacity: 1; } }
+@keyframes anim-rise-soft { from { opacity: 0; translate: 0 32px; } }
+@keyframes anim-type-in { from { clip-path: inset(-30% 100% -30% 0); } to { clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes anim-blink { 50% { opacity: 0; } }
+@keyframes anim-wipe { from { opacity: 0; clip-path: inset(-30% 100% -30% -5%); } 10% { opacity: 1; } to { clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes anim-fade-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes anim-shape { from { opacity: 0; translate: calc(var(--enter-side, -1) * 110px) 0; scale: .8; } }
+@keyframes anim-pop-in { from { opacity: 0; scale: .55; } 40% { opacity: 1; } }
+@keyframes anim-roll { from { opacity: 0; clip-path: inset(-5% -5% 100% -5%); translate: 0 -12px; } 30% { opacity: 1; } to { clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes anim-plot { from { opacity: 0; translate: -80px 0; } 25% { opacity: 1; } }
+@keyframes anim-scale-x { from { transform: scaleX(0); } }
+@keyframes anim-scale-y { from { transform: scaleY(0); } }
+@keyframes anim-marks { from { opacity: 0; scale: 1.03; } }
+
+/* Graphics on entry: strokes draw, bars and meters grow, rails extend, numbers count (anim.js).
+   --i comes from the enclosing item, so a graphic starts with its card. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* figure-full and sheet-frame strokes (pathLength 1) and the stat-hero ring (--len = its value dash). */
+  body:not(.print) .slide.active svg .draw { animation: anim-draw-len .8s cubic-bezier(.4,0,.2,1) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--d, 0) * 90ms + var(--base, 120ms) + 200ms); }
+
+  body:not(.print) .slide.active .bar-rows > li:not([data-step]) .fill { animation: anim-width .9s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) + 200ms); }
+  body:not(.print) .slide.active .avatar-cards .meter::before { animation: anim-width .9s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) + 250ms); }
+
+  /* rail-timeline: node n appears and its point pops; then its rail segment draws to the next point and that point pops as it arrives. */
+  body:not(.print) .slide.active .rail-timeline > .node[data-anim] { animation-delay: calc(var(--n, 0) * 420ms + var(--base, 120ms) + 200ms); }
+  body:not(.print) .slide.active .rail-timeline .pt { animation: anim-pop .45s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay: calc(var(--n, 0) * 420ms + var(--base, 120ms) + 260ms); }
+  body:not(.print) .slide.active .rail-timeline .node:not(:last-child)::before { transform-origin: left center; animation: anim-scale-x .4s cubic-bezier(.4,0,.2,1) backwards;
+    animation-delay: calc(var(--n, 0) * 420ms + var(--base, 120ms) + 420ms); }
+  body:not(.print) .slide.active .rail-timeline .node:not(:last-child)::after { animation: anim-fade .2s ease backwards; animation-delay: calc(var(--n, 0) * 420ms + var(--base, 120ms) + 700ms); }
+
+  /* stair-steps: each step grows from its base. */
+  body:not(.print) .slide.active .stair-steps > li[data-anim] { animation-name: anim-from-base; animation-duration: .6s; animation-timing-function: cubic-bezier(.2,.8,.2,1); animation-fill-mode: backwards; }
+
+  /* pipeline-flow: the connector slides in just before its stage. */
+  body:not(.print) .slide.active .pipeline-flow .stage + .stage::before { animation: anim-connector .4s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) - 60ms); }
+
+  /* flow-steps: the arrow after a step slides out once the step is in. */
+  body:not(.print) .slide.active .flow-steps > li::after { animation: anim-connector .4s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 110ms) + var(--base, 120ms) + 350ms); }
+
+  /* cycle-grid: hub first; then the cards in cycle order (DOM order is 1 2 4 3) and each arrow after its card; the hub icon turns slowly. */
+  body:not(.print) .slide.active .cycle-grid > .hub[data-anim] { animation-name: anim-pop-in; animation-duration: .5s; animation-timing-function: cubic-bezier(.34,1.7,.6,1); animation-fill-mode: backwards;
+    animation-delay: calc(var(--base, 120ms) + 200ms); }
+  body:not(.print) .slide.active .cycle-grid > .cyc[data-anim] { animation-name: anim-pop-in; animation-duration: .5s; animation-timing-function: cubic-bezier(.3,1.4,.5,1); animation-fill-mode: backwards;
+    animation-delay: calc(var(--c, 0) * 240ms + var(--base, 120ms) + 400ms); }
+  body:not(.print) .slide.active .cycle-grid > .cyc:nth-child(2) { --c: 1; }
+  body:not(.print) .slide.active .cycle-grid > .cyc:nth-child(4) { --c: 2; }
+  body:not(.print) .slide.active .cycle-grid > .cyc:nth-child(3) { --c: 3; }
+  body:not(.print) .slide.active .cycle-grid > .cyc::after { animation: anim-fade .3s ease backwards; animation-delay: calc(var(--c, 0) * 240ms + var(--base, 120ms) + 750ms); }
+  body:not(.print) .slide.active .cycle-grid .hub .icon { animation: anim-spin 1.8s cubic-bezier(.4,0,.2,1) 1.6s 1; }
+
+  /* scatter-cards: papers drop onto the table and settle into their own angle. */
+  body:not(.print) .slide.active .scatter-cards > .paper[data-anim] { animation-name: anim-drop; animation-duration: .6s; animation-timing-function: cubic-bezier(.3,1.3,.5,1); animation-fill-mode: backwards;
+    animation-delay: calc(var(--i, 0) * 160ms + var(--base, 120ms) + 200ms); }
+}
+@keyframes anim-draw-len { from { stroke-dashoffset: var(--len, 1); } to { stroke-dashoffset: 0; } }
+@keyframes anim-width { from { width: 0; } }
+@keyframes anim-from-base { from { opacity: 0; clip-path: inset(100% 0 0 0); } 20% { opacity: 1; } to { clip-path: inset(0 0 0 0); } }
+@keyframes anim-connector { from { opacity: 0; translate: -24px 0; } }
+@keyframes anim-spin { to { rotate: 360deg; } }
+@keyframes anim-drop { from { opacity: 0; translate: 0 -220px; rotate: calc(var(--enter-side, -1) * 18deg); } 40% { opacity: 1; } }

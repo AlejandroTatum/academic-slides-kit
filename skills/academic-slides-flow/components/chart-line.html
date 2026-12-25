@@ -1,0 +1,90 @@
+<!-- component: chart-line | deck, every theme
+     Line chart in inline SVG (scales with the slide; no canvas, no library). 1-2 series, points,
+     one dashed reference line and one annotated point with a callout.
+     Distributions: default (top). In split the SVG shrinks to ~60 % and labels fall under 28px: use top.
+     Data contract (viewBox 0 0 1600 548; the SVG is capped at 500px tall, ~0.9px per unit, so text is ≥ 32 units):
+       plot box x 140-1560, y 50 (max) - 480 (zero). x = 140 + 1420 * t, y = 480 - 430 * v / vmax.
+                  Tick labels and the x title share the row y = 528; the y title sits at y = 24.
+       .axis      axis lines (path); .tick text = tick labels; .ttl text = axis titles.
+       .ref       the dashed reference line (line) and its label (.ref-lbl text).
+       .s1 / .s2  one <g> per series: .ln path with pathLength="1" (needed for the draw), .pts circles
+                  (one per data point, in x order) and a .lbl text naming the series. s1 = --a1, s2 = --a2.
+       .note      the annotated point: a .ring circle on the point, a .leader line and .call text (1-2 lines).
+     Color is meaning: s1 is the case under study, s2 the comparison; the reference line is neutral.
+     On .alt slides s2 turns neutral (a2 is not guaranteed to read on --alt-bg); s1 keeps the theme's --a1.
+     Motion (screen only): reference fades in, lines draw, points pop in x order after the line,
+     the callout appears last (≤ 2 s). Print and reduced motion show the final chart. -->
+<style>
+  :where(.chart-line) { margin: 0; }
+  :where(.chart-line svg) { display: block; width: 100%; height: auto; max-height: 500px; overflow: visible; }
+  :where(.chart-line text) { fill: currentColor; font-family: var(--body); font-size: 32px; }
+  :where(.chart-line .axis) { fill: none; stroke: currentColor; stroke-width: 4; }
+  :where(.chart-line .grid) { fill: none; stroke: color-mix(in srgb, currentColor 18%, transparent); stroke-width: 2; }
+  :where(.chart-line .tick) { font-family: var(--mono); font-size: 32px; opacity: .75; }
+  :where(.chart-line .ttl) { font-family: var(--mono); font-size: 32px; font-weight: 600; letter-spacing: .06em; opacity: .75; }
+  :where(.chart-line .ref) { fill: none; stroke: currentColor; stroke-width: 3; stroke-dasharray: 14 12; opacity: .7; }
+  :where(.chart-line .ref-lbl) { font-family: var(--mono); font-weight: 600; font-size: 32px; opacity: .8; }
+  :where(.chart-line .s1) { --k: var(--a1); --k-ink: var(--a1-ink); } :where(.chart-line .s2) { --k: var(--a2); --k-ink: var(--a2-ink); }
+  :where(.alt .chart-line .s2) { --k: color-mix(in srgb, currentColor 55%, transparent); }
+  :where(.chart-line .ln) { fill: none; stroke: var(--k); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  :where(.chart-line .pts circle) { fill: var(--k); stroke: var(--bg); stroke-width: 4; transform-box: fill-box; transform-origin: center; }
+  :where(.alt .chart-line .pts circle) { stroke: var(--alt-bg); }
+  :where(.chart-line .lbl) { fill: var(--k-ink); font-family: var(--display); font-weight: var(--dw); font-size: 38px; }
+  :where(.chart-line .note .ring) { fill: none; stroke: var(--a1); stroke-width: 4; }
+  :where(.chart-line .note .leader) { stroke: var(--a1); stroke-width: 3; }
+  :where(.chart-line .note .call) { font-weight: 600; font-size: 36px; }
+  :where(.chart-line .note .call .em) { fill: var(--a1-ink); font-family: var(--display); font-weight: var(--dw); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :where(body:not(.print) .slide.active .chart-line .ref, body:not(.print) .slide.active .chart-line .ref-lbl) { animation: chart-line-fade .4s ease .1s both; }
+    :where(body:not(.print) .slide.active .chart-line .ln) { stroke-dasharray: 1; animation: chart-line-draw .8s cubic-bezier(.4,0,.2,1) .2s both; }
+    :where(body:not(.print) .slide.active .chart-line .s2 .ln) { animation-delay: .3s; }
+    :where(body:not(.print) .slide.active .chart-line .pts circle) { animation: chart-line-pop .3s cubic-bezier(.3,1.6,.5,1) both; animation-delay: 1s; }
+    :where(body:not(.print) .slide.active .chart-line .pts circle:nth-of-type(2)) { animation-delay: 1.06s; }
+    :where(body:not(.print) .slide.active .chart-line .pts circle:nth-of-type(3)) { animation-delay: 1.12s; }
+    :where(body:not(.print) .slide.active .chart-line .pts circle:nth-of-type(4)) { animation-delay: 1.18s; }
+    :where(body:not(.print) .slide.active .chart-line .pts circle:nth-of-type(5)) { animation-delay: 1.24s; }
+    :where(body:not(.print) .slide.active .chart-line .pts circle:nth-of-type(n+6)) { animation-delay: 1.3s; }
+    :where(body:not(.print) .slide.active .chart-line .lbl) { animation: chart-line-fade .3s ease 1.1s both; }
+    :where(body:not(.print) .slide.active .chart-line .note) { animation: chart-line-fade .35s ease 1.6s both; }
+  }
+  @keyframes chart-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes chart-line-pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes chart-line-fade { from { opacity: 0; } }
+</style>
+<section class="slide" id="linea">
+  <p class="kicker">Rendimiento · modelo M/M/1, R = S / (1 − ρ)</p>
+  <h1 class="title sm">Del 80 al 90 % de CPU, R se duplica</h1>
+  <figure class="chart-line">
+    <svg viewBox="0 0 1600 548" role="img" aria-label="Tiempo de respuesta según el uso de CPU. Con servicio de 10 ms: 11 ms al 10 %, 20 ms al 50 %, 50 ms al 80 % y 100 ms al 90 %. Con servicio de 5 ms la curva es la mitad y toca 50 ms recién al 90 %.">
+      <path class="grid" d="M140 265H1560M140 50H1560"/>
+      <path class="axis" d="M140 40V480H1560"/>
+      <text class="tick" x="120" y="490" text-anchor="end">0</text>
+      <text class="tick" x="120" y="275" text-anchor="end">50</text>
+      <text class="tick" x="120" y="60" text-anchor="end">100</text>
+      <text class="tick" x="140" y="528" text-anchor="middle">0 %</text>
+      <text class="tick" x="708" y="528" text-anchor="middle">40 %</text>
+      <text class="tick" x="1276" y="528" text-anchor="middle">80 %</text>
+      <text class="tick" x="1560" y="528" text-anchor="middle">100 %</text>
+      <text class="ttl" x="160" y="24">RESPUESTA (ms)</text>
+      <text class="ttl" x="992" y="528" text-anchor="middle">USO DE CPU (ρ)</text>
+      <line class="ref" x1="140" y1="265" x2="1560" y2="265"/>
+      <text class="ref-lbl" x="160" y="249">LÍMITE ACORDADO · 50 ms</text>
+      <g class="s2">
+        <path class="ln" pathLength="1" d="M282 455.9L566 449.5L850 437L1134 408.2L1276 372.5L1418 265"/>
+        <g class="pts"><circle cx="282" cy="455.9" r="11"/><circle cx="566" cy="449.5" r="11"/><circle cx="850" cy="437" r="11"/><circle cx="1134" cy="408.2" r="11"/><circle cx="1276" cy="372.5" r="11"/><circle cx="1418" cy="265" r="11"/></g>
+        <text class="lbl" x="1438" y="322">S = 5 ms</text>
+      </g>
+      <g class="s1">
+        <path class="ln" pathLength="1" d="M282 432.3L566 418.5L850 394L1134 336.8L1276 265L1418 50"/>
+        <g class="pts"><circle cx="282" cy="432.3" r="12"/><circle cx="566" cy="418.5" r="12"/><circle cx="850" cy="394" r="12"/><circle cx="1134" cy="336.8" r="12"/><circle cx="1276" cy="265" r="12"/><circle cx="1418" cy="50" r="12"/></g>
+        <text class="lbl" x="1438" y="62">S = 10 ms</text>
+      </g>
+      <g class="note">
+        <circle class="ring" cx="1276" cy="265" r="28"/>
+        <line class="leader" x1="1254" y1="246" x2="1196" y2="186"/>
+        <text class="call" x="1186" y="124" text-anchor="end"><tspan class="em">80 % → 50 ms</tspan><tspan x="1186" dy="44">al 90 % llega a 100 ms</tspan></text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">Ejemplo ilustrativo con el modelo M/M/1: el tiempo de respuesta es R = S / (1 − ρ). Con un servicio de 10 ms, al 60 % de uso la respuesta es 25 ms y al 80 % ya es 50 ms: el doble. Al 90 % llega a 100 ms. Una CPU el doble de rápida (S = 5 ms) toca el límite de 50 ms recién al 90 %. Por eso se planifica capacidad con margen bajo el 80 %.</aside>
+</section>

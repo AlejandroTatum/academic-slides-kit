@@ -1,0 +1,9 @@
+# Planificación de procesos
+# duration: 6 min
+# speakers: Ana, Luis, Sofía
+cover | Planificación de procesos | portada | Presentamos el tema y el grupo.
+question-hook | ¿Quién usa la CPU ahora? | pregunta grande | Pregunta abierta al aula.
+icon-row | Qué decide el planificador | escena: cola, puerta y CPU | Quién espera, quién entra y cuánto dura.
+big-number | El quantum de round robin | número sobre una escala con un parpadeo | Entre diez y cien milisegundos.
+flow-steps | El proceso vuelve a la cola | 4 estados con retorno | Nuevo, listo, ejecución, terminado; vuelve si vence el quantum.
+recap | Para llevarse | 3 ideas y Pingo | Repaso y preguntas.

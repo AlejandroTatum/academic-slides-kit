@@ -1,0 +1,135 @@
+<!-- component: ready-queue | deck, every theme
+     Distributions: top. Round robin: freeze just before B takes the CPU.
+     Each colored arc represents 2 ms of work left. Keep the process colors
+     across the series. Rename the SVG IDs and hrefs together if repeated. -->
+<style>
+  .ready-queue {
+    margin: 0;
+    --rq-steel: color-mix(in srgb, var(--fg) 18%, var(--bg));
+    --rq-rim: color-mix(in srgb, var(--fg) 44%, var(--bg));
+  }
+  .ready-queue svg {
+    display: block; width: 100%; max-height: 550px; fill: var(--bg); stroke: var(--fg);
+    stroke-width: 4; stroke-linejoin: round; stroke-linecap: round;
+  }
+  .ready-queue text {
+    font: 700 40px var(--body); text-anchor: middle; fill: var(--fg); stroke: none;
+  }
+  .ready-queue .rq-letter { font-size: 68px; }
+  .ready-queue .rq-steel { fill: var(--rq-steel); }
+  .ready-queue .rq-rim { fill: var(--rq-rim); }
+  .ready-queue .rq-ink { fill: var(--fg); stroke: none; }
+  .ready-queue .rq-wire { fill: none; stroke-width: 8; }
+  .ready-queue .rq-tread { fill: none; stroke: var(--rq-rim); stroke-width: 12; }
+  .ready-queue .rq-work { fill: none; stroke: currentColor; stroke-width: 20; }
+  .ready-queue .rq-before { opacity: 0; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .ready-queue .rq-shift {
+      animation: rq-advance 6s ease-in-out;
+    }
+    body:not(.print) .slide.active .ready-queue .rq-travel {
+      animation: rq-turn 6s ease-in-out;
+    }
+    body:not(.print) .slide.active .ready-queue .rq-before {
+      animation: rq-six 6s linear;
+    }
+    body:not(.print) .slide.active .ready-queue .rq-after {
+      animation: rq-four 6s linear;
+    }
+    body:not(.print) .slide.active .ready-queue .rq-caption {
+      animation: rq-caption 6s ease-out;
+    }
+    @keyframes rq-caption { 0%, 87% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes rq-advance {
+      0%, 30% { transform: translateX(360px); }
+      48%, 100% { transform: translateX(0); }
+    }
+    @keyframes rq-turn {
+      0%, 16% { transform: translateX(-720px); }
+      33%, 55% { transform: translateX(-1190px); }
+      68% { transform: translate(-1190px, 340px); }
+      87% { transform: translateY(340px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes rq-six { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
+    @keyframes rq-four { 0%, 48% { opacity: 0; } 49%, 100% { opacity: 1; } }
+  }
+</style>
+<section class="slide" id="cola-de-listos">
+  <p class="kicker">Round robin · Turnos de 2 ms</p>
+  <h1 class="title sm">A vuelve al final de la cola</h1>
+  <figure class="ready-queue">
+    <svg viewBox="0 0 1640 668" role="img" aria-label="Al inicio esperan A, B y C, en ese orden. A usa la CPU durante 2 ms. Antes de que entre B, la cola queda así: B con 2 ms, C con 2 ms y A con 4 ms pendientes.">
+      <defs>
+        <g id="rq-roller">
+          <circle r="24"/><circle r="11" class="rq-rim"/>
+          <path d="M-6 6L6-6"/>
+        </g>
+        <g id="rq-reel">
+          <circle cy="7" r="103" class="rq-rim"/>
+          <circle r="103"/><circle r="86" class="rq-steel"/>
+          <circle r="86" class="rq-tread" stroke-dasharray="156 24.12" transform="rotate(-85)"/>
+          <circle r="70"/>
+        </g>
+        <path id="rq-pins" class="rq-steel" d="M0 0h-29v18H0m0 24h-29v18H0m0 24h-29v18H0m0 24h-29v18H0m0 24h-29v18H0"/>
+      </defs>
+
+      <!-- Socket with contact pins, corner screws and a recessed spindle. -->
+      <text x="230" y="45">CPU</text>
+      <g transform="translate(230 200)">
+        <use href="#rq-pins" x="-151" y="-93"/>
+        <use href="#rq-pins" transform="rotate(180) translate(-151 -93)"/>
+        <rect class="rq-rim" x="-151" y="-128" width="302" height="268" rx="30"/>
+        <rect class="rq-steel" x="-151" y="-136" width="302" height="268" rx="30"/>
+        <circle r="116" class="rq-rim"/><circle r="107"/>
+        <path class="rq-tread" d="M-64 0h28l15-39L7 38l18-38h39"/>
+        <circle cx="-127" cy="-108" r="9"/><circle cx="127" cy="-108" r="9"/>
+        <circle cx="-127" cy="106" r="9"/><circle cx="127" cy="106" r="9"/>
+      </g>
+      <path class="rq-ink" d="M432 200l56-34v23h99v22h-99v23Z"/>
+      <text x="700" y="45">Frente</text><text x="1420" y="45">Final</text>
+      <path class="rq-ink" d="M681 60h38l-19 23ZM1401 60h38l-19 23Z"/>
+
+      <!-- One continuous conveyor, moving toward the CPU. -->
+      <rect class="rq-rim" x="524" y="310" width="1072" height="74" rx="37"/>
+      <rect class="rq-steel" x="535" y="320" width="1050" height="54" rx="27"/>
+      <g transform="translate(565 347)">
+        <use href="#rq-roller"/><use href="#rq-roller" x="90"/>
+        <use href="#rq-roller" x="180"/><use href="#rq-roller" x="270"/>
+        <use href="#rq-roller" x="360"/><use href="#rq-roller" x="450"/>
+        <use href="#rq-roller" x="540"/><use href="#rq-roller" x="630"/>
+        <use href="#rq-roller" x="720"/><use href="#rq-roller" x="810"/>
+        <use href="#rq-roller" x="900"/><use href="#rq-roller" x="990"/>
+      </g>
+      <path class="rq-wire" d="M230 354v144q0 42 42 42h1106q42 0 42-42v-78"/>
+      <path class="rq-ink" d="M1420 396l-24 42h48ZM600 540l-40-22v44ZM1120 540l-40-22v44Z"/>
+      <text class="rq-caption" x="825" y="470">A usó 2 de sus 6 ms</text>
+
+      <g class="rq-shift">
+        <g class="rq-process" transform="translate(700 200)" style="color:var(--a2)">
+          <use href="#rq-reel"/>
+          <path class="rq-work" d="M14-85A86 86 0 0 1 81 30"/>
+          <text class="rq-letter" y="5">B</text><text y="46">2 ms</text>
+        </g>
+        <g class="rq-process" transform="translate(1060 200)" style="color:var(--a3)">
+          <use href="#rq-reel"/>
+          <path class="rq-work" d="M14-85A86 86 0 0 1 81 30"/>
+          <text class="rq-letter" y="5">C</text><text y="46">2 ms</text>
+        </g>
+      </g>
+      <g class="rq-process" transform="translate(1420 200)" style="color:var(--a1)">
+        <g class="rq-travel">
+          <use href="#rq-reel"/>
+          <path class="rq-work" d="M14-85A86 86 0 0 1 81 30"/>
+          <path class="rq-work" d="M67 54A86 86 0 0 1-67 54"/>
+          <g class="rq-before">
+            <path class="rq-work" d="M-81 30A86 86 0 0 1-14-85"/>
+            <text y="46" class="rq-initial-time">6 ms</text>
+          </g>
+          <text class="rq-letter" y="5">A</text><text class="rq-after" y="46">4 ms</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">En el instante 0 llegan A, B y C en ese orden. Necesitan 6, 2 y 2 ms de CPU. Cada arco de color representa 2 ms pendientes. Al vencer el primer turno, A aún necesita 4 ms. Se coloca detrás de C sin alterar el orden de B y C. La imagen se detiene justo antes de que B tome la CPU, en el mismo instante 2 ms: el cambio no consume tiempo.</aside>
+</section>

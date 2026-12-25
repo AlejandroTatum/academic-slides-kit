@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" data-mode="guide">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claves relacionales · Recuperación activa</title>
+<link rel="stylesheet" href="../../themes/metro.css"><link rel="stylesheet" href="plantillas.css">
+</head><body><main>
+<article class="page" id="preguntas" aria-labelledby="titulo">
+<header class="top"><div><p class="kicker">Guía de estudio · Bases de datos</p><h1 id="titulo">Claves sin apuntes</h1></div></header>
+<p class="intro">Respondé de memoria. En papel, dejá la hoja de respuestas boca abajo. Después, compará tus respuestas y anotá qué confundiste.</p>
+<section class="panel a"><h2>Preguntas</h2><ol class="steps"><li>¿Qué dos propiedades debe cumplir el valor de la clave primaria en cada fila?<div class="writing" aria-hidden="true"></div></li><li>En Pedido, cliente_id referencia Cliente.id. ¿Puede repetirse cliente_id en varios pedidos? ¿Por qué?<div class="writing" aria-hidden="true"></div></li><li>Si el cliente 42 no existe, ¿se puede insertar un pedido con cliente_id = 42 y la restricción referencial activa?<div class="writing" aria-hidden="true"></div></li></ol></section>
+<p><a href="#respuestas">Ir a las respuestas después de intentar</a></p>
+<footer class="foot"><span>Bases de datos · Preguntas</span><span>1 / 2</span></footer>
+</article>
+<article class="page" id="respuestas" aria-labelledby="clave">
+<header class="top"><div><p class="kicker">Guía de estudio · Bases de datos</p><h2 id="clave">Respuestas razonadas</h2></div></header>
+<section class="panel b"><h3>Clave de corrección</h3><ol class="steps"><li>El valor de la clave primaria debe ser único y no nulo. En una clave compuesta es única la combinación y ninguno de sus componentes admite nulos.</li><li>Sí, salvo que también haya una restricción de unicidad sobre cliente_id. Varios pedidos pueden pertenecer al mismo cliente.</li><li>No: cuando se comprueba la restricción, el valor 42 debe existir en Cliente.id.</li></ol></section>
+<section><h3>Próximo intento</h3><p>Anotá un error y programá un nuevo intento sin apuntes en los días 1, 3, 7 y 14. Volvé primero a las preguntas.</p><div class="writing" aria-hidden="true"></div></section>
+<p><a href="#preguntas">Volver a las preguntas</a></p>
+<footer class="foot"><span>Bases de datos · Respuestas</span><span>2 / 2</span></footer>
+</article></main></body></html>

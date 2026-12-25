@@ -1,0 +1,95 @@
+/* Theme pizarra — chalkboard in a wooden frame. Math, simulation, step-by-step formulas.
+   Link after deck-base.css. Chalk colors: a1 yellow, a2 pink, a3 blue. */
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+
+:root {
+  --bg: #24463A; --fg: #F3F0E6; --muted: #BFCBC2;
+  --a1: #F7D96E; --a2: #F5A3A0; --a3: #9ED3EE;
+  --alt-bg: #1A3429; --alt-fg: #F3F0E6;
+  --display: "C059", Georgia, serif; --body: "Caladea", Georgia, serif; --mono: "Caladea", Georgia, serif;
+  --dw: 700;
+  --motion: chalk;
+}
+.slide { box-shadow: inset 0 0 0 30px #6B4A2E, inset 0 0 0 36px #4E351F; }
+.title { font-style: italic; letter-spacing: -0.01em; }
+.kicker { font-family: var(--body); font-weight: 700; letter-spacing: .2em; }
+.title::after { content: ""; display: block; width: 420px; border-bottom: 6px dashed #F7D96EAA; margin-top: 28px; }
+.flow-steps .dot, .recap .dot { background: transparent !important; border: 6px solid currentColor; color: var(--a1-ink); }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { color: var(--a2-ink); }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { color: var(--a3-ink); }
+.foot { color: var(--muted); }
+
+/* Chalk diagram: match each name to its mark, then drop a leader to the explanation. */
+.flow-steps:has(.state) li { color: var(--a1-ink); font: italic 700 52px/1.1 var(--display); }
+.flow-steps:has(.state) li:nth-child(3n+2) { color: var(--a2-ink); }
+.flow-steps:has(.state) li:nth-child(3n) { color: var(--a3-ink); }
+.flow-steps:has(.state) .back { color: var(--a2-ink); font: italic 700 40px/1.2 var(--body); }
+.flow-steps:has(.state) .back::before { border-radius: 52px 52px 0 0; }
+.flow-steps:has(.state) .desc { color: var(--fg); opacity: 1; font: 36px/1.15 var(--body); text-wrap: balance; }
+.flow-steps:has(.state) .desc::before { content: ""; display: block; width: 0; height: 38px; margin: 0 auto 12px; border-left: 4px dashed var(--muted); }
+
+/* One connected argument down the board, with the reasons indented under the claims. */
+.recap-close .recap li { position: relative; border: 0; padding: 24px 0; gap: 12px 36px; overflow-wrap: anywhere; }
+.recap-close .recap .dot { align-self: start; width: 96px; height: 96px; font-style: italic; border-radius: 46% 54% 49% 51%; }
+.recap-close .recap li:not(:last-child)::after { content: ""; position: absolute; left: 46px; top: 126px; height: calc(100% - 108px); border-left: 4px dashed var(--muted); }
+.recap-close .claim { font-style: italic; }
+.recap-close .claim b { text-decoration: underline 4px; text-underline-offset: 7px; }
+.recap-close .desc { margin-left: 36px; padding-left: 26px; border-left: 4px solid; font-style: italic; }
+
+/* Identity: chalk on the board. Nothing is filled: cards, frames and tiles are dashed chalk outlines in their category color,
+   markers are chalk rings, rules are dashed; the green board always shows through. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  --chalk: var(--k, var(--a1)); background: none; border: 4px dashed color-mix(in srgb, var(--chalk) 85%, transparent); border-radius: 10px; }
+.stat-cards li.k1 { --chalk: var(--a1); } .stat-cards li.k2 { --chalk: var(--a2); } .stat-cards li.k3 { --chalk: var(--a3); }
+.stat-cards li:not([class]) { --chalk: var(--muted); }
+.deck-compare .compare-side { --chalk: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --chalk: var(--node); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .stair-steps li, .pipeline-flow .stage { border-top: 8px solid var(--chalk); }
+.cycle-grid .cyc { border-left: 8px solid var(--chalk); }
+.pipeline-flow .stage.pass { background: none; color: inherit; border-style: solid; }
+.pipeline-flow .stage.pass .lbl { color: var(--node); }
+.deck-compare .compare-trait { border-top: 2px dashed color-mix(in srgb, var(--fg) 30%, transparent); }
+.deck-case-map .case-tag.on { background: none; color: var(--node); border-style: solid; border-width: 4px; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip { border-style: dashed; }
+.stair-steps li { background: color-mix(in srgb, var(--k) calc(var(--r) * 3%), transparent); }
+/* Markers: chalk rings (flow and recap already), extended to every numbered marker. */
+.rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before {
+  background: var(--bg); color: var(--k-ink, var(--k, var(--a1-ink))); border: 5px solid currentColor; }
+.pin { background: var(--bg); color: var(--pin); border: 4px solid currentColor; }
+.stair-steps .n { font-style: italic; }
+.rail-timeline .node:not(:last-child)::before { height: 0; background: none; border-top: 6px dashed color-mix(in srgb, var(--fg) 55%, transparent); top: 37px; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: color-mix(in srgb, var(--fg) 55%, transparent); }
+.avatar-cards li { background: none; border: 3px dashed color-mix(in srgb, var(--fg) 35%, transparent); }
+.quiz-choice button { background: none; border-style: dashed; }
+/* Code: chalk writing inside a dashed box. */
+.deck-annotated-code .code-block { background: none; border: 4px dashed color-mix(in srgb, var(--fg) 45%, transparent); border-left: 8px solid var(--a1); border-radius: 10px; }
+.deck-annotated-code .code-block .hl { background: color-mix(in srgb, var(--a1) 18%, transparent); }
+/* Frames: chalk-outlined, no offset shadow. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-style: dashed; border-width: 4px; border-radius: 10px; box-shadow: none; }
+.scatter-cards .paper { box-shadow: none; }
+/* Terminal output is chalk on a darker board. */
+.terminal-frame pre, .demo-cmd { background: var(--alt-bg); color: var(--fg); }
+.demo-cmd pre b, .demo-cmd .expect-row .lbl { color: var(--k); }
+.terminal-frame pre .hl { background: color-mix(in srgb, var(--k) 30%, transparent); }
+.terminal-frame .pin { color: var(--fg); }
+/* Icons: dashed chalk rings. */
+.icon-row .icon { background: none; border: 4px dashed currentColor; border-radius: 50%; padding: 40px; stroke-width: 2; }
+/* Figure: chalk strokes, round caps, the return path dashed. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.figure-full svg:where(:not(.mascot)) path { stroke-dasharray: 22 10; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--display); font-style: italic; }
+.figure-full figcaption { font-style: italic; }
+/* Kicker and foot: chalk rules. */
+.kicker::after { content: ""; display: inline-block; width: 90px; margin-left: 18px; vertical-align: middle; border-top: 4px dashed currentColor; }
+.foot { border-top: 3px dashed color-mix(in srgb, var(--muted) 70%, transparent); padding-top: 12px; }
+.foot .page { font: italic 700 32px/1 var(--display); letter-spacing: 0; color: var(--a1-ink); }

@@ -1,0 +1,155 @@
+/* Theme cuaderno — ruled school notebook. Reviews, intros, friendly explanations.
+   Link after deck-base.css. Pen colors: a1 blue, a2 red, a3 green. */
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+
+:root {
+  --bg: #FFFDF7; --fg: #1D2B3A; --muted: #586776;
+  --a1: #1F5FAE; --a2: #C8374B; --a3: #23794A;
+  --alt-bg: #D8C59C; --alt-fg: #1D2B3A;
+  --display: "Caladea", Georgia, serif; --body: "Caladea", Georgia, serif; --mono: "Caladea", Georgia, serif;
+  --dw: 700;
+  --motion: ink;
+}
+.slide { padding-left: 240px; }
+.slide::before { content: ""; position: absolute; left: 170px; top: 0; bottom: 0; width: 4px; background: #E79A9A; z-index: 0; }
+.slide.alt { background-image: none; --a1-ink: #174A8C; --a2-ink: #8F1F32; --a3-ink: #17532F; } /* pens pressed harder on kraft */
+.kicker { text-transform: none; letter-spacing: .01em; font-style: italic; font-weight: 400; font-size: 36px; }
+.title { letter-spacing: -0.01em; line-height: 1.08; }
+.title { align-self: flex-start; }
+.slide.center > .title { align-self: center; } /* a centered composition centers its title too */
+.flow-steps .dot, .recap .dot { background: transparent !important; border: 6px solid currentColor; color: var(--a1-ink);
+  border-radius: 46% 54% 50% 50% / 55% 45% 55% 45% !important; }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { color: var(--a2-ink); }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { color: var(--a3-ink); }
+.foot { left: 240px; }
+
+/* Identity: paper taped into the notebook. Cards are white sheets, slightly tilted, held by a strip of tape in their
+   category (pen) color; markers are hand-drawn ink rings; frames are pasted printouts with a soft offset. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  position: relative; background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); border-radius: 3px;
+  box-shadow: 5px 7px 0 color-mix(in srgb, var(--fg) 10%, transparent); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li { padding-top: 48px; rotate: -.6deg; }
+.stat-cards li:nth-child(even), .deck-compare .compare-side + .compare-side, .deck-case-map .case-node:nth-child(3), .cycle-grid .cyc:nth-child(even),
+.stair-steps li:nth-child(even) { rotate: .5deg; }
+.stat-cards li::before, .deck-compare .compare-side::before, .deck-case-map .case-node::before, .cycle-grid .cyc::before, .stair-steps li::before,
+.scatter-cards .paper::before {
+  content: ""; position: absolute; left: 50%; top: -16px; width: 150px; height: 38px; translate: -50% 0; rotate: -2deg;
+  background: color-mix(in srgb, var(--tape) 38%, transparent); }
+.stat-cards li { --tape: var(--muted); } .stat-cards li.k1 { --tape: var(--a1); } .stat-cards li.k2 { --tape: var(--a2); } .stat-cards li.k3 { --tape: var(--a3); }
+.deck-compare .compare-side { --tape: var(--side); }
+.deck-case-map .case-node { --tape: var(--node); }
+.cycle-grid .cyc, .stair-steps li { --tape: var(--k); }
+.scatter-cards .paper::before { background: #FFE46AB3; }
+.pipeline-flow .stage, .stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-left-width: 6px; }
+.pipeline-flow .stage { border-top-width: 8px; border-top-color: var(--node); }
+.pipeline-flow .stage.pass { background: #FFFFFF; color: inherit; border-color: var(--node); outline: 5px solid var(--node); outline-offset: -5px; } /* an outline keeps the belt level */
+.stair-steps li:has(> .tread)::before { content: none; } /* a solid step carries no tape */
+.cycle-grid .cyc { border-left: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.stair-steps li { border-top: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.deck-compare .compare-side, .deck-case-map .case-node, .stat-cards li { border-top: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.stat-cards .big, .stair-steps .n, .stat-hero .hero-num .count, .big-number .num { font-style: italic; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip { border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.deck-case-map .case-role, .pipeline-flow .tag { text-transform: none; letter-spacing: .01em; font-style: italic; font-size: 30px; }
+/* Markers: ink rings, never filled discs. */
+.rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before {
+  background: var(--bg); color: var(--k-ink, var(--k, var(--a1-ink))); border: 5px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.cycle-grid .n { background: #FFFFFF; }
+.pin { background: #FFFFFF; color: var(--pin); border: 4px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.terminal-frame .pin { color: var(--fg); }
+.rail-timeline .node:not(:last-child)::before { height: 5px; top: 38px; background: var(--fg); opacity: .55; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: color-mix(in srgb, var(--fg) 55%, transparent); }
+.avatar-cards li { background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); border-radius: 3px; }
+.quiz-choice button { background: #FFFFFF; border-width: 3px; border-radius: 3px; box-shadow: 5px 7px 0 color-mix(in srgb, var(--fg) 10%, transparent); }
+/* Code: a white sheet with the notebook's red margin line. */
+.deck-annotated-code .code-block { background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); border-left: 6px solid #E79A9A;
+  box-shadow: 5px 7px 0 color-mix(in srgb, var(--fg) 10%, transparent); }
+.deck-annotated-code .code-block .hl { background: #FFE46A99; }
+/* Frames: pasted printouts. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-width: 3px; border-radius: 4px; box-shadow: 6px 8px 0 color-mix(in srgb, var(--fg) 12%, transparent); }
+.scatter-cards .paper { border-radius: 2px; }
+/* Icons: ringed in ink. */
+.icon-row .icon { background: none; border: 5px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; padding: 40px; }
+/* Figure: round pen strokes, handwritten labels. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.figure-full svg:where(:not(.mascot)) rect { rx: 30px; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--display); font-style: italic; font-weight: 700; }
+.figure-full figcaption { font-style: italic; }
+/* Foot: the page number circled in pen. */
+.foot { font-family: var(--body); font-style: italic; letter-spacing: .04em; }
+.foot .page { padding: 4px 16px; border: 3px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+
+/* Write on one sheet rather than pinning two notes over the ruling. */
+.slide.alt.cover.has-mascot:has(> .mascot.in), .deck-compare:has(.compare-draw),
+.slide:has(.chart-bars, .illustrated-timeline, .flow-steps .state), .slide.visual-close {
+  background: linear-gradient(var(--bg) 62px, #cbddea 62px) 0 0 / 100% 64px var(--bg);
+  &::before { box-shadow: -10px 0 0 -1px #e79a9a; }
+  &::after { content: ""; position: absolute; inset: 0 auto 0 24px; width: 72px;
+    background: radial-gradient(circle, #c2bdae 16px, #e6e1d6 17px 20px, transparent 21px) top center / 100% 270px; }
+}
+.slide.alt.cover.has-mascot:has(> .mascot.in) {
+  & > .kicker { font-size: 48px; color: var(--a2-ink); }
+  & > .title { color: var(--a1-ink); }
+  & > .title .a { color: var(--fg); background: linear-gradient(#ffeb84, #ffeb84) 0 82% / 100% 29% no-repeat; }
+  & > .lead { background: none; padding: 0; border-top: 5px solid var(--a1); font-style: italic; color: var(--a1-ink); }
+}
+.deck-compare:has(.compare-draw) {
+  & .compare-criterion { color: var(--a1); font-style: italic; }
+  & .compare-pair { padding: 0; column-gap: 88px; }
+  & .compare-pair .compare-side { rotate: none; padding: 0; background: none; border: 0; box-shadow: none; }
+  & .compare-side::before { content: none; }
+  & .compare-side h2 { justify-self: start; color: var(--side); font-style: italic;
+    border-bottom: 6px solid; border-radius: 0 0 55% 18%; padding: 0 18px 4px; }
+  & .compare-trait { border: none; }
+  & .compare-trait[data-mark]::before { background: none; color: var(--a3); }
+  & .compare-trait[data-mark="no"]::before { color: var(--a2); }
+  & .compare-trait b { padding: 4px 20px; border: 4px solid var(--side); border-radius: 52% 48% 43% 57% / 58% 46% 54% 42%; }
+  & .compare-takeaway { align-self: flex-start; font-style: italic; padding: 4px 18px;
+    color: var(--fg); background: #ffeb84; }
+}
+
+/* Give the plot a full line. Keep the measured fills and the callout anchor intact. */
+.slide.split:not(.rev):has(.chart-bars) {
+  display: flex; gap: 30px;
+  & > :is(.title, .lead) { margin-top: 0; }
+  & > :is(.fit, .chart-bars) { align-self: stretch; }
+  /* At 100%, the absolute callout sits 104px above the plot and occupies 44px. */
+  & .chart-bars:has(.call) { padding-top: 148px; }
+}
+.chart-bars {
+  & .fill { border-radius: 0; box-shadow: inset 0 0 0 4px var(--k); background: color-mix(in srgb, var(--k) 45%, var(--bg)); }
+  & .hi .fill { background: var(--k); }
+  & .val { font-style: italic; }
+  & .hi .val { width: fit-content; margin: auto; padding: 0 20px; outline: 4px solid;
+    border-radius: 48% 52% 42% 58%; }
+  & .call { padding: 4px 16px; border: none; border-radius: 0; background: #ffeb84; font-size: 32px; font-style: italic; }
+  & .unit { text-align: left; text-transform: none; letter-spacing: 0; font: italic 34px var(--body); color: var(--a1-ink); opacity: 1; }
+}
+
+/* Given queue, working, then the answer on its own line. */
+.slide:not(.split):has(.illustrated-timeline) {
+  gap: 24px;
+  & > .lead { font-style: italic; color: var(--a1-ink); font-size: 48px; }
+  & > .title { order: 1; align-self: flex-end; padding: 0 20px; background: #ffeb84; }
+  & .illustrated-timeline svg > text:last-child { font-size: 48px; font-style: italic; fill: var(--a3-ink); }
+}
+
+/* Sketch above the rule, definitions beneath it. Mark the return path in red. */
+.flow-steps:has(.state) {
+  & > li { color: var(--a1-ink); font-style: italic; font-size: 52px; }
+  & .desc { width: 100%; padding-top: 12px; border-top: 4px solid var(--a1); border-radius: 45% 12% 0 0;
+    color: var(--fg); font-style: normal; opacity: 1; }
+  & .back { color: var(--a2-ink); font-style: italic; }
+  & .back::before { border-radius: 48px 48px 0 0; }
+}
+
+/* Read the evidence first, then compare the conclusion with the unchanged end time. */
+.slide.visual-close {
+  display: grid; grid-template-columns: 3fr 2fr; align-content: center; align-items: center; text-align: left;
+  & > svg:not(.mascot) { grid-area: 1 / 1 / 2 / -1; }
+  & > h2 { color: var(--a1-ink); font-style: italic; text-decoration: underline #ffdf56 14px; text-underline-offset: 6px; }
+  & > p { padding-left: 36px; border-left: 6px solid var(--a2); }
+  & .turn .time { font-style: italic; }
+}

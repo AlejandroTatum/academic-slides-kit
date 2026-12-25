@@ -1,0 +1,67 @@
+<!-- component: math-transform | deck, every theme
+     Distribution: default (top). Two aligned equations, one worked example.
+     Keep the process order across both numerators. Replace the sums, divisor,
+     rounded means, accessible summary and notes together. Motion gathers the
+     outer terms toward the center, carries the sum across and keeps the divisor. -->
+<style>
+  .math-transform { margin: 0; }
+  .math-transform svg { display: block; width: 100%; max-height: 550px; }
+  .math-transform text { fill: currentColor; text-anchor: middle; font: 700 76px var(--mono); }
+  .math-transform .head text { font: 700 38px var(--body); }
+  .math-transform .rule { stroke: currentColor; stroke-width: 6; }
+  .math-transform .mean { font: 800 132px var(--body); font-variant-numeric: tabular-nums; }
+  .math-transform .unit { font-size: 48px; }
+  .math-transform .answer text { fill: var(--bg); }
+  .math-transform .baseline text { font-size: 56px; }
+  .math-transform .baseline .mean { font-size: 88px; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .math-transform .term { animation: math-gather 1.3s ease-in-out 1s; }
+    body:not(.print) .slide.active .math-transform .sum { animation: math-carry 1s ease-in-out 1.55s both; }
+    body:not(.print) .slide.active .math-transform .answer { animation: math-carry .85s ease-out 3s both; --from: -130px; }
+    body:not(.print) .slide.active .math-transform .baseline { animation: math-carry .7s ease-out 4.6s both; --from: 0px; }
+  }
+  @keyframes math-gather { 50% { transform: translate(var(--dx), -62px); } }
+  @keyframes math-carry { from { opacity: 0; transform: translateX(var(--from, -350px)); } }
+</style>
+<section class="slide" id="media-espera" data-dense>
+  <p class="kicker">Simulación · Espera total por proceso</p>
+  <h1 class="title sm">La espera media baja de 4,67 a 3,33 ms</h1>
+  <figure class="math-transform">
+    <svg viewBox="0 0 1640 560" role="img" aria-label="Round robin: 4 más 2 más 4, dividido por 3 procesos, da 10 tercios, aproximadamente 3,33 ms. FCFS: 0 más 6 más 8, dividido por 3, da 14 tercios, aproximadamente 4,67 ms.">
+      <g class="head">
+        <text x="116" y="48">Política</text>
+        <text x="330" y="48">A</text><text x="500" y="48">B</text><text x="670" y="48">C</text>
+        <path stroke="var(--a1)" stroke-width="14" d="M280 72h100"/>
+        <path stroke="var(--a2)" stroke-width="14" d="M450 72h100"/>
+        <path stroke="var(--a3)" stroke-width="14" d="M620 72h100"/>
+        <text x="970" y="48">Suma / 3</text><text x="1400" y="48">Media</text>
+      </g>
+      <g aria-label="RR">
+        <text x="116" y="245">RR</text>
+        <text class="term" style="--dx:100px" x="330" y="195">4</text>
+        <text x="415" y="195">+</text><text x="500" y="195">2</text><text x="585" y="195">+</text>
+        <text class="term" style="--dx:-100px" x="670" y="195">4</text>
+        <path class="rule" d="M270 218H730"/><text x="500" y="300">3</text>
+        <text class="sum" style="--from:0px" x="800" y="245">=</text>
+        <text class="sum" x="970" y="195">10</text>
+        <path class="rule" d="M880 218H1060"/><text x="970" y="300">3</text>
+        <text class="answer" style="--from:0px" x="1120" y="245">≈</text>
+        <g class="answer">
+          <rect x="1175" y="112" width="455" height="212" fill="currentColor"/>
+          <text class="mean" x="1350" y="260">3,33</text><text class="unit" x="1568" y="260">ms</text>
+        </g>
+      </g>
+      <g class="baseline" aria-label="FCFS">
+        <path stroke="currentColor" stroke-width="3" d="M0 362H1640"/>
+        <text x="116" y="478">FCFS</text>
+        <text x="330" y="438">0</text><text x="415" y="438">+</text>
+        <text x="500" y="438">6</text><text x="585" y="438">+</text><text x="670" y="438">8</text>
+        <path class="rule" d="M270 458H730"/><text x="500" y="525">3</text>
+        <text x="800" y="478">=</text><text x="970" y="438">14</text>
+        <path class="rule" d="M880 458H1060"/><text x="970" y="525">3</text>
+        <text x="1120" y="478">≈</text><text class="mean" x="1350" y="485">4,67</text><text x="1568" y="485">ms</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">A, B y C llegan en ese orden en el instante 0. Sus ráfagas duran 6, 2 y 2 ms. Round robin (RR) da turnos de hasta 2 ms sin costo de cambio. A espera 4 ms entre turnos, B espera 2 y C espera 4. Sumamos las esperas y dividimos por tres procesos, no por la cantidad de turnos. En FCFS también contamos a A, aunque su espera sea cero. La media baja, pero A espera más.</aside>
+</section>

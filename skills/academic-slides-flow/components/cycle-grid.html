@@ -1,0 +1,40 @@
+<!-- component: cycle-grid | deck, every theme | needs icon-sprite with i-refresh-cw (tools/icons.py sprite refresh-cw)
+     The example is the ISO 9241-210 cycle. Four steps of an iterative process laid out clockwise in a 2×2
+     grid around a hub that says the loop repeats. Each card: number (.n), step (.lbl), a method line
+     (.desc, up to 4 words) and what it produces (.out). DOM order is 1, 2, 4, 3 so the grid reads
+     clockwise (1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left); arrows point to the next step.
+     Four items: mark the slide data-dense.
+     Distribution: top (default, demo); the 2x2 grid fills the remaining space. -->
+<style>
+  :where(.cycle-grid) { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 44px 220px; padding-top: 24px; }
+  :where(.cycle-grid .cyc) { --k: var(--a1); --k-ink: var(--a1-ink); position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: 28px; align-content: center;
+    padding: 24px 36px; border-left: 14px solid var(--k); background: color-mix(in srgb, var(--k) 9%, transparent); }
+  :where(.cycle-grid .cyc:nth-child(2)) { --k: var(--a2); --k-ink: var(--a2-ink); }
+  :where(.cycle-grid .cyc:nth-child(3)) { --k: var(--a3); --k-ink: var(--a3-ink); }
+  :where(.cycle-grid .cyc:nth-child(4)) { --k: var(--a1); --k-ink: var(--a1-ink); }
+  :where(.cycle-grid .n) { grid-row: span 3; align-self: center; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--k); color: var(--dot-fg, var(--bg)); font: var(--dw) 52px/1 var(--display); }
+  :where(.cycle-grid .lbl) { font: var(--dw) 48px/1.05 var(--display); text-transform: var(--tt); letter-spacing: var(--ls); }
+  :where(.cycle-grid .desc) { margin: 6px 0 0; font-size: 32px; line-height: 1.2; }
+  :where(.cycle-grid .out) { margin: 10px 0 0; justify-self: start; padding: 6px 18px; border: 3px solid var(--k); border-radius: 999px; font: 700 26px/1.2 var(--mono); }
+  :where(.cycle-grid .cyc)::after { position: absolute; font: 700 72px/1 var(--body); color: var(--muted); }
+  :where(.cycle-grid .cyc:nth-child(1))::after { content: "→"; right: -150px; top: 50%; translate: 0 -50%; }
+  :where(.cycle-grid .cyc:nth-child(2))::after { content: "↓"; left: 50%; bottom: -60px; translate: -50% 0; }
+  :where(.cycle-grid .cyc:nth-child(4))::after { content: "←"; left: -150px; top: 50%; translate: 0 -50%; }
+  :where(.cycle-grid .cyc:nth-child(3))::after { content: "↑"; left: 50%; top: -60px; translate: -50% 0; }
+  :where(.cycle-grid .hub) { position: absolute; left: 50%; top: calc(50% + 12px); translate: -50% -50%; width: 190px; height: 190px; border-radius: 50%; z-index: 2;
+    display: grid; place-items: center; align-content: center; gap: 6px; background: var(--fg); color: var(--bg); font: var(--dw) 30px/1 var(--display); text-transform: var(--tt); }
+  :where(.cycle-grid .hub .icon) { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<section class="slide" id="ciclo" data-dense>
+  <p class="kicker">ISO 9241-210 · Proceso</p>
+  <h1 class="title sm">El DCU es un ciclo que se itera</h1>
+  <div class="cycle-grid">
+    <div class="cyc fx"><span class="n">1</span><span class="lbl">Contexto</span><p class="desc">Entrevistas y observación</p><span class="out">→ contexto de uso</span></div>
+    <div class="cyc fx"><span class="n">2</span><span class="lbl">Requisitos</span><p class="desc">Personas y journeys</p><span class="out">→ requisitos medibles</span></div>
+    <div class="cyc fx"><span class="n">4</span><span class="lbl">Evaluación</span><p class="desc">Test con ~5 usuarios</p><span class="out">→ ¿cumple o iteramos?</span></div>
+    <div class="cyc fx"><span class="n">3</span><span class="lbl">Diseño</span><p class="desc">Wireframes y prototipos</p><span class="out">→ prototipo para testear</span></div>
+    <div class="hub fx"><svg class="icon"><use href="#i-refresh-cw"/></svg>Se itera</div>
+  </div>
+  <aside class="notes">Cuatro actividades de ISO 9241-210, en sentido horario.</aside>
+</section>

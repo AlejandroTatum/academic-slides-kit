@@ -1,0 +1,117 @@
+/* deck-base — shared deck chrome driven by the theme token contract.
+   Link it first, then one theme file. Themes set tokens and decoration only.
+
+   Token contract (every deck theme defines these on :root):
+     --bg --fg --muted          slide surface, text, secondary text
+     --a1 --a2 --a3             three named accents (category colors, never decoration)
+     --alt-bg --alt-fg          inverse slide (.slide.alt) for covers, sections, questions
+     --display --body --mono    font stacks
+     --dw --tt --ls             display weight, title text-transform, title letter-spacing
+   Optional: --dot-fg           number color on filled step dots (default --bg)
+             --a1-ink --a2-ink --a3-ink
+                                the same accents as TEXT color, readable on --bg (default: the accent itself).
+                                Fills, borders and shapes use --a1/2/3; any text painted with an accent uses
+                                the -ink token. A theme overrides one only where its accent has less than
+                                4.5:1 on --bg, with a deeper (or lighter) tone of the same hue, and again on
+                                .slide.alt when --alt-bg needs another value. tools/test_contrast.py checks it. */
+
+:root {
+  --bg: #F4F4F7; --fg: #17181C; --muted: #6B6E7A;
+  --a1: #3D6BFF; --a2: #FFD600; --a3: #7395FF;
+  --a1-ink: var(--a1); --a2-ink: var(--a2); --a3-ink: var(--a3);
+  --alt-bg: #131316; --alt-fg: #FFFFFF;
+  --display: Georgia, serif; --body: system-ui, sans-serif; --mono: ui-monospace, monospace;
+  --dw: 700; --tt: none; --ls: 0;
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: var(--body); color: var(--fg);
+  font-kerning: normal; font-variant-ligatures: common-ligatures; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+p { font-size: 32px; line-height: 1.38; margin: 0; text-wrap: pretty; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 44px;
+  padding: 96px 140px 150px; opacity: 0; pointer-events: none; transition: opacity .4s;
+  background: var(--bg); color: var(--fg); overflow: hidden; }
+.slide.active { opacity: 1; pointer-events: auto; }
+.slide.alt { background: var(--alt-bg); color: var(--alt-fg); }
+.slide > * { position: relative; z-index: 1; }
+.notes { display: none; }
+
+/* Distributions: one class on .slide picks how the header (.kicker .title .lead) and the content share the canvas.
+   top (default)  content slides: the header stays at the same top position on every slide and the content
+                  block is centered in the remaining space, so flipping slides never makes the title jump.
+   split          header column on the left (38%), content on the right, centered. Only for a short header:
+                  never a title longer than ~4 words in the 38% column.
+   split rev      content on the left, header column on the right.
+   center         centered composition (question, big number, formula, a figure with a short caption under
+                  it): centered both ways, text centered.
+   .slide.alt stays fully centered (cover, section, question). split expects ONE content element after the
+   header: wrap several in a <div>. A slide without a .kicker or .title child (block-split) keeps its own layout. */
+.slide:not(.alt, .center, .split):has(> .kicker, > .title) { justify-content: flex-start; }
+.slide:not(.alt, .center, .split) > :is(.kicker, .title, .lead) + :not(.kicker, .title, .lead, .notes, .foot) { margin-top: auto; }
+.slide:not(.alt, .center, .split):has(> .kicker, > .title) > :not(.notes, .foot, .mascot, .mascot-say):not(:has(~ :not(.notes, .foot, .mascot, .mascot-say))) { margin-bottom: auto; }
+.slide.center { justify-content: center; align-items: center; text-align: center; }
+.slide.split { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); grid-template-rows: auto auto auto 1fr;
+  column-gap: 96px; row-gap: 0; align-content: stretch; }
+.slide.split > :not(.kicker, .title, .lead, .notes, .foot) { grid-column: 2; grid-row: 1 / -1; align-self: center; min-width: 0; }
+.slide.split > :is(.kicker, .title, .lead) { grid-column: 1; align-self: start; }
+.slide.split > .kicker { grid-row: 1; }
+.slide.split > .title { grid-row: 2; }
+.slide.split > .lead { grid-row: 3; }
+.slide.split > :is(.title, .lead) { margin-top: 44px; }
+.slide.split.rev { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); }
+.slide.split.rev > :not(.kicker, .title, .lead, .notes, .foot) { grid-column: 1; }
+.slide.split.rev > :is(.kicker, .title, .lead) { grid-column: 2; }
+
+/* Fill (assets/fit/fit.js): the content block of a content slide is wrapped in .fit and zoomed to fill the
+   free space; as the one content element it takes the distribution's content position. */
+.fit { display: flex; flex-direction: column; gap: 44px; }
+.slide.center > .fit { align-items: center; }
+body.fitting * { animation: none !important; transition: none !important; }
+
+/* .alt repaints the ground (and some themes remap the accents there), so the inks are derived again on it. */
+:where(.slide.alt) { --a1-ink: var(--a1); --a2-ink: var(--a2); --a3-ink: var(--a3); }
+
+.kicker { margin: 0; font: 600 26px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--a1-ink); }
+.title { margin: 0; font-family: var(--display); font-weight: var(--dw); font-size: 104px; line-height: 1.04;
+  text-transform: var(--tt); letter-spacing: var(--ls); max-width: 1560px; text-wrap: balance; }
+.title.xl { font-size: 128px; }
+.title.sm { font-size: 86px; }
+.lead { font-size: 40px; line-height: 1.32; color: var(--muted); max-width: 1440px; text-wrap: pretty; }
+.alt .lead { color: inherit; opacity: .8; }
+.a { color: var(--a1-ink); }
+
+.foot { position: absolute; left: 140px; right: 140px; bottom: 46px; display: flex; justify-content: space-between;
+  align-items: center; font: 600 22px var(--mono); letter-spacing: .14em; color: var(--muted); z-index: 3; }
+
+#notes { position: absolute; left: 40px; right: 40px; bottom: 110px; z-index: 6; display: none; padding: 22px 28px;
+  border-radius: 18px; background: rgba(19, 19, 22, .95); color: #E6E6EC; border: 3px solid var(--a1);
+  font: 500 28px/1.4 var(--body); }
+body.show-notes #notes { display: block; }
+
+@page { size: 1920px 1080px; margin: 0; }
+body.print { overflow: visible; height: auto; background: var(--bg); }
+body.print #stage { position: static; transform: none !important; height: auto; overflow: visible; }
+body.print #notes, body.print button.rerun { display: none; }
+body.print .slide { position: relative; opacity: 1; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+body.print .slide:last-child { break-after: auto; page-break-after: auto; }
+@media print {
+  html, body { overflow: visible; height: auto; background: var(--bg); }
+  #stage { position: static; transform: none !important; height: auto; overflow: visible; }
+  #notes, button.rerun { display: none; }
+  .slide { position: relative; opacity: 1; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+}
+
+/* Older decks carry their own copy of the component styles; these rules give them the current behavior.
+   A category picked with an inline --k gets its text color too. */
+:is([style*="--k: var(--a1)"], [style*="--k:var(--a1)"]):not([style*="--k-ink"]) { --k-ink: var(--a1-ink); }
+:is([style*="--k: var(--a2)"], [style*="--k:var(--a2)"]):not([style*="--k-ink"]) { --k-ink: var(--a2-ink); }
+:is([style*="--k: var(--a3)"], [style*="--k:var(--a3)"]):not([style*="--k-ink"]) { --k-ink: var(--a3-ink); }
+/* Labels keep their words whole: columns are as wide as the longest word and assets/fit picks the size. Only inside .fit:
+   on an inverse slide or in a deck without assets/fit nothing would shrink the row and its last card would leave the slide. */
+.fit :is(.case-node strong, .pipeline-flow .lbl, .stair-steps .lbl) { overflow-wrap: normal; }
+.deck-case-map > .fit > .case-map { grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 160px) minmax(min-content, 1fr) minmax(min-content, 160px) minmax(min-content, 1fr); }
+.fit :is(.pipeline-flow:not(.slim), .stair-steps) { grid-auto-columns: minmax(min-content, 1fr); }
+.slide.alt .flow-steps li::after { color: inherit; }

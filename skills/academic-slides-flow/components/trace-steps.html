@@ -1,0 +1,123 @@
+<!-- component: trace-steps | deck, every theme
+     Distributions: top (demo), center. Read downwards; times are at the sender, not to scale.
+     Click a row or use Tab / Shift+Tab. Keep each packet on its line and the clock
+     between the first two departures. Print, ?print and reduced motion show all events. -->
+<style>
+  .trace-steps { --events: 36%; margin: 0; text-align: left; color: var(--fg); }
+  .trace-steps figcaption {
+    margin-left: var(--events); display: flex; justify-content: space-between;
+    font: 700 32px/1.2 var(--body);
+  }
+  .trace-steps figcaption span {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 26%; padding: 8px 0; border-radius: 12px;
+    background: var(--fg); color: var(--bg);
+  }
+  .trace-steps svg { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .trace-steps figcaption span:first-child { margin-left: 5%; }
+  .trace-steps figcaption svg { flex: none; width: 46px; height: 46px; stroke-width: 3; }
+  .trace-steps ol { margin: 0; padding: 0; list-style: none; }
+  .trace-steps li {
+    --ink: color-mix(in srgb, var(--route) 65%, var(--fg));
+    display: grid; grid-template-columns: var(--events) 1fr; align-items: center;
+    min-height: 155px; cursor: pointer; border-radius: 14px;
+    font: 700 38px/1.2 var(--body);
+  }
+  .trace-steps li > span { padding-left: 24px; }
+  .trace-steps small, .trace-steps b { display: block; font: 700 30px/1.4 var(--mono); }
+  .trace-steps small { color: color-mix(in srgb, var(--route) 40%, var(--fg)); }
+  .trace-steps li svg { width: 100%; height: 100%; color: var(--ink); stroke-width: 8; }
+  .trace-steps .trace-lanes { stroke: var(--fg); opacity: .35; stroke-width: 3; }
+  .trace-steps .trace-timer { color: var(--fg); stroke-width: 5; }
+  .trace-steps circle { fill: var(--bg); }
+  .trace-steps .trace-packet { stroke-width: 6; }
+  .trace-steps .trace-packet path { stroke: var(--bg); }
+  .trace-steps .trace-packet rect { fill: currentColor; }
+  @media screen {
+    body:not(.print) .slide:not(.active) .trace-steps { visibility: hidden; }
+    body:not(.print) .trace-steps li:focus-visible { outline: 4px solid var(--fg); outline-offset: -4px; }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .trace-steps li:focus {
+      background: color-mix(in srgb, var(--route) 12%, var(--bg));
+      box-shadow: inset 8px 0 var(--ink);
+    }
+    body:not(.print) .slide.active .trace-steps li:focus line {
+      stroke-dasharray: 1; animation: trace-transmission .85s ease-out;
+    }
+    body:not(.print) .slide.active .trace-steps li:focus .trace-packet {
+      animation: trace-flight .85s ease-out;
+    }
+    @keyframes trace-transmission { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes trace-flight { from { transform: translateX(var(--launch-x)); } }
+  }
+</style>
+<section class="slide" id="retransmision">
+  <p class="kicker">Redes · TCP</p>
+  <h1 class="title sm">TCP reenvía datos pendientes</h1>
+  <figure class="trace-steps">
+    <figcaption>
+      <span><svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="6" width="40" height="29" rx="4"/>
+        <path d="M24 35v7 M13 42h22 M16 20h16l-6-6 M32 20l-6 6"/>
+      </svg>Emisor</span>
+      <span><svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 6h36v15H6z M6 27h36v15H6z M12 14h2 M12 35h2 M25 14h10 M25 35h10"/>
+      </svg>Receptor</span>
+    </figcaption>
+    <ol aria-label="Tiempos en el emisor">
+      <li tabindex="0" style="--route: var(--a2)">
+        <span><small>0 ms</small>Se pierde el segmento<b>Bytes 1000–1499</b></span>
+        <svg viewBox="0 0 1000 155" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trace-lanes" d="M180 0V155 M900 0V155"/>
+          <path class="trace-timer" d="M150 40H72V155"/>
+          <line x1="180" y1="40" x2="580" y2="80" pathLength="1"/>
+          <circle cx="180" cy="40" r="13"/>
+          <g transform="translate(400 62) rotate(5.71)">
+            <g class="trace-packet" style="--launch-x:-161px">
+              <rect x="-62" y="-34" width="124" height="68" rx="10"/>
+              <path d="M-29-30v60 M-46-13v26 M-10-11h52 M-10 10h30"/>
+            </g>
+          </g>
+          <path d="M601 55l56 56 M601 111l56-56" stroke-width="14"/>
+        </svg>
+      </li>
+      <li tabindex="0" style="--route: var(--a1)">
+        <span><small>1000 ms · Vence el plazo</small>Retransmisión<b>Bytes 1000–1499</b></span>
+        <svg viewBox="0 0 1000 155" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trace-lanes" d="M180 0V155 M900 0V155"/>
+          <g class="trace-timer">
+            <path d="M72 0V50H150"/>
+            <circle cx="72" cy="50" r="36"/>
+            <path d="M72 28v22l16 10"/>
+          </g>
+          <line x1="180" y1="50" x2="900" y2="122" pathLength="1"/>
+          <circle cx="180" cy="50" r="13"/>
+          <g transform="translate(540 86) rotate(5.71)">
+            <g class="trace-packet" style="--launch-x:-302px">
+              <rect x="-62" y="-34" width="124" height="68" rx="10"/>
+              <path d="M-29-30v60 M-46-13v26 M-10-11h52 M-10 10h30"/>
+            </g>
+          </g>
+          <path d="M860 93L900 122 855 143"/>
+        </svg>
+      </li>
+      <li tabindex="0" style="--route: var(--a3)">
+        <span><small>1100 ms</small>Confirmación acumulativa<b>ACK 1500</b></span>
+        <svg viewBox="0 0 1000 155" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trace-lanes" d="M180 0V155 M900 0V155"/>
+          <line x1="900" y1="38" x2="180" y2="110" pathLength="1"/>
+          <circle cx="900" cy="38" r="13"/>
+          <g transform="translate(540 74) rotate(-5.71)">
+            <g class="trace-packet" style="--launch-x:302px">
+              <rect x="-48" y="-34" width="96" height="68" rx="18"/>
+              <path d="M-22 0l15 15 29-32" stroke-width="9"/>
+            </g>
+          </g>
+          <path d="M220 81L180 110 225 131"/>
+        </svg>
+      </li>
+    </ol>
+  </figure>
+  <aside class="notes">Leé de arriba abajo. Los tiempos corresponden al emisor y no están a escala. El receptor espera el byte 1000. Al enviar 500 bytes, el emisor inicia un temporizador de un segundo. No ve la pérdida: vence el plazo sin ACK y reenvía los mismos bytes. A los 1100 ms recibe el ACK 1500: el receptor ya tiene todo hasta el byte 1499 inclusive y espera el 1500.</aside>
+</section>

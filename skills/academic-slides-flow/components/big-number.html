@@ -1,0 +1,62 @@
+<!-- component: big-number | deck, every theme
+     One huge figure and one short line. The number is the slide; the explanation goes in .notes.
+     The number never breaks: write it whole in .num, up to ~10 characters, and assets/fit picks the size; words go in .unit or .cap. Optional <small class="unit"> (with its
+     space inside) sets the unit smaller and in the body font, for display fonts without lowercase ("ms" must not read "MS").
+     Items: 0. Keep .cap under 8 words; an optional .lead adds one context line.
+     Scale (optional, .scale after .cap): an axis from 0 to --max that puts the figure next to something the audience
+     already knows. Each .span covers --from to --to in the unit of the axis; .me is the figure of the slide. A span holds a
+     drawing (inline SVG up to 100px tall) and a label (p) that must fit over its bar: the axis is 1280px long. Each .tick is
+     a label at --at. To adapt it, choose a familiar reference in the same unit and of a similar size (a blink, a breath, a
+     class hour, the length of a bus) that anyone can check, and say in the label that it is approximate.
+     Distributions: center (demo), top; without .scale also split and split rev. -->
+<style>
+  :where(.big-number) { display: flex; flex-direction: column; gap: 24px; }
+  :where(.big-number .num) { font-family: var(--display); font-weight: var(--dw); font-size: 280px; line-height: .9;
+    letter-spacing: var(--ls); color: var(--a1-ink); white-space: nowrap; }
+  :where(.big-number .unit) { font: 700 .5em/1 var(--body); letter-spacing: 0; paint-order: stroke fill; } /* an outlined number (pop) keeps the small letters open */
+  :where(.big-number .cap) { font-size: 56px; max-width: 1400px; }
+  :where(.big-number:has(.scale)) { align-items: center; }
+  :where(.big-number .scale) { position: relative; width: 1280px; height: 226px; margin: 12px 60px 0; color: var(--fg); text-align: left; }
+  :where(.big-number .scale)::before { content: ""; position: absolute; left: 0; right: 0; bottom: 50px; height: 6px; background: currentColor; }
+  :where(.big-number .span) { position: absolute; bottom: 50px; left: calc(var(--from) / var(--max) * 100%); width: calc((var(--to) - var(--from)) / var(--max) * 100%);
+    display: flex; align-items: center; justify-content: center; gap: 14px; padding-bottom: 72px; }
+  :where(.big-number .span)::after { content: ""; position: absolute; inset: auto 0 0; height: 56px; border: 6px solid currentColor;
+    background: color-mix(in srgb, var(--fg) 18%, var(--bg)); }
+  :where(.big-number .span.me)::after { background: var(--a1); }
+  :where(.big-number .span + .span)::after { left: -6px; } /* touching spans share their border */
+  :where(.big-number .span p) { font-size: 34px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+  :where(.big-number .tick) { position: absolute; bottom: 0; left: calc(var(--at) / var(--max) * 100%); translate: -50% 0; font: 600 32px/1 var(--mono); white-space: nowrap; }
+  :where(.big-number .tick)::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px); width: 6px; height: 14px; margin-left: -3px; background: currentColor; }
+  :where(.big-number .span svg) { flex: none; display: block; fill: var(--bg); stroke: currentColor; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  :where(.big-number .span .tone) { fill: var(--a1); }
+  :where(.big-number .span .steel) { fill: color-mix(in srgb, var(--fg) 18%, var(--bg)); }
+  :where(.big-number .span .ink) { fill: currentColor; }
+  :where(.big-number .span .fine) { fill: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .big-number .span::after { transform-origin: left; animation: bn-span .35s ease-out .9s backwards; }
+    body:not(.print) .slide.active .big-number .span + .span::after { animation-duration: 1.2s; animation-delay: 1.25s; } /* same pace, longer way */
+    @keyframes bn-span { from { transform: scaleX(0); } }
+  }
+</style>
+<section class="slide center" id="dato">
+  <p class="kicker">02 · Dato</p>
+  <div class="big-number"><span class="num">10–100<small class="unit"> ms</small></span><p class="cap">quantum típico en round robin</p>
+    <div class="scale" style="--max: 400">
+      <div class="span me" style="--from: 10; --to: 100"><svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+        <path class="ink" stroke="none" d="M22 0h8v92h-8zm20 0h8v92h-8zm20 0h8v92h-8zM0 22h92v8H0zm0 20h92v8H0zm0 20h92v8H0z"/>
+        <path class="steel" d="M13 13h66v66H13Z"/><path class="tone" d="M29 29h34v34H29Z"/>
+      </svg><p>Un turno</p></div>
+      <!-- One blink: open, closing, closed, open again. -->
+      <div class="span" style="--from: 100; --to: 400"><svg width="560" height="92" viewBox="0 0 560 92" aria-hidden="true">
+        <path d="M5 48Q65-14 125 48 65 104 5 48Z"/><circle class="steel" cx="65" cy="46" r="24"/><circle class="ink" cx="65" cy="46" r="9"/>
+        <path d="M148 48Q208-14 268 48 208 104 148 48Z"/><path class="steel" d="M184 46a24 24 0 0 0 48 0Z"/><path class="ink" d="M199 46a9 9 0 0 0 18 0Z"/>
+        <path class="steel" d="M148 48Q208-14 268 48 208 40 148 48Z"/>
+        <path class="fine" d="M291 44Q351 92 411 44M314 60l-10 16m30-6l-5 18m44-18l5 18m15-28l10 16"/>
+        <path d="M434 48Q494-14 554 48 494 104 434 48Z"/><circle class="steel" cx="494" cy="46" r="24"/><circle class="ink" cx="494" cy="46" r="9"/>
+      </svg><p>Un parpadeo<br>(aprox.)</p></div>
+      <span class="tick" style="--at: 0">0</span><span class="tick" style="--at: 100">100</span><span class="tick" style="--at: 200">200</span>
+      <span class="tick" style="--at: 300">300</span><span class="tick" style="--at: 400">400 ms</span>
+    </div></div>
+  <p class="lead">El turno más largo dura lo que un parpadeo rápido</p>
+  <aside class="notes">El quantum suele estar entre 10 y 100 ms. Un parpadeo dura aproximadamente entre 100 y 400 ms: es una referencia, no una medida del sistema. Si el quantum es muy corto, la CPU pierde tiempo en cambios de contexto; si es muy largo, los demás procesos tardan en recibir respuesta.</aside>
+</section>

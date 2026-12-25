@@ -1,0 +1,109 @@
+/* Theme metro (deck) — the metro study-guide look on the 1920x1080 deck canvas.
+   Link after deck-base.css. a1 a2 a3 are three named lines; keep the color = meaning rule. */
+@font-face { font-family: "Space Grotesk"; src: url(../assets/fonts/space-grotesk-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url(../assets/fonts/space-grotesk-500.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url(../assets/fonts/space-grotesk-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url(../assets/fonts/space-grotesk-500.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url(../assets/fonts/space-grotesk-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url(../assets/fonts/ibm-plex-mono-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url(../assets/fonts/ibm-plex-mono-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #F4F0E7; --fg: #19191D; --muted: #625E56;
+  --a1: #E4572E; --a2: #1F9E8F; --a3: #6C4FD1; --dot-fg: var(--fg);
+  --a1-ink: #AD3712; --a2-ink: #0F6E63; --a3-ink: #5F43C2;
+  --alt-bg: #1B1B1F; --alt-fg: #F3EFE6;
+  --display: "Space Grotesk", sans-serif; --body: "IBM Plex Sans", sans-serif; --mono: "IBM Plex Mono", monospace;
+  --dw: 700; --ls: -0.03em;
+  --motion: line;
+}
+.slide::after { content: ""; position: absolute; left: 140px; right: 140px; bottom: 96px; height: 12px; border-radius: 6px; z-index: 0;
+  background: linear-gradient(90deg, #E4572E 0 25%, #1F9E8F 25% 50%, #6C4FD1 50% 75%, #E9A21B 75%); }
+.slide.alt { --a3-ink: #9C86EA; }
+.alt .kicker { color: #E9A21B; }
+/* Orange and teal lines carry ink text; the purple line is dark enough for paper. */
+.demo-script:is([style*="--k: var(--a3)"], [style*="--k:var(--a3)"]), .demo-cmd:not(.k1, .k2, :is([style*="--k: var(--a1)"], [style*="--k:var(--a1)"]), :is([style*="--k: var(--a2)"], [style*="--k:var(--a2)"])), :is(.browser-frame, .terminal-frame, .sheet-frame):is(.k3, :is([style*="--k: var(--a3)"], [style*="--k:var(--a3)"])), .slide.block-split[style*="--a3"] > :is(.block-panel, .foot), .deck-compare .compare-trait[data-mark="no"] { --dot-fg: var(--bg); }
+.title { line-height: 1; }
+/* Identity: transit map. Every card hangs from its line — a thick rounded rail in its category color with a station
+   ring on it; markers are white stations ringed in the line color; connectors are line segments, not arrows. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .stair-steps li, .pipeline-flow .stage, .cycle-grid .cyc,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  --line: var(--k, var(--a1)); position: relative; border: 0; border-radius: 0 0 22px 22px; background: color-mix(in srgb, var(--line) 8%, var(--bg)); }
+.stat-cards li.k1 { --line: var(--a1); } .stat-cards li.k2 { --line: var(--a2); } .stat-cards li.k3 { --line: var(--a3); }
+.stat-cards li:not([class]) { --line: var(--muted); }
+.deck-compare .compare-side { --line: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --line: var(--node); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .stair-steps li, .pipeline-flow .stage { border-top: 14px solid var(--line); }
+.cycle-grid .cyc, .stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-left: 14px solid var(--line); border-radius: 0 22px 22px 0; }
+.stat-cards li::before, .deck-compare .compare-side::before, .deck-case-map .case-node::before, .stair-steps li::before {
+  content: ""; position: absolute; left: 28px; top: -35px; width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%;
+  background: var(--bg); border: 12px solid var(--line); }
+.cycle-grid .cyc::before { content: ""; position: absolute; left: -35px; top: 50%; translate: 0 -50%; width: 56px; height: 56px; box-sizing: border-box;
+  border-radius: 50%; background: var(--bg); border: 12px solid var(--line); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .stair-steps li { padding-top: 52px; }
+.pipeline-flow .stage.pass { background: var(--node); color: #fff; }
+.pipeline-flow .stage + .stage::before { width: 48px; height: 14px; border: 0; border-radius: 7px; left: -56px; background: var(--muted); }
+.deck-case-map .case-link::after { content: ""; width: 120px; height: 14px; margin: 18px auto 0; border-radius: 7px; background: var(--muted); }
+.flow-steps li:not(:last-child)::after { content: ""; width: 96px; height: 14px; top: 78px; border-radius: 7px; background: var(--muted); }
+.cycle-grid .out, .deck-case-map .case-tag, .rail-timeline .chip { border-width: 4px; }
+/* Markers: white stations ringed in the line color (interchange style). */
+.flow-steps .dot, .recap .dot, .rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before {
+  background: var(--bg); color: var(--fg); border: 16px solid var(--k, var(--a1)); }
+.flow-steps .dot, .recap .dot { background: var(--bg); border-color: var(--a1); }
+.recap .dot, .rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before { border-width: 10px; }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { background: var(--bg); border-color: var(--a2); }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { background: var(--bg); border-color: var(--a3); }
+.quiz-choice .key { border-color: var(--a3); }
+.pin { border: 6px solid var(--pin); background: var(--bg); color: var(--fg); }
+.terminal-frame .pin { color: var(--fg); }
+.rail-timeline .node:not(:last-child)::before { height: 14px; top: 33px; border-radius: 7px; background: var(--k); }
+.rail-timeline .node:not(:last-child)::after { display: none; }
+.rail-timeline .lbl { color: var(--fg); }
+/* Code: the dark station board with a line on the left. */
+.deck-annotated-code .code-block { background: #1B1B1F; color: #F3EFE6; border-left: 14px solid var(--a1); border-radius: 0 22px 22px 0; }
+.deck-annotated-code .code-block span::before { color: #9A958B; }
+.deck-annotated-code .code-block .hl { background: color-mix(in srgb, var(--a1) 32%, transparent); }
+/* Frames: rounded, flat, thick line border. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-width: 6px; border-radius: 22px; box-shadow: none; }
+.sheet-frame { border-radius: 0; }
+.scatter-cards .paper { border-radius: 16px; box-shadow: none; border-top: 14px solid var(--a1); }
+/* Icons: station rings in the line color. */
+.icon-row .icon { background: var(--bg); border: 14px solid currentColor; border-radius: 50%; padding: 34px; stroke-width: 2.25; }
+/* Figure: thick round line strokes, capsule boxes. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.figure-full svg:where(:not(.mascot)) rect { rx: 80px; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--display); font-weight: 700; }
+/* Kicker and foot: a station ring before the label, the page as a line badge. */
+.kicker::before { content: ""; display: inline-block; width: .9em; height: .9em; box-sizing: border-box; margin-right: .6em; vertical-align: -.15em;
+  border-radius: 50%; border: 6px solid currentColor; }
+.foot .page { padding: 6px 20px; border-radius: 999px; background: var(--fg); color: var(--bg); letter-spacing: .04em; }
+.alt .foot .page { background: var(--alt-fg); color: var(--alt-bg); }
+
+/* Line diagram: each drawing stands over its station, one line runs through every stop in the color of the step it leaves,
+   and the return path is the other track. Its arrow mark keeps the direction of travel. */
+.flow-steps:has(.state) > li { --line: var(--a1); --line-ink: var(--a1-ink); font: 700 48px/1.1 var(--display); letter-spacing: var(--ls); }
+.flow-steps:has(.state) > li:nth-child(3n+2) { --line: var(--a2); --line-ink: var(--a2-ink); }
+.flow-steps:has(.state) > li:nth-child(3n) { --line: var(--a3); --line-ink: var(--a3-ink); }
+.flow-steps .state { margin-bottom: 84px; }
+.flow-steps:has(.state) > li::before { content: ""; position: absolute; z-index: 1; top: 196px; left: calc(50% - 32px); width: 64px; height: 64px;
+  box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 14px solid var(--line); }
+.slide .flow-steps:has(.state) > li:not(:last-child)::after { top: 204px; left: 50%; right: auto; width: calc(100% + 96px); height: 48px; transform: none;
+  background: var(--line); clip-path: polygon(0 16px, calc(50% - 24px) 16px, calc(50% - 24px) 0, calc(50% + 8px) 16px, 100% 16px, 100% 32px,
+  calc(50% + 8px) 32px, calc(50% - 24px) 48px, calc(50% - 24px) 32px, 0 32px); }
+.flow-steps:has(.state) .back { right: calc(50% - 7px); width: calc(var(--back, 1) * (100% + 96px) + 14px); color: var(--line-ink); letter-spacing: normal; }
+.flow-steps:has(.state) .back::before { border-width: 14px 14px 0; border-radius: 56px 56px 0 0; }
+.flow-steps:has(.state) .back::after { left: -17px; }
+.flow-steps:has(.state) .desc { font: 400 34px/1.25 var(--body); letter-spacing: normal; color: var(--muted); opacity: 1; }
+.alt .flow-steps:has(.state) .desc { color: inherit; }
+
+/* Route strip: the claims are the stops of one line and each reason is its transfer capsule. */
+.recap-close .recap > li:has(.claim) { --line: var(--a1); position: relative; padding: 28px 0; border: 0; gap: 14px 48px; }
+.recap-close .recap > li:nth-child(3n+2) { --line: var(--a2); }
+.recap-close .recap > li:nth-child(3n) { --line: var(--a3); }
+.recap-close .recap > li:has(.claim):not(:last-child)::after { content: ""; position: absolute; left: 47px; top: 50%; width: 16px; height: 100%; background: var(--line); }
+.recap-close .recap li:has(.claim) .dot { z-index: 1; align-self: center; border-width: 14px; }
+.recap-close .recap .desc { justify-self: start; padding: 6px 28px 8px; border-radius: 999px; font-size: 36px; color: inherit;
+  background: color-mix(in srgb, var(--line) 16%, var(--bg)); }
+.recap-close.alt .recap .desc { background: color-mix(in srgb, var(--line) 30%, var(--alt-bg)); }

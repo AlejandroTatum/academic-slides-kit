@@ -1,0 +1,43 @@
+<!-- component: cover | guide: metro · deck, every theme
+     deck: section.slide.alt.cover inside #stage plus its style. guide: section.page.cover plus the style below (data-mode="guide").
+     Paste only the variant for the chosen mode.
+     Distribution (deck): .alt; it never takes a deck-base distribution class.
+     Deck idea: the title owns the slide and Pingo greets from a plinth that carries the team line (.lead: who and
+     how long, one line). has-mascot turns it on; it needs the mascot sprite and the style of components/mascot.html.
+     Without has-mascot and the character it is a plain centered cover: kicker, title, lead.
+     .title.xl is for up to 4 words of up to 13 letters; for a longer title (up to 7 words) use plain .title. -->
+<style data-mode="guide">
+  .page.cover { background: var(--ink); color: var(--paper); }
+  .page.cover .kicker { color: #A9A396; }
+  .page.cover h1 { font-family: var(--head); font-weight: 700; font-size: 50pt; line-height: .92; letter-spacing: -0.035em; margin-top: 5mm; }
+  .page.cover h1 em { font-style: normal; color: var(--d); }
+  .page.cover .lead { max-width: 120mm; margin-top: 5mm; color: #D8D2C4; font-size: 11pt; }
+  .page.cover .howto { position: absolute; left: 16mm; bottom: 12mm; font-family: var(--mono); font-size: 8.6pt; color: #A9A396; max-width: 120mm; }
+  .page.cover .howto b { color: var(--paper); }
+</style>
+
+<!-- guide -->
+<section class="page cover" id="portada">
+  <div class="kicker">Materia · Guía de estudio</div>
+  <h1>Título de la<br><em>guía</em></h1>
+  <p class="lead">Para qué sirve y cuántos términos tiene.</p>
+  <p class="howto"><b>Cómo usarla.</b> El mapa enlaza cada ficha. El autoexamen enlaza la respuesta.</p>
+</section>
+
+<!-- deck -->
+<style>
+  .slide.alt.cover.has-mascot { --ms: 540px; --mr: 80px; --plinth: 116px; --mb: calc(132px + var(--plinth) - var(--ms) * .035);
+    padding-right: 660px; padding-bottom: 132px; gap: 48px; }
+  .cover.has-mascot > .kicker { margin-top: auto; margin-bottom: 0; font-size: 36px; }
+  .cover.has-mascot > .title { font-size: 108px; }
+  .cover.has-mascot > .title.xl { font-size: 144px; }
+  .slide.alt.cover.has-mascot > .lead { display: flex; align-items: center; flex: none; height: var(--plinth); max-width: none; margin: auto -520px 0 0;
+    padding: 0 44px; background: var(--bg); color: var(--fg); opacity: 1; font-size: 44px; }
+</style>
+<section class="slide alt cover has-mascot" id="portada">
+  <p class="kicker">Sistemas Operativos · Unidad 2</p>
+  <h1 class="title xl">Planificación de <span class="a">CPU</span></h1>
+  <p class="lead">Grupo 3 · 12 min</p>
+  <svg class="mascot in" viewBox="0 0 200 200" role="img" aria-label="Pingo saluda"><use href="#m-pingo-cheer"/></svg>
+  <aside class="notes">Hola, somos el grupo tres. En doce minutos vemos cómo el sistema decide qué proceso usa la CPU.</aside>
+</section>

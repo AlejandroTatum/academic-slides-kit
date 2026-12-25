@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="deck">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencia ilustrativa · Préstamo bibliotecario</title>
+<link rel="stylesheet" href="../../themes/deck-base.css">
+<link rel="stylesheet" href="../../themes/deportivo.css">
+<link rel="stylesheet" href="../../assets/anim/anim.css">
+<style>
+  /* Copied from components/figure-full, evidence-frame, schedule-compare and deck-annotated-code. */
+  :where(.figure-full) { justify-content: center; gap: 28px; }
+  :where(.figure-full figure) { align-self: stretch; margin: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px; }
+  :where(.figure-full figure > svg) { flex: 1; min-height: 0; width: 100%; }
+  :where(.figure-full figcaption) { font-size: 34px; color: var(--muted); }
+  :where(.browser-frame) { --k: var(--a1); margin: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); }
+  figure.browser-frame { border: 0; border-radius: 0; box-shadow: none; }
+  :where(.browser-frame.k2) { --k: var(--a2); }
+  :where(.browser-frame .bar) { flex: none; display: flex; padding: 18px 0; border-top: 6px solid var(--k); border-bottom: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); color: var(--fg); }
+  :where(.browser-frame .url) { min-width: 0; font: 600 28px/1.3 var(--mono); white-space: nowrap; }
+  :where(.browser-frame table) { border-collapse: collapse; font: 500 32px/1.5 var(--mono); text-align: left; }
+  :where(.browser-frame th, .browser-frame td) { padding: 14px 12px; border-bottom: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+  .schedule-compare { margin: 0; }
+  .schedule-compare svg { display: block; width: 100%; max-height: 550px; }
+  :where(.deck-annotated-code .code-example) { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 64px; }
+  :where(.deck-annotated-code .code-block) { margin: 0; padding: 44px 48px; display: flex; flex-direction: column; justify-content: center; border-left: 10px solid var(--a1); background: color-mix(in srgb, var(--fg) 7%, transparent); font: 500 34px/1.6 var(--mono); white-space: pre; overflow: hidden; counter-reset: ln; }
+  :where(.deck-annotated-code .code-block span) { display: block; counter-increment: ln; }
+  :where(.deck-annotated-code .code-block span)::before { content: counter(ln); display: inline-block; width: 2ch; margin-right: 1.4ch; text-align: right; color: var(--muted); }
+  :where(.deck-annotated-code .code-block .hl) { margin: 0 -48px; padding: 0 48px; background: color-mix(in srgb, var(--a1) 16%, transparent); }
+
+  /* The drawings of this example. One meaning per color in the four slides:
+     --a1 = the copy is on the shelf, --a2 = the copy is on loan, neutral = everything else. */
+  .slide .lib text { font: 700 34px var(--body); letter-spacing: 0; text-transform: none; text-anchor: middle; fill: var(--fg); stroke: none; }
+  .slide .lib :is(rect, path, line) { stroke-width: 5; }
+  .slide .lib .in { fill: var(--a1); stroke: var(--fg); }
+  .slide .lib .out { fill: var(--a2); stroke: var(--fg); }
+  .slide .lib .other { fill: color-mix(in srgb, var(--fg) 14%, var(--bg)); stroke: var(--fg); }
+  .slide .lib .tag { fill: #fff; stroke: var(--fg); stroke-width: 3; }
+  .slide .lib .ink { fill: var(--fg); stroke: none; }
+  .slide .lib .gap { fill: none; stroke: var(--fg); stroke-dasharray: 14 12; }
+  .slide .lib .line { fill: none; stroke: var(--fg); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .slide .lib .on { fill: var(--bg); }
+  .slide .lib text.l { text-anchor: start; }
+  .slide .lib text.on-a { fill: var(--dot-fg); }
+  .slide .lib text.big { font-size: 46px; font-weight: 800; }
+  .slide .lib text.num { font-size: 58px; font-weight: 800; }
+  #registro table { table-layout: fixed; width: 100%; text-align: center; font-size: 36px; }
+  #registro td { font-weight: 700; }
+  #registro td.copia { background: var(--a2); color: var(--dot-fg); }
+  #registro svg { display: block; width: 100%; }
+  #filtro .code-block { border-left-color: var(--fg); }
+  #filtro svg { width: 100%; max-height: 600px; align-self: center; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide center figure-full active" id="estante">
+  <p class="kicker">Ejemplo ilustrativo · Biblioteca, 10 de marzo</p>
+  <h1 class="title sm">Salió PP-02, no la obra</h1>
+  <figure>
+    <svg class="lib" viewBox="0 0 1680 540" role="img" aria-label="Estante con tres lugares para Pedro Páramo. PP-01 y PP-03 están en su lugar. El de PP-02 está vacío: la tiene Ana y vence el 17 de marzo.">
+      <g><rect class="other" x="50" y="160" width="90" height="270" rx="6"/><text transform="translate(106 295) rotate(-90)">Aura</text></g>
+      <g><rect class="other" x="150" y="110" width="100" height="320" rx="6"/><text transform="translate(211 270) rotate(-90)">El llano en llamas</text></g>
+      <g><rect class="in" x="290" y="70" width="140" height="360" rx="6"/><text class="on-a" transform="translate(371 205) rotate(-90)">Pedro Páramo</text><rect class="tag" x="298" y="346" width="124" height="58"/><text x="360" y="387">PP-01</text></g>
+      <rect class="gap" x="446" y="72" width="136" height="356" rx="6"/>
+      <text x="514" y="262">vacío</text>
+      <g><rect class="in" x="598" y="70" width="140" height="360" rx="6"/><text class="on-a" transform="translate(679 205) rotate(-90)">Pedro Páramo</text><rect class="tag" x="606" y="346" width="124" height="58"/><text x="668" y="387">PP-03</text></g>
+      <g><rect class="other" x="778" y="140" width="100" height="290" rx="6"/><text transform="translate(839 285) rotate(-90)">El túnel</text></g>
+      <rect class="ink" x="20" y="432" width="900" height="20"/>
+      <path class="line" d="M290 470v18h448v-18"/>
+      <text class="big" x="514" y="534">1 obra, 3 copias</text>
+      <path class="line" d="M514 56C540 -4 1010 -14 1072 84m-34-14 34 14 8-36"/>
+      <g transform="rotate(7 1130 290)"><g><rect class="out" x="1040" y="110" width="140" height="360" rx="6"/><text class="on-a" transform="translate(1121 245) rotate(-90)">Pedro Páramo</text><rect class="tag" x="1048" y="386" width="124" height="58"/><text x="1110" y="427">PP-02</text></g></g>
+      <g><path class="tag" d="M1270 110h350v330l-25-16-25 16-25-16-25 16-25-16-25 16-25-16-25 16-25-16-25 16-25-16-25 16-25-16-25 16Z"/>
+      <text class="big" x="1445" y="172">Préstamo P-118</text><path class="line" style="stroke-width:3" d="M1300 200h290"/>
+      <text x="1445" y="252">La tiene Ana</text><text x="1445" y="306">Salió: 3 mar</text>
+      <rect class="out" x="1310" y="332" width="270" height="62"/><text class="on-a" x="1445" y="375">Vence: 17 mar</text></g>
+    </svg>
+    <figcaption><b>Azul:</b> en el estante · <b>Dorado:</b> prestada</figcaption>
+  </figure>
+  <aside class="notes">Decir: señalar el hueco · la obra sigue ahí Pregunta: ¿Puede Luis llevarse el libro hoy? → sí: PP-01 o PP-03</aside>
+</section>
+<section class="slide split" id="registro">
+  <p class="kicker">Ejemplo ilustrativo</p>
+  <h1 class="title sm">Ana debe devolver PP-02</h1>
+  <p class="lead">Otra copia de la misma obra no cierra su préstamo.</p>
+  <div>
+    <figure class="browser-frame k2">
+      <figcaption class="bar"><span class="url">Préstamo P-118</span></figcaption>
+      <table>
+        <thead><tr><th>Lector</th><th>Copia</th><th>Sale</th><th>Vence</th></tr></thead>
+        <tbody><tr><td>Ana</td><td class="copia">PP-02</td><td>3 mar</td><td>17 mar</td></tr></tbody>
+      </table>
+    </figure>
+    <svg class="lib" viewBox="0 0 1000 490" role="img" aria-label="Dos libros con la misma tapa. La etiqueta PP-02 coincide con la celda Copia y cierra el préstamo. La etiqueta PP-01 no coincide y no lo cierra.">
+      <path class="line" d="M375 112V8m-18 22 18-22 18 22"/>
+      <g><path class="tag" d="M276 142h226v286h-226Z"/><rect class="out" x="262" y="130" width="226" height="286" rx="6"/><path class="line" style="stroke-width:4" d="M286 130v286"/>
+        <text class="on-a big" x="387" y="194">Pedro</text><text class="on-a big" x="387" y="242">Páramo</text><text class="on-a" x="387" y="290">J. Rulfo</text>
+        <rect class="tag" x="312" y="324" width="150" height="62"/><text x="387" y="367">PP-02</text></g>
+      <path class="line" d="M785 112V48H660M592 20l56 56m0-56-56 56"/>
+      <g><path class="tag" d="M686 142h226v286h-226Z"/><rect class="in" x="672" y="130" width="226" height="286" rx="6"/><path class="line" style="stroke-width:4" d="M696 130v286"/>
+        <text class="on-a big" x="797" y="194">Pedro</text><text class="on-a big" x="797" y="242">Páramo</text><text class="on-a" x="797" y="290">J. Rulfo</text>
+        <rect class="tag" x="722" y="324" width="150" height="62"/><text x="797" y="367">PP-01</text></g>
+      <text class="big" x="375" y="478">Cierra P-118</text><text class="big" x="785" y="478">No cierra P-118</text>
+    </svg>
+  </div>
+  <aside class="notes">Decir: tapa igual, etiqueta distinta · vence el 17: 3 + 14 Pregunta: ¿Sirve devolver PP-01? → no; P-118 sigue abierto</aside>
+</section>
+<section class="slide" id="marzo">
+  <p class="kicker">Ejemplo ilustrativo · Marzo, día por día</p>
+  <h1 class="title sm">Del 14 al 17 no hay copias</h1>
+  <p class="lead">Tres préstamos de 14 días se cruzan; el 18 vuelve a haber una.</p>
+  <figure class="schedule-compare">
+    <svg class="lib" viewBox="0 0 1680 500" role="img" aria-label="Marzo por copia. PP-01 prestada del 12 al 26, PP-02 del 3 al 17 y PP-03 del 14 al 28. Copias libres: 3, 2, 1, 0 del 14 al 17, 1, 2 y 3.">
+      <text x="84" y="36">Día</text><text x="223.5" y="36">1</text><text x="411.5" y="36">5</text><text x="646.5" y="36">10</text><text x="834.5" y="36">14</text><text x="975.5" y="36">17</text><text x="1116.5" y="36">20</text><text x="1351.5" y="36">25</text><text x="1633.5" y="36">31</text>
+      <g><rect class="tag" x="4" y="79" width="160" height="58"/><text x="84" y="120">PP-01</text>
+        <rect class="in" x="200" y="66" width="1457" height="84"/><rect class="out" x="717" y="66" width="705" height="84"/>
+        <text class="on-a l" x="733" y="120">12</text><text class="on-a" style="text-anchor:end" x="1406" y="120">26</text><text class="on-a" x="458" y="120">en el estante</text></g>
+      <g><rect class="tag" x="4" y="183" width="160" height="58"/><text x="84" y="224">PP-02</text>
+        <rect class="in" x="200" y="170" width="1457" height="84"/><rect class="out" x="294" y="170" width="705" height="84"/>
+        <text class="on-a l" x="310" y="224">3</text><text class="on-a" style="text-anchor:end" x="983" y="224">17</text><text class="on-a" x="552" y="224">prestada</text></g>
+      <g><rect class="tag" x="4" y="287" width="160" height="58"/><text x="84" y="328">PP-03</text>
+        <rect class="in" x="200" y="274" width="1457" height="84"/><rect class="out" x="811" y="274" width="705" height="84"/>
+        <text class="on-a l" x="827" y="328">14</text><text class="on-a" style="text-anchor:end" x="1500" y="328">28</text></g>
+      <text x="84" y="455">Libres</text>
+      <g>
+        <rect class="tag" x="200" y="400" width="94" height="84"/><text class="num" x="247" y="462">3</text>
+        <rect class="tag" x="294" y="400" width="423" height="84"/><text class="num" x="505.5" y="462">2</text>
+        <rect class="tag" x="717" y="400" width="94" height="84"/><text class="num" x="764" y="462">1</text>
+        <rect class="ink" x="811" y="400" width="188" height="84"/><text class="num on" x="905" y="462">0</text>
+        <rect class="tag" x="999" y="400" width="423" height="84"/><text class="num" x="1210.5" y="462">1</text>
+        <rect class="tag" x="1422" y="400" width="94" height="84"/><text class="num" x="1469" y="462">2</text>
+        <rect class="tag" x="1516" y="400" width="141" height="84"/><text class="num" x="1586.5" y="462">3</text>
+      </g>
+      <path class="line" d="M811 54V484H999V54Z"/>
+    </svg>
+  </figure>
+  <aside class="notes">Decir: leer Libres: 3, 2, 1, 0 · el vencimiento cuenta como prestado Pregunta: ¿Y si Luis llega el 15? → espera al 18, cuando queda libre PP-02</aside>
+</section>
+<section class="slide deck-annotated-code" id="filtro">
+  <p class="kicker">Ejemplo ilustrativo · Python</p>
+  <h1 class="title sm">El 10 quedan dos libres</h1>
+  <div class="code-example">
+<pre class="code-block"><code><span>salidas = {"PP-01": 12,</span><span>           "PP-02": 3,</span><span>           "PP-03": 14}</span><span>dia, libres = 10, []</span><span>for copia, sale in salidas.items():</span><span>    if not sale &lt;= dia &lt;= sale + 14:</span><span class="hl">        libres.append(copia)</span><span>print(libres)  # ['PP-01', 'PP-03']</span></code></pre>
+    <svg class="lib" viewBox="0 0 720 690" role="img" aria-label="Cada copia pasa por la condición del día 10. PP-02 cumple 3 ≤ 10 ≤ 17 y queda retenida. PP-01 y PP-03 no la cumplen y caen al estante de libres.">
+      <g><text x="120" y="40">12 ≤ 10 ≤ 26</text><text class="big" x="120" y="96">No</text><path class="line" d="M2 322h46m144 0h46M120 126V404m-22-26 22 26 22-26"/><rect class="in" x="45" y="430" width="150" height="190" rx="6"/><rect class="tag" x="55" y="496" width="130" height="58"/><text x="120" y="537">PP-01</text></g>
+      <g><text x="360" y="40">3 ≤ 10 ≤ 17</text><text class="big" x="360" y="96">Sí</text><rect class="out" x="285" y="118" width="150" height="190" rx="6"/><rect class="tag" x="295" y="184" width="130" height="58"/><text x="360" y="225">PP-02</text><path class="line" style="stroke-width:14" d="M242 322h236"/><rect class="gap" x="287" y="432" width="146" height="186" rx="6"/></g>
+      <g><text x="600" y="40">14 ≤ 10 ≤ 28</text><text class="big" x="600" y="96">No</text><path class="line" d="M482 322h46m144 0h46M600 126V404m-22-26 22 26 22-26"/><rect class="in" x="525" y="430" width="150" height="190" rx="6"/><rect class="tag" x="535" y="496" width="130" height="58"/><text x="600" y="537">PP-03</text></g>
+      <rect class="ink" x="4" y="622" width="712" height="18"/>
+      <text class="big" x="360" y="680">libres</text>
+    </svg>
+  </div>
+  <aside class="notes">Decir: PP-02: 3 ≤ 10 ≤ 17 · las otras salen después Pregunta: ¿Qué imprime con dia = 15? → [], como marca el calendario</aside>
+</section>
+<div id="notes"></div>
+</div>
+<script>
+"use strict";
+const PRINT = new URLSearchParams(location.search).has("print");
+const slides = [...document.querySelectorAll(".slide")];
+let current = 0;
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((slide, index) => slide.classList.toggle("active", index === current));
+  const notes = slides[current].querySelector(".notes");
+  document.getElementById("notes").textContent = notes ? notes.textContent : "";
+  history.replaceState(null, "", "#" + (current + 1));
+}
+function resize() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById("stage").style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+}
+document.addEventListener("keydown", (event) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(event.key)) { event.preventDefault(); show(current + 1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(event.key)) { event.preventDefault(); show(current - 1); }
+  else if (event.key === "Home") show(0);
+  else if (event.key === "End") show(slides.length - 1);
+  else if (event.key === "f" || event.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (event.key === "n" || event.key === "N") document.body.classList.toggle("show-notes");
+});
+if (PRINT) document.body.classList.add("print");
+else { addEventListener("resize", resize); resize(); show(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1)); }
+</script>
+<script src="../../assets/anim/pingo.js"></script>
+<script src="../../assets/fit/fit.js"></script>
+<script src="../../assets/anim/anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!-- component: recap | deck, every theme
+     The close of the talk: three claims the audience can repeat, and Pingo at full size signing off with the class.
+     Each li: .dot with the number, .claim with the idea as a short statement (3-5 words, <b> on the one to
+     remember, in the color of its number) and an optional .desc with
+     the reason or the consequence (up to 6 words). No new concept appears here. Default 3 ideas.
+     recap-close with has-mascot turns the closing layout on; it needs the mascot sprite and the style of
+     components/mascot.html. Pingo (cheer) goes last before .notes, in a gutter the claims never enter; his bubble is
+     optional and short: what happens now («¿Preguntas?», «¡Gracias!»), not one more idea.
+     Without .claim the text of each li is one plain sentence; without recap-close there is no character.
+     Distributions: top (demo); split rev and split for plain sentences without Pingo. -->
+<style>
+  :where(.recap) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; }
+  :where(.recap li) { display: flex; align-items: center; gap: 40px; font-size: 52px; font-weight: 600; }
+  :where(.recap .dot) { flex: none; width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; background: var(--a1);
+    color: var(--dot-fg, var(--bg)); font-family: var(--display); font-weight: var(--dw); font-size: 56px; }
+  :where(.recap li:nth-child(3n+2) .dot) { background: var(--a2); }
+  :where(.recap li:nth-child(3n) .dot) { background: var(--a3); }
+  :where(.recap:has(.claim)) { gap: 0; }
+  :where(.recap li:has(.claim)) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 44px; padding: 30px 0; }
+  :where(.recap li:has(.claim) + li) { border-top: 4px solid currentColor; }
+  :where(.recap li:has(.claim) .dot) { grid-row: 1 / span 2; }
+  :where(.recap .claim) { align-self: end; font: var(--dw) 72px/1.05 var(--display); letter-spacing: var(--ls); text-wrap: balance; }
+  :where(.recap .claim b) { font-weight: inherit; color: var(--a1-ink, var(--a1)); }
+  :where(.recap li:nth-child(3n+2) .claim b) { color: var(--a2-ink, var(--a2)); }
+  :where(.recap li:nth-child(3n) .claim b) { color: var(--a3-ink, var(--a3)); }
+  :where(.recap .claim:last-child) { grid-row: 1 / span 2; align-self: center; }
+  :where(.recap .desc) { align-self: start; font-size: 40px; font-weight: 400; line-height: 1.25; color: var(--muted); }
+  .slide.has-mascot.recap-close { --ms: 460px; --mr: 140px; --mb: 134px; padding-right: 620px; }
+  .slide.recap-close > .mascot.in + .mascot-say { max-width: 440px; font-size: 44px; }
+  .slide.recap-close > .title { font-size: 64px; } /* a lead-in: the claims are the headline */
+</style>
+<section class="slide has-mascot recap-close" id="cierre">
+  <p class="kicker">Round robin</p>
+  <h1 class="title sm">¿Quién recibe la CPU?</h1>
+  <ol class="recap">
+    <li><span class="dot">1</span><span class="claim">El primero de la <b>cola</b></span><span class="desc">Lo elige el planificador</span></li>
+    <li><span class="dot">2</span><span class="claim">Los demás <b>listos</b></span><span class="desc">Esperan su turno</span></li>
+    <li><span class="dot">3</span><span class="claim">Un proceso <b>bloqueado</b></span><span class="desc">Espera un evento</span></li>
+  </ol>
+  <svg class="mascot in" viewBox="0 0 200 200" role="img" aria-label="Pingo celebra el cierre"><use href="#m-pingo-cheer"/></svg>
+  <p class="mascot-say">¿Preguntas?</p>
+  <aside class="notes">Si la CPU queda libre, ¿puede usarla un proceso que espera datos del disco? No. El planificador solo elige entre los procesos listos. Cuando llegan los datos, el proceso vuelve a la cola de listos, no directamente a la CPU.</aside>
+</section>

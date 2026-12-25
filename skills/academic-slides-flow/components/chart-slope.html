@@ -1,0 +1,58 @@
+<!-- component: chart-slope | deck, every theme
+     Compare the same measure for 2-4 cases at two moments, not a continuous trend.
+     Distributions: default (top) only; split shrinks the direct labels below 28px.
+     One g.series per case. Use the same scale on both sides: here 0-100 ms,
+     x = 460 / 1140, y = 500 - 400 * value / maximum. Update line, circles and
+     text together. If labels collide, show fewer cases; never shift the data.
+     Draw the single .hi case last. Its heavier line and bold labels carry the
+     headline even without color. Update title, aria-label and notes with the data.
+     Screen: trace that comparison from left to right against the other cases.
+     Print and reduced motion: all endpoints and lines are already in place. -->
+<style>
+  :where(.chart-slope) { margin: 0; }
+  :where(.chart-slope svg) { display: block; width: 100%; height: auto; max-height: 520px; }
+  :where(.chart-slope text) { fill: currentColor; font: 600 36px var(--mono); }
+  :where(.chart-slope .rail) { fill: none; stroke: currentColor; stroke-width: 3; opacity: .22; }
+  :where(.chart-slope .series text) { font: 500 42px var(--body); font-variant-numeric: tabular-nums; dominant-baseline: central; }
+  :where(.chart-slope .series line) { stroke: currentColor; stroke-width: 5; opacity: .6; }
+  :where(.chart-slope .series circle) { fill: var(--bg); stroke: currentColor; stroke-width: 5; }
+  :where(.chart-slope .hi text) { font-weight: 800; }
+  :where(.chart-slope .hi line) { stroke: var(--a1); stroke-width: 12; opacity: 1; }
+  :where(.chart-slope .hi circle) { fill: var(--a1); stroke-width: 4; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :where(body:not(.print) .slide.active .chart-slope .hi line) {
+      stroke-dasharray: 1; animation: chart-slope-trace .8s ease-in-out .35s both;
+    }
+  }
+  @keyframes chart-slope-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>
+<section class="slide" id="pendientes">
+  <p class="kicker">Tiempo de respuesta · simulación</p>
+  <h1 class="title sm">Buscar tarda 60 ms menos</h1>
+  <figure class="chart-slope">
+    <svg viewBox="0 0 1600 540" role="img" aria-label="Tiempo de respuesta antes y después del cambio, en milisegundos. Buscar pasa de 90 a 30, Guardar de 60 a 65 y Abrir de 20 a 15.">
+      <text x="460" y="56" text-anchor="middle">Antes</text>
+      <text x="1140" y="56" text-anchor="middle">Después</text>
+      <path class="rail" d="M460 100V500 M1140 100V500"/>
+      <g class="series">
+        <line x1="460" y1="260" x2="1140" y2="240"/>
+        <circle cx="460" cy="260" r="10"/><circle cx="1140" cy="240" r="10"/>
+        <text x="424" y="260" text-anchor="end">Guardar  60 ms</text>
+        <text x="1176" y="240">Guardar  65 ms</text>
+      </g>
+      <g class="series">
+        <line x1="460" y1="420" x2="1140" y2="440"/>
+        <circle cx="460" cy="420" r="10"/><circle cx="1140" cy="440" r="10"/>
+        <text x="424" y="420" text-anchor="end">Abrir  20 ms</text>
+        <text x="1176" y="440">Abrir  15 ms</text>
+      </g>
+      <g class="series hi">
+        <line x1="460" y1="140" x2="1140" y2="380" pathLength="1"/>
+        <circle cx="460" cy="140" r="16"/><circle cx="1140" cy="380" r="16"/>
+        <text x="424" y="140" text-anchor="end">Buscar  90 ms</text>
+        <text x="1176" y="380">Buscar  30 ms</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">Datos simulados con la misma carga antes y después de una actualización. Menos tiempo es mejor. Buscar pasa de ser la operación más lenta a tardar menos que Guardar. No todo mejora: Guardar tarda 5 ms más. El cruce no indica cuándo ocurrió el cambio.</aside>
+</section>

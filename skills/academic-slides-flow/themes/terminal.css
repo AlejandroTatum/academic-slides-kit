@@ -1,0 +1,105 @@
+/* Theme terminal — green phosphor console. Programming, commands, networks.
+   Link after deck-base.css. a1 prompt green, a2 magenta, a3 cyan. */
+@font-face { font-family: "Fira Code"; src: url(../assets/fonts/fira-code-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Fira Code"; src: url(../assets/fonts/fira-code-500.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Fira Code"; src: url(../assets/fonts/fira-code-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #0C110E; --fg: #D4F5DA; --muted: #7FB08A;
+  --a1: #3DF08A; --a2: #FF6AD5; --a3: #62C6FF;
+  --alt-bg: #3DF08A; --alt-fg: #0C110E;
+  --display: "Fira Code", monospace; --body: "Fira Code", monospace; --mono: "Fira Code", monospace;
+  --dw: 700;
+  --motion: type;
+}
+.kicker::before { content: "$ "; color: var(--fg); }
+.alt .kicker, .alt .kicker::before { color: inherit; }
+.title { font-size: 96px; letter-spacing: -0.03em; line-height: 1.08; }
+p { letter-spacing: -0.01em; }
+.title::after { content: "\2060▌"; color: var(--a1-ink); margin-left: 12px; } /* word joiner: the cursor never wraps alone */
+.alt .title::after { color: inherit; }
+.big-number .num { text-shadow: none; }
+.alt { --a1: #0C110E; --muted: #0C110E; }
+.slide.alt { --a2-ink: #7D0A5C; --a3-ink: #0B4A7A; }
+.block-panel .kicker::before, .block-panel .title::after { color: inherit; }
+.alt .a { background: #0C110E; color: #3DF08A; padding: 0 14px; }
+
+/* Identity: console boxes. Every panel is a thin box in its category color, square corners, no fill but a faint tint;
+   markers are bracketed indices [1], labels carry prompt glyphs. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  --box: var(--k, var(--a1)); border: 3px solid var(--box); border-radius: 0; background: color-mix(in srgb, var(--box) 6%, transparent); }
+.stat-cards li.k1 { --box: var(--a1); } .stat-cards li.k2 { --box: var(--a2); } .stat-cards li.k3 { --box: var(--a3); }
+.deck-compare .compare-side { --box: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --box: var(--node); }
+.stair-steps li { border-top-width: 10px; }
+.stat-cards .big { font-size: 92px; }
+.pipeline-flow .stage.pass { background: color-mix(in srgb, var(--node) 22%, transparent); color: inherit; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip, .demo-script .expect, .demo-link, .quiz-choice button { border-radius: 0; }
+.deck-case-map .case-role::before { content: "# "; }
+.pipeline-flow .tag::before { content: "$ "; color: var(--fg); }
+.deck-compare .compare-side h2::before, .stat-cards .lbl::before { content: "> "; color: var(--box); }
+.cycle-grid .lbl::before { content: "> "; color: var(--k); }
+/* Markers: bracketed indices, no discs. */
+.flow-steps .dot, .recap .dot, .rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key {
+  border-radius: 0; background: var(--bg); color: var(--k-ink, var(--k, var(--a1-ink))); font-family: var(--mono); }
+.flow-steps .dot, .recap .dot { width: auto; min-width: 170px; color: var(--a1-ink); }
+.recap .dot { min-width: 110px; }
+.alt :is(.flow-steps, .recap) .dot { --a1-ink: #3DF08A; --a2-ink: #FF6AD5; --a3-ink: #62C6FF; } /* the tags stay dark on the green screen */
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { background: var(--bg); color: var(--a2-ink); }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { background: var(--bg); color: var(--a3-ink); }
+.flow-steps .dot::before, .recap .dot::before, .rail-timeline .pt::before, .cycle-grid .n::before, .stair-steps .n::before { content: "["; }
+.flow-steps .dot::after, .recap .dot::after, .rail-timeline .pt::after, .cycle-grid .n::after, .stair-steps .n::after { content: "]"; }
+.flow-steps .dot, .recap .dot, .rail-timeline .pt, .cycle-grid .n { display: flex; justify-content: center; align-items: center; }
+.rail-timeline .pt { width: 120px; font-size: 40px; }
+.cycle-grid .n { width: 110px; font-size: 44px; }
+.quiz-choice .key { background: none; color: var(--a3-ink); border: 3px solid currentColor; }
+.avatar-cards .avatar { background: none; color: var(--k); border: 3px solid currentColor; }
+.avatar-cards li { border-radius: 0; background: none; border: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+.avatar-cards .meter, .avatar-cards .meter::before { border-radius: 0; }
+.pin { border-radius: 0; }
+.rail-timeline .node:not(:last-child)::before { height: 0; background: none; border-top: 4px dashed color-mix(in srgb, var(--fg) 45%, transparent); top: 38px; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+/* Code: a console pane with a prompt rail. */
+.deck-annotated-code .code-block { background: #050806; border: 3px solid var(--a1); border-left-width: 12px; }
+.deck-annotated-code .code-block .hl { background: color-mix(in srgb, var(--a1) 18%, transparent); }
+.deck-annotated-code .code-note::before { content: "[" attr(data-line) "]"; border-radius: 0; background: none; color: var(--a1-ink); width: 88px; }
+.deck-annotated-code .code-note { grid-template-columns: 88px 1fr; }
+/* Frames: square console windows, no offset shadow. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-radius: 0; border-width: 3px; box-shadow: none; }
+.browser-frame .bar i, .terminal-frame .bar i { border-radius: 0; }
+.browser-frame .url, .terminal-frame .ttl { border-radius: 0; }
+.terminal-frame pre, .demo-cmd { background: #050806; color: var(--fg); }
+.demo-cmd pre b, .demo-cmd .expect-row .lbl { color: var(--k); }
+.scatter-cards .paper { border-radius: 0; box-shadow: 10px 10px 0 color-mix(in srgb, var(--alt-bg) 55%, #000); }
+/* Icons: bracketed square tiles, outline only. */
+.icon-row .icon { border-radius: 0; background: none; border: 3px solid currentColor; padding: 40px; }
+/* Figure: square, mono labels, dashed return path. */
+.figure-full svg:where(:not(.mascot)) rect { rx: 0; }
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 4; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--mono); }
+.figure-full figcaption::before { content: "// "; color: var(--a1-ink); }
+/* Page foot: shell path and bracketed page. */
+.foot { font-family: var(--mono); letter-spacing: .04em; }
+.foot > :first-child::before { content: "~/"; color: var(--a1-ink); }
+.foot .page::before { content: "["; } .foot .page::after { content: "]"; }
+
+/* The state row is the trace. Align each event and its output below the diagram. */
+.flow-steps:has(.state) li { align-items: flex-start; gap: 24px; text-align: left; font-size: 44px; color: var(--a1-ink); }
+.flow-steps:has(.state) li:nth-child(3n+2) { color: var(--a2-ink); }
+.flow-steps:has(.state) li:nth-child(3n) { color: var(--a3-ink); }
+.flow-steps .state { align-self: center; }
+.slide:not(.alt) .flow-steps .state { stroke: currentColor; } /* on the green screen the mark would match its own fill */
+.flow-steps:has(.state) .back { color: var(--a1-ink); }
+.flow-steps:has(.state) .desc { opacity: 1; color: var(--muted); border-left: 4px solid; padding-left: 1ch; }
+
+/* Bracketed record numbers hang outside the output column. */
+.recap-close .recap li:has(.claim) {
+  grid-template-columns: 3ch minmax(0, 1fr); gap: 12px 1ch; padding: 22px 0;
+  border: 0; font-size: 60px; line-height: 1.12;
+}
+.recap-close .recap li:has(.claim) .dot {
+  grid-row: 1; align-self: start; min-width: 0; height: auto; font: inherit;
+}
+.recap-close .recap .claim { font-size: inherit; line-height: inherit; }
+.recap-close .recap .desc { grid-column: 2; padding-left: 2ch; font-size: 38px; }

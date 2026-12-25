@@ -1,0 +1,79 @@
+<!-- component: visual-close | deck, every theme
+     Distribution: custom, one shared scale for C's first turn. Each ms spans 100 units.
+     If repeated, rename the SVG IDs and their hrefs together. -->
+<style>
+  .slide.visual-close {
+    --turn: color-mix(in srgb, var(--a1) 45%, var(--fg));
+    --metal: color-mix(in srgb, var(--fg) 25%, var(--bg));
+    gap: 32px; text-align: center;
+  }
+  .visual-close h2 {
+    margin: 0; font: var(--dw) 100px/1.1 var(--display); letter-spacing: -.035em;
+  }
+  .visual-close p { font: 500 44px/1.25 var(--body); }
+  .visual-close svg {
+    width: 100%; max-width: 1560px; align-self: center; fill: var(--bg);
+    stroke: currentColor; stroke-width: 5; stroke-linejoin: round;
+  }
+  .visual-close text {
+    font: 600 36px var(--body); fill: currentColor; text-anchor: middle; stroke: none;
+  }
+  .visual-close .time { font: var(--dw) 78px var(--display); }
+  .visual-close .turn { color: var(--turn); stroke: currentColor; }
+  .visual-close .metal { fill: var(--metal); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .visual-close.active .advance {
+      animation: vc-advance 1.25s .9s ease-in-out backwards;
+    }
+    @keyframes vc-advance { from { transform: translateX(300px); } }
+  }
+</style>
+<section class="slide visual-close" id="primer-turno-de-c">
+  <h2>C empieza 4 ms antes</h2>
+  <svg viewBox="0 0 1560 510" role="img" aria-label="C empieza a los 8 ms con FCFS y a los 4 ms con round robin de 2 ms. En ambos casos, el último proceso termina a los 10 ms.">
+    <defs>
+      <g id="vc-etch" fill="none" stroke-width="3">
+        <path d="M-45 -45l-35 -35M-32 -45l-21 -21v-16M-16 -45v-37M0 -45v-22M16 -45v-37M32 -45l21 -21v-16M45 -45l35 -35"/>
+        <circle cy="-73" r="5"/>
+        <path d="M-84 -88h168" stroke-width="9" stroke-dasharray="5 10"/>
+      </g>
+      <g id="vc-pins" stroke-width="12">
+        <path d="M0 0v40M26 14v40M52 28v40M78 42v40M104 56v40M130 70v40M156 84v40"/>
+      </g>
+    </defs>
+    <!-- The same package seen closer: C now occupies the die. -->
+    <g transform="translate(210 244)">
+      <use href="#vc-pins" x="-178" y="32"/><use href="#vc-pins" transform="translate(178 32) scale(-1 1)"/>
+      <path class="metal" d="M-194 0v32L0 139l194 -107V0Z"/>
+      <path d="M-194 16L0 123l194 -107M0 107v32" fill="none"/>
+      <g transform="matrix(1 .55 -1 .55 0 0)">
+        <rect x="-97" y="-97" width="194" height="194" rx="5"/>
+        <use href="#vc-etch"/><use href="#vc-etch" transform="rotate(90)"/>
+        <use href="#vc-etch" transform="rotate(180)"/><use href="#vc-etch" transform="rotate(270)"/>
+      </g>
+      <path class="metal" d="M-101 -30V0L0 56 101 0v-30Z"/>
+      <path class="turn" d="M-101 -30L0 -86 101 -30 0 26Z" fill="var(--turn)"/>
+      <text class="time" y="-5" style="fill:var(--bg)">C</text>
+    </g>
+    <path d="M404 244H1440"/>
+    <path d="M440 222v44M540 232v24M640 232v24M740 232v24M940 232v24M1040 232v24M1140 232v24M1340 232v24"/>
+    <text x="440" y="320">0</text>
+    <g class="turn">
+      <path d="M840 190V296M1240 190V296" stroke-dasharray="6 8"/>
+      <circle cx="1240" cy="244" r="20" stroke-width="9"/>
+      <circle cx="840" cy="244" r="20" fill="currentColor"/>
+      <path d="M1195 244H888" stroke-width="12"/>
+      <path class="advance" d="M875 244l58 -32v64Z" fill="currentColor"/>
+      <text class="time" x="840" y="156">4 ms</text>
+      <text class="time" x="1240" y="156">8 ms</text>
+    </g>
+    <text x="840" y="355">Round robin</text>
+    <text x="840" y="405">Turnos de 2 ms</text>
+    <text x="1240" y="355">FCFS</text>
+    <path d="M1440 202v84" stroke-width="12"/>
+    <text x="1440" y="156">10 ms</text>
+    <text x="1440" y="355">Fin</text>
+  </svg>
+  <p>En ambos casos, el último proceso termina a los 10 ms.</p>
+  <aside class="notes">A, B y C llegan en ese orden en el instante 0. Sus ráfagas duran 6, 2 y 2 ms. Con FCFS, C espera 6 + 2 ms. Con round robin espera dos turnos de 2 ms. Sin costo de cambio ni pausas, la CPU trabaja los mismos 10 ms. Cambia quién termina al final: C con FCFS y A con round robin.</aside>
+</section>

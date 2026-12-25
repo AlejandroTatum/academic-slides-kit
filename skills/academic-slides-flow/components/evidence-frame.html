@@ -1,0 +1,59 @@
+<!-- component: evidence-frame | deck, every theme
+     Use .browser-frame for a capture (.shot) or a short log; .terminal-frame for HTTP or terminal output.
+     Put the source or command in .bar (.url or .ttl). Use .compact for long addresses and thumbnails.
+     --k picks the category accent: .k1 .k2 .k3 (default a1). Numbered .pin badges point at the key
+     spot: inline at the end of a code line, or .pin.abs with left/top percentages over a screenshot.
+     .pin-legend is the ordered key (pin + short phrase) when the phrases are not in the frame.
+     Capture screenshots at deviceScaleFactor 2 with an element clip; never upscale. The URL must be the
+     real address of the capture. Keep log tables short: their cells count toward slide density.
+     Distributions: top (default, demo) for two frames side by side; split and split rev for one frame. -->
+<style>
+  :where(.browser-frame, .terminal-frame) { --k: var(--a1); margin: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+    overflow: hidden; background: var(--bg); }
+  figure:is(.browser-frame, .terminal-frame) { border: 0; border-radius: 0; box-shadow: none; }
+  :where(.browser-frame.k2, .terminal-frame.k2) { --k: var(--a2); }
+  :where(.browser-frame.k3, .terminal-frame.k3) { --k: var(--a3); }
+  :where(.browser-frame .bar, .terminal-frame .bar) { flex: none; display: flex; padding: 18px 0; border-top: 6px solid var(--k); border-bottom: 2px solid var(--line, color-mix(in srgb, var(--fg) 25%, transparent)); color: var(--fg); }
+  :where(.browser-frame .bar i, .terminal-frame .bar i) { display: none; }
+  :where(.browser-frame .url, .terminal-frame .ttl) { min-width: 0; font: 600 28px/1.3 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :where(.browser-frame.compact .bar, .terminal-frame.compact .bar) { padding: 10px 0; }
+  :where(.browser-frame.compact .url, .terminal-frame.compact .ttl) { font-size: 20px; }
+  :where(.browser-frame table) { border-collapse: collapse; font: 500 32px/1.5 var(--mono); text-align: left; }
+  :where(.browser-frame th, .browser-frame td) { padding: 14px 12px; border-bottom: 2px solid var(--line, color-mix(in srgb, var(--fg) 25%, transparent)); }
+  :where(.browser-frame tr.hl) { font-weight: 700; background: color-mix(in srgb, var(--k) 12%, var(--bg)); }
+  :where(.browser-frame .shot) { position: relative; flex: none; background: #fff; }
+  :where(.browser-frame .shot img, .browser-frame .shot svg) { display: block; width: 100%; height: auto; }
+  :where(.terminal-frame pre) { margin: 0; padding: 36px 44px; flex: 1; font: 500 34px/1.65 var(--mono); white-space: pre; overflow: hidden;
+    background: color-mix(in srgb, var(--fg) 88%, #000); color: var(--bg); }
+  :where(.terminal-frame pre span) { display: block; }
+  :where(.terminal-frame pre .hl) { margin: 0 -44px; padding: 0 44px; background: color-mix(in srgb, var(--k) 50%, transparent); }
+  :where(.terminal-frame pre .dim) { opacity: .6; }
+  :where(.pin) { --pin: var(--a2); display: inline-grid; place-items: center; width: 48px; height: 48px; margin-left: 20px; border-radius: 50%; vertical-align: middle;
+    background: var(--pin); color: var(--dot-fg, var(--bg)); font: 700 28px/1 var(--mono); }
+  :where(.terminal-frame .pin) { --pin: var(--bg); color: var(--fg); }
+  :where(.pin-legend) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  :where(.pin-legend li) { display: flex; align-items: center; gap: 24px; font-size: 38px; font-weight: 600; }
+  :where(.pin-legend .pin) { flex: none; margin: 0; }
+  :where(.pin.abs) { position: absolute; margin: 0; transform: translate(-50%, -50%); box-shadow: 0 0 0 6px color-mix(in srgb, var(--pin) 28%, transparent); }
+</style>
+<section class="slide" id="evidencia">
+  <p class="kicker">HTTP · Ejemplo ilustrativo</p>
+  <h1 class="title sm">La consulta falló y el reintento funcionó</h1>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px;">
+    <figure class="browser-frame fx">
+      <figcaption class="bar"><span class="url">Servidor · GET /pedidos/42</span></figcaption>
+      <table>
+        <thead><tr><th>Hora</th><th>ID</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>10:14:02</td><td>r-731</td><td>503</td></tr>
+          <tr><td>10:14:05</td><td>r-732</td><td>200</td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <figure class="terminal-frame k2 fx">
+      <figcaption class="bar"><span class="ttl">Cliente · Respuesta HTTP</span></figcaption>
+      <pre><code><span>HTTP/2 503</span><span class="hl">X-Request-ID: r-731</span><span>Retry-After: 3</span></code></pre>
+    </figure>
+  </div>
+  <aside class="notes">¿A cuál de las dos consultas corresponde esta respuesta? Las dos consultan el pedido 42. Fíjense en el identificador r-731: aparece en la primera fila y en la cabecera de la derecha. El 503 indica que el servicio no estaba disponible. La cabecera Retry-After pide esperar tres segundos. Miren la hora del segundo intento: pasaron justo esos tres segundos y esta vez el servidor respondió con un 200.</aside>
+</section>

@@ -1,0 +1,79 @@
+<!-- component: quiz-choice | deck, every theme
+     One multiple-choice question per slide that the audience answers before seeing the solution.
+     Click an option (or press A-D / 1-4 on the slide): the right option turns --a1 with ✓, a wrong pick
+     turns --a2 with ✕, and .quiz-why (the one-line reason) appears. Only the first answer counts.
+     The running score is written into every [data-quiz-score]; [data-quiz-total] gets the number of questions.
+     ?print shows the question and the options unmarked, without .quiz-why, so the PDF never leaks the answer:
+     put the answer key in .notes (speaker guide), not on a slide.
+     Options are the content: mark the slide data-dense when it has 4 options. Keep each option short (≤ 4 words).
+     Distributions: center (demo, both slides), top. -->
+<style>
+  :where(.quiz-choice) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  :where(.quiz-choice button) { width: 100%; display: flex; align-items: center; gap: 30px; padding: 26px 36px; border: 4px solid color-mix(in srgb, var(--fg) 25%, transparent);
+    border-radius: 20px; background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg); font: 600 44px/1.2 var(--body); text-align: left; cursor: pointer;
+    transition: border-color .2s ease, background .2s ease; }
+  :where(.quiz-choice button:hover, .quiz-choice button:focus-visible) { border-color: var(--a3); outline: none; }
+  :where(.quiz-choice .key) { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--a3);
+    color: var(--dot-fg, var(--bg)); font: 700 38px/1 var(--mono); }
+  :where(.quiz-choice.done button) { cursor: default; opacity: .75; }
+  :where(.quiz-choice.done button.ok, .quiz-choice.done button.no) { opacity: 1; }
+  :where(.quiz-choice button.ok) { border-color: var(--a1); background: color-mix(in srgb, var(--a1) 20%, transparent); }
+  :where(.quiz-choice button.no) { border-color: var(--a2); background: color-mix(in srgb, var(--a2) 20%, transparent); }
+  :where(.quiz-choice button.ok .key) { background: var(--a1); }
+  :where(.quiz-choice button.no .key) { background: var(--a2); }
+  :where(.quiz-choice button.ok)::after { content: "✓"; margin-left: auto; font-size: 56px; color: var(--a1-ink); }
+  :where(.quiz-choice button.no)::after { content: "✕"; margin-left: auto; font-size: 56px; color: var(--a2-ink); }
+  :where(.quiz-why) { min-height: 1.3em; margin: 0; font-size: 38px; font-weight: 600; opacity: 0; transition: opacity .3s ease; }
+  :where(.quiz-choice.done + .quiz-why) { opacity: 1; }
+  body.print .quiz-why { display: none; }
+  @media print { .quiz-why { display: none; } }
+</style>
+<script>
+/* quiz-choice: answers by click or by A-D / 1-4 on the current slide; arrows keep navigating. */
+(() => {
+  let score = 0;
+  const lists = [...document.querySelectorAll(".quiz-choice")];
+  const paint = () => {
+    const printing = document.body.classList.contains("print");
+    document.querySelectorAll("[data-quiz-score]").forEach((el) => { el.textContent = printing ? "–" : score; });
+    document.querySelectorAll("[data-quiz-total]").forEach((el) => { el.textContent = lists.length; });
+  };
+  const answer = (list, opt) => {
+    if (!list || list.classList.contains("done")) return;
+    list.classList.add("done");
+    const right = list.dataset.answer;
+    list.querySelector(`[data-opt="${right}"]`).classList.add("ok");
+    if (opt === right) score += 1; else list.querySelector(`[data-opt="${opt}"]`).classList.add("no");
+    paint();
+  };
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".quiz-choice button");
+    if (button) answer(button.closest(".quiz-choice"), button.dataset.opt);
+  });
+  document.addEventListener("keydown", (event) => {
+    const list = document.querySelector(".slide.active .quiz-choice");
+    const index = "abcd".indexOf(event.key.toLowerCase()) >= 0 ? "abcd".indexOf(event.key.toLowerCase()) : "1234".indexOf(event.key);
+    if (!list || index < 0 || event.ctrlKey || event.metaKey) return;
+    const button = list.querySelectorAll("button")[index];
+    if (button) { event.preventDefault(); answer(list, button.dataset.opt); }
+  });
+  paint();
+})();
+</script>
+
+<section class="slide center" id="pregunta-test" data-dense>
+  <p class="kicker">Test · Pregunta 1 de 4</p>
+  <h1 class="title sm">¿Cuál es una IP privada?</h1>
+  <ol class="quiz-choice" data-answer="b">
+    <li><button data-opt="a"><span class="key">A</span>8.8.8.8</button></li>
+    <li><button data-opt="b"><span class="key">B</span>192.168.1.20</button></li>
+    <li><button data-opt="c"><span class="key">C</span>200.15.33.9</button></li>
+    <li><button data-opt="d"><span class="key">D</span>172.40.1.1</button></li>
+  </ol>
+  <p class="quiz-why">192.168 está en la lista de privadas.</p>
+  <aside class="notes">Respuesta: B. Dejar que el público elija antes de tocar una opción.</aside>
+</section>
+<section class="slide center" id="puntaje">
+  <p class="kicker">Test · Resultado</p>
+  <div class="big-number"><span class="num"><span data-quiz-score>0</span>/<span data-quiz-total>0</span></span><p class="cap">respuestas correctas</p></div>
+</section>

@@ -1,0 +1,25 @@
+<!-- component: question-hook | deck, every theme
+     One big question that opens a section. Inverse slide. The answer comes on the next slides; say why it matters in .notes.
+     Deck idea: the question dominates, Pingo wonders with the class (pose ask, or think for a longer pause; no bubble),
+     and the plinth he stands on tells the audience what to answer: .ask-cue, one line, up to ~10 words, <b> for the action.
+     The optional .lead gives the one fact needed to answer. has-mascot turns the layout on; it needs the mascot sprite
+     and the style of components/mascot.html. Without has-mascot, .ask-cue and the character: question plus .lead, centered.
+     Distribution: .alt, fully centered; add center to also center it horizontally (only without has-mascot). -->
+<style>
+  .title.q { font-size: 136px; max-width: 1500px; }
+  .slide.alt.question-hook.has-mascot { --ms: 540px; --mr: 80px; --plinth: 116px; --mb: calc(132px + var(--plinth) - var(--ms) * .035);
+    padding-right: 660px; padding-bottom: 132px; gap: 44px; }
+  .question-hook.has-mascot > .kicker { margin-top: auto; margin-bottom: 0; font-size: 36px; }
+  .question-hook.has-mascot > .title.q { font-size: 128px; }
+  .question-hook.has-mascot > .lead { opacity: 1; }
+  .question-hook > .ask-cue { display: flex; align-items: center; gap: 28px; flex: none; height: var(--plinth); margin: auto -520px 0 0;
+    padding: 0 44px; background: var(--bg); color: var(--fg); font-size: 40px; }
+</style>
+<section class="slide alt question-hook has-mascot" id="pregunta">
+  <p class="kicker">Pregunta</p>
+  <h1 class="title q">¿Quién usa la CPU ahora?</h1>
+  <p class="lead">Hay decenas de procesos y una sola CPU.</p>
+  <p class="ask-cue"><b>Mano arriba:</b> ¿el navegador, la música o el antivirus?</p>
+  <svg class="mascot in" viewBox="0 0 200 200" role="img" aria-label="Pingo pregunta"><use href="#m-pingo-ask"/></svg>
+  <aside class="notes">Contar las manos de cada opción y no dar la respuesta todavía: el planificador cambia de proceso muchas veces por segundo.</aside>
+</section>

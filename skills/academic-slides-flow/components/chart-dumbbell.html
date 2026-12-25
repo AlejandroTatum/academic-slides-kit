@@ -1,0 +1,61 @@
+<!-- component: chart-dumbbell | deck, every theme
+     Distribution: default (top). Compare two policies, not points in time.
+     Each row translates vertically only. x = 300 + 125 * wait in ms for
+     ticks, line ends, dots and direct labels. Start at FCFS even when it is
+     on the right. Last column = filled minus open. Update notes and alt text. -->
+<style>
+  .chart-dumbbell { margin: 0; }
+  .chart-dumbbell svg { display: block; width: 100%; max-height: 550px; }
+  .chart-dumbbell text { fill: currentColor; text-anchor: middle; font: 700 38px var(--mono); }
+  .chart-dumbbell g[aria-label] text { paint-order: stroke; stroke: var(--bg); stroke-width: 9; }
+  .chart-dumbbell .grid { fill: none; stroke: currentColor; stroke-width: 3; opacity: .24; }
+  .chart-dumbbell .job { font: 800 76px var(--body); }
+  .chart-dumbbell .delta { font-size: 72px; }
+  .chart-dumbbell line { stroke: var(--job); stroke-width: 20; }
+  .chart-dumbbell circle { stroke: currentColor; stroke-width: 7; fill: var(--bg); }
+  .chart-dumbbell .RR { fill: currentColor; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .chart-dumbbell line {
+      stroke-dasharray: 1; animation: dumbbell-gap .75s ease-in-out var(--delay) both;
+    }
+  }
+  @keyframes dumbbell-gap { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>
+<section class="slide" id="espera-total" data-dense>
+  <p class="kicker">Simulación · Espera total por proceso (ms)</p>
+  <h1 class="title sm">Con round robin, solo A espera más</h1>
+  <figure class="chart-dumbbell">
+    <svg viewBox="0 0 1640 560" role="img" aria-label="Espera total en milisegundos. De FCFS a round robin (RR), A pasa de 0 a 4, B de 6 a 2 y C de 8 a 4. A espera 4 más; B y C, 4 menos cada uno.">
+      <path class="grid" d="M300 75V548 M550 75V548 M800 75V548 M1050 75V548 M1300 75V548"/>
+      <path stroke="currentColor" stroke-width="4" d="M0 75H1640"/>
+      <text x="110" y="50">Proceso</text>
+      <g class="ticks">
+        <text x="300" y="50">0</text><text x="550" y="50">2</text><text x="800" y="50">4</text>
+        <text x="1050" y="50">6</text><text x="1300" y="50">8</text>
+      </g>
+      <text x="1510" y="50">RR − FCFS</text>
+      <g aria-label="A" transform="translate(0 192)" style="--job:var(--a1); --delay:.35s">
+        <text class="job" x="110" y="12">A</text>
+        <line x1="300" x2="800" pathLength="1"/>
+        <circle class="FCFS" cx="300" r="22"/><circle class="RR" cx="800" r="22"/>
+        <text x="300" y="-42">FCFS 0</text><text x="800" y="-42">RR 4</text>
+        <text class="delta" x="1510" y="12">+4</text>
+      </g>
+      <g aria-label="B" transform="translate(0 350)" style="--job:var(--a2); --delay:1.3s">
+        <text class="job" x="110" y="12">B</text>
+        <line x1="1050" x2="550" pathLength="1"/>
+        <circle class="FCFS" cx="1050" r="22"/><circle class="RR" cx="550" r="22"/>
+        <text x="1050" y="-42">FCFS 6</text><text x="550" y="-42">RR 2</text>
+        <text class="delta" x="1510" y="12">−4</text>
+      </g>
+      <g aria-label="C" transform="translate(0 508)" style="--job:var(--a3); --delay:2.25s">
+        <text class="job" x="110" y="12">C</text>
+        <line x1="1300" x2="800" pathLength="1"/>
+        <circle class="FCFS" cx="1300" r="22"/><circle class="RR" cx="800" r="22"/>
+        <text x="1300" y="-42">FCFS 8</text><text x="800" y="-42">RR 4</text>
+        <text class="delta" x="1510" y="12">−4</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">Simulación: A, B y C llegan en ese orden en el instante 0, con ráfagas de 6, 2 y 2 ms. Sin costo de cambio. En FCFS (círculo vacío) se atienden por orden de llegada. En round robin (círculo lleno), cada turno dura hasta 2 ms. A arranca de inmediato, pero vuelve a la cola y espera de 2 a 6 ms. Contamos toda la espera, no solo la previa al primer turno.</aside>
+</section>

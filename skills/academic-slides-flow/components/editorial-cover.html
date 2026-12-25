@@ -1,0 +1,102 @@
+<!-- component: editorial-cover | deck, every theme
+     Distribution: custom .alt. Three simultaneous requests, no winner yet.
+     When repeating the illustration, rename its IDs and hrefs together. -->
+<style>
+  .slide.editorial-cover {
+    --signal: color-mix(in srgb, var(--a1) 62%, var(--alt-fg));
+    --alloy: color-mix(in srgb, var(--alt-fg) 32%, var(--alt-bg));
+    display: grid; grid-template-columns: 44% 56%; gap: 0; align-items: center;
+  }
+  .editorial-cover h1 {
+    margin: 44px 0 48px; font: var(--dw) 146px/.98 var(--display);
+    letter-spacing: -.045em; white-space: nowrap;
+  }
+  .editorial-cover .subject {
+    font: 600 29px/1.25 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .editorial-cover .premise { font-size: 36px; max-width: 600px; }
+  .editorial-cover svg {
+    width: 100%; fill: var(--alt-bg); stroke: currentColor; stroke-width: 4;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .editorial-cover .metal { fill: var(--alloy); }
+  .editorial-cover .contact { fill: currentColor; stroke: var(--alt-bg); }
+  .editorial-cover .copper { color: var(--signal); stroke: currentColor; }
+  .editorial-cover text {
+    font: 700 52px var(--mono); fill: currentColor; text-anchor: middle; stroke: none;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .editorial-cover.active .requests {
+      animation: ec-arrive 1.45s .55s ease-out backwards;
+    }
+    @keyframes ec-arrive { from { stroke-dasharray: 0 500; } to { stroke-dasharray: 500 500; } }
+  }
+</style>
+<section class="slide alt editorial-cover" id="turno-de-cpu">
+  <header>
+    <p class="subject">Sistemas operativos</p>
+    <h1>¿Cuándo<br> le toca<br> a C?</h1>
+    <p class="premise">Una CPU. Tres procesos.<br>Los tres llegan a la vez.</p>
+  </header>
+  <svg viewBox="0 0 960 840" role="img" aria-label="A, B y C solicitan la misma CPU en el instante 0.">
+    <defs>
+      <!-- A fan of traces from the die to the edge of each ceramic layer. -->
+      <g id="ec-fan" fill="none" stroke-width="3">
+        <path d="M-98 -98l-65 -65v-18M-83 -99l-44 -44v-38M-69 -99l-22 -22v-60M-54 -99v-82M-18 -99v-82"/>
+        <path d="M18 -99v-82M54 -99v-82M69 -99l22 -22v-60M83 -99l44 -44v-38M98 -98l65 -65v-18"/>
+        <path d="M-144 -117v-18l-35 -35M-119 -99l-55 -55M144 -117v-18l35 -35M119 -99l55 -55"/>
+        <path d="M-36 -179v32l-7 7v16M36 -179v32l7 7v16M0 -179v54"/>
+        <circle cx="-43" cy="-119" r="5"/><circle cx="43" cy="-119" r="5"/><circle cy="-120" r="5"/>
+        <path d="M-176 -190h352" stroke-width="11" stroke-dasharray="6 12"/>
+      </g>
+      <g id="ec-pin">
+        <path class="metal" d="M0 0v49l10 6V6Z"/>
+        <path class="contact" d="M10 6v49l10 -6V0Z" stroke-width="2"/>
+      </g>
+      <g id="ec-bank">
+        <use href="#ec-pin"/><use href="#ec-pin" x="32" y="17.6"/>
+        <use href="#ec-pin" x="64" y="35.2"/><use href="#ec-pin" x="96" y="52.8"/>
+      </g>
+      <g id="ec-pins">
+        <use href="#ec-bank"/><use href="#ec-bank" x="128" y="70.4"/><use href="#ec-bank" x="256" y="140.8"/>
+      </g>
+      <g id="ec-die">
+        <rect x="-91" y="-91" width="84" height="84" rx="6"/>
+        <path class="metal" d="M-82 -82h40v40h-40zM-34 -82h17v65h-17z"/>
+        <path d="M-82 -32h40M-82 -24h40M-82 -16h40M-74 -74h24v24h-24Z" fill="none" stroke-width="3"/>
+      </g>
+    </defs>
+    <g fill="none" stroke="var(--alloy)" stroke-width="3">
+      <path d="M53 225l302 -166h113l64 -35M69 238L367 74h113l64 -35M85 251L379 89h113l64 -35"/>
+      <path d="M649 135l69 -38 184 101M669 146l49 -27 184 101M689 157l29 -16 184 101"/>
+      <circle cx="532" cy="24" r="7"/><circle cx="544" cy="39" r="7"/><circle cx="556" cy="54" r="7"/>
+      <path d="M915 410L659 551v86l-259 142M915 432L679 562v86L420 790M915 454L699 573v86L440 801"/>
+      <circle cx="400" cy="779" r="7"/><circle cx="420" cy="790" r="7"/><circle cx="440" cy="801" r="7"/>
+    </g>
+    <path class="metal" opacity=".45" stroke="none" d="M64 432l426 -234 426 234 -426 234Z"/>
+    <g class="copper" fill="none" stroke-width="10">
+      <path class="requests" d="M78 550l236 -130M184 609l236 -130M290 668l236 -130"/>
+      <circle cx="78" cy="550" r="14"/><circle cx="184" cy="609" r="14"/><circle cx="290" cy="668" r="14"/>
+    </g>
+    <text x="78" y="630">A</text><text x="184" y="689">B</text><text x="290" y="748">C</text>
+    <use href="#ec-pins" x="103" y="353"/><use href="#ec-pins" transform="translate(877 353) scale(-1 1)"/>
+    <path class="metal" d="M90 308v46l400 220 400 -220v-46Z"/>
+    <path d="M90 333l400 220 400 -220M490 528v46" fill="none"/>
+    <g transform="matrix(1 .55 -1 .55 490 308)">
+      <rect x="-200" y="-200" width="400" height="400" rx="6"/>
+      <g class="copper">
+        <use href="#ec-fan"/><use href="#ec-fan" transform="rotate(90)"/>
+        <use href="#ec-fan" transform="rotate(180)"/><use href="#ec-fan" transform="rotate(270)"/>
+      </g>
+      <rect x="-110" y="-110" width="220" height="220" rx="8"/>
+    </g>
+    <path class="metal" d="M270 263v45l220 121 220 -121v-45Z"/>
+    <path d="M270 285l220 121 220 -121M490 384v45" fill="none"/>
+    <g transform="matrix(1 .55 -1 .55 490 263)">
+      <rect x="-110" y="-110" width="220" height="220" rx="8"/>
+      <use href="#ec-die"/><use href="#ec-die" transform="rotate(90)"/>
+      <use href="#ec-die" transform="rotate(180)"/><use href="#ec-die" transform="rotate(270)"/>
+    </g>
+  </svg>
+  <aside class="notes">Una CPU. A, B y C llegan en ese orden en el instante 0 y necesitan 6, 2 y 2 ms, respectivamente. ¿Cuándo recibe C su primer turno? Comparar FCFS con round robin de 2 ms, sin costo de cambio.</aside>
+</section>

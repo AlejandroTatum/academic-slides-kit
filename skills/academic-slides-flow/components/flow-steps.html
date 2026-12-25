@@ -1,0 +1,55 @@
+<!-- component: flow-steps | deck, every theme
+     A process as numbered steps with arrows. Default 3; up to 5 fit the canvas.
+     Each label is 1-2 words plus an optional guiding line (.desc, up to 6 words). The transitions are spoken, in .notes.
+     State (optional): replace the .dot of EVERY step with <svg class="state" width="240" height="170"> showing the same object
+     as it is at that point; only its mark (.tone) changes. Center the object at x 120: arrows and return paths aim there.
+     To adapt it, draw what your process transforms (a file, a sample, a request) once, copy it and edit the mark.
+     Return path (optional, with .dot or .state): <span class="back" style="--back: 1"> as last child of the step the path
+     leaves from; --back is how many steps it goes back and its text (up to 3 words) is what triggers it. One per row.
+     For four activities that always repeat in full use cycle-grid; here the way back is one transition of the process.
+     Distributions: top (demo) and center with up to 5 steps; split and split rev with up to 3. -->
+<style>
+  :where(.flow-steps) { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 96px; }
+  :where(.flow-steps li) { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; font-size: 46px; font-weight: 600; text-align: center; }
+  :where(.flow-steps .dot) { width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; background: var(--a1);
+    color: var(--dot-fg, var(--bg)); font-family: var(--display); font-weight: var(--dw); font-size: 80px; }
+  :where(.flow-steps li:nth-child(3n+2) .dot) { background: var(--a2); }
+  :where(.flow-steps li:nth-child(3n) .dot) { background: var(--a3); }
+  :where(.flow-steps .desc) { margin: -12px 0 0; max-width: 460px; font-size: 34px; font-weight: 400; line-height: 1.25; color: inherit; opacity: .78; }
+  :where(.flow-steps li:not(:last-child))::after { content: "→"; position: absolute; right: -48px; top: 38px; transform: translateX(50%);
+    font-size: 80px; line-height: 1; color: var(--muted); }
+  :where(.flow-steps .state) { display: block; fill: var(--bg); stroke: var(--fg); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  :where(.flow-steps .state .tone) { fill: var(--a1); }
+  :where(.flow-steps li:nth-child(3n+2) .state .tone) { fill: var(--a2); }
+  :where(.flow-steps li:nth-child(3n) .state .tone) { fill: var(--a3); }
+  :where(.flow-steps .state .steel) { fill: color-mix(in srgb, var(--fg) 18%, var(--bg)); }
+  :where(.flow-steps .state .ink) { fill: var(--fg); }
+  /* The way back leaves the top of its step and lands on the top of an earlier one: 96px is the gap of the row. */
+  :where(.flow-steps:has(.back)) { padding-top: 164px; }
+  :where(.flow-steps .back) { position: absolute; right: calc(50% - 5px); bottom: calc(100% + 14px); width: calc(var(--back, 1) * (100% + 96px) + 10px); padding-bottom: 100px;
+    display: flex; justify-content: center; font-size: 36px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  :where(.flow-steps .back)::before { content: ""; position: absolute; inset: auto 0 0; height: 82px; border: 10px solid currentColor; border-bottom: 0; }
+  :where(.flow-steps .back)::after { content: ""; position: absolute; left: -19px; bottom: -10px; width: 48px; height: 38px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  /* Next to a state or a return path the arrows of any theme become the same solid line, so both directions read as one circuit. */
+  .flow-steps:has(.state, .back) > li:not(:last-child)::after { content: ""; top: 61px; width: 92px; height: 48px; border-radius: 0; color: inherit; background: currentColor;
+    clip-path: polygon(0 19px, 54px 19px, 54px 0, 100% 50%, 54px 100%, 54px 29px, 0 29px); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .flow-steps .back { animation: fs-back .8s ease-in-out 1.4s backwards; }
+    @keyframes fs-back { from { clip-path: inset(-10px -10px -10px 100%); } to { clip-path: inset(-10px -10px -10px -20px); } }
+  }
+</style>
+<section class="slide" id="ciclo" data-dense>
+  <p class="kicker">03 · Round robin</p>
+  <h1 class="title sm">Si vence el turno, vuelve a la cola</h1>
+  <ol class="flow-steps">
+    <!-- Being created: the window is still an outline. -->
+    <li><svg class="state" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true"><path stroke-dasharray="14 11" d="M55 15h130v140H55Z"/><path class="tone" d="M107 62h26v24h24v26h-24v24h-26v-24H83V86h24Z"/></svg>Nuevo<p class="desc">Pendiente de admisión</p></li>
+    <!-- Ready: at the front of the queue, on pause. -->
+    <li><svg class="state" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true"><path class="steel" d="M9 15h110v140H9Z"/><path class="steel" d="M9 45h110"/><path class="steel" d="M32 15h110v140H32Z"/><path class="steel" d="M32 45h110"/><path d="M55 15h130v140H55Z"/><path class="steel" d="M55 15h130v30H55Z"/><path class="tone" d="M89 67h23v66H89Zm39 0h23v66h-23Z"/></svg>Listo<p class="desc">Solo espera la CPU</p></li>
+    <!-- Running: seated on the chip. -->
+    <li><svg class="state" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true"><path class="ink" stroke="none" d="M6 28h228v16H6zm0 33h228v16H6zm0 33h228v16H6zm0 33h228v16H6z"/><path class="steel" d="M29 3h182v164H29Z"/><path d="M55 15h130v140H55Z"/><path class="steel" d="M55 15h130v30H55Z"/><path class="tone" d="M96 62l58 38-58 38Z"/></svg>Ejecución<p class="desc">Puede terminar antes del límite</p><span class="back" style="--back: 1">Vence el quantum</span></li>
+    <!-- Finished. -->
+    <li><svg class="state" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true"><path d="M55 15h130v140H55Z"/><path class="steel" d="M55 15h130v30H55Z"/><path class="tone" d="M77 100l17-17 18 18 34-39 18 15-51 59Z"/></svg>Terminado<p class="desc">Deja libres sus recursos</p></li>
+  </ol>
+  <aside class="notes">En round robin, el planificador elige al primer proceso de la cola de listos. La flecha de regreso se aplica solo si, al vencer el quantum, el proceso sigue en ejecución y aún tiene trabajo: vuelve al final de la cola. Si se bloquea antes, queda fuera de la cola hasta que ocurra el evento que espera.</aside>
+</section>

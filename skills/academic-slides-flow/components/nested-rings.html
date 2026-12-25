@@ -1,0 +1,45 @@
+<!-- component: nested-rings | deck, every theme
+     Concepts as nested circles: the outer ring contains the
+     inner ones, a dashed outer line is the process that crosses them all. Circles use --a2 (outer),
+     --a1 (middle), --a3 (inner); the .rings-key repeats each layer with the same swatch and a
+     short guiding line (.desc, up to 6 words). SVG text is decoration; the key carries the words.
+     Distribution: top (default, demo). -->
+<style>
+  :where(.nested-rings) { flex: 1; min-height: 0; display: grid; grid-template-columns: 620px 1fr; gap: 120px; align-items: center; }
+  :where(.nested-rings svg) { display: block; width: 100%; height: auto; max-height: 600px; overflow: visible; }
+  :where(.nested-rings .r-dcu) { fill: none; stroke: var(--fg); stroke-width: 3; stroke-dasharray: 10 10; }
+  :where(.nested-rings .r-cx) { fill: color-mix(in srgb, var(--a2) 18%, var(--bg)); stroke: var(--a2); stroke-width: 4; }
+  :where(.nested-rings .r-ux) { fill: color-mix(in srgb, var(--a1) 22%, var(--bg)); stroke: var(--a1); stroke-width: 4; }
+  :where(.nested-rings .r-in) { fill: color-mix(in srgb, var(--a3) 12%, var(--bg)); stroke: var(--a3); stroke-width: 4; }
+  :where(.nested-rings .lbl) { font-family: var(--display); font-weight: var(--dw); fill: var(--fg); text-anchor: middle; }
+  :where(.nested-rings .sub) { font-family: var(--mono); font-weight: 600; letter-spacing: .08em; fill: var(--fg); text-anchor: middle; }
+  :where(.rings-key) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; }
+  :where(.rings-key li) { display: grid; grid-template-columns: 72px 1fr; column-gap: 28px; align-items: center; font-size: 48px; font-weight: 600; }
+  :where(.rings-key .sw) { grid-row: span 2; width: 72px; height: 72px; border-radius: 50%; background: var(--a2); }
+  :where(.rings-key li:nth-child(2) .sw) { background: var(--a1); }
+  :where(.rings-key li:nth-child(3) .sw) { background: var(--a3); }
+  :where(.rings-key .desc) { margin: 0; font-size: 34px; font-weight: 400; opacity: .8; }
+</style>
+<section class="slide" id="mapa">
+  <p class="kicker">El mapa · qué contiene a qué</p>
+  <h1 class="title sm">CX contiene a UX, y UX a la UI</h1>
+  <div class="nested-rings">
+    <svg viewBox="0 0 400 432" role="img" aria-label="Círculos concéntricos: el DCU rodea a la CX, que contiene a la UX, que contiene a la UI y la usabilidad">
+      <circle class="r-dcu" cx="200" cy="200" r="196"/>
+      <circle class="r-cx" cx="200" cy="200" r="174"/>
+      <circle class="r-ux" cx="200" cy="200" r="122"/>
+      <circle class="r-in" cx="200" cy="200" r="66"/>
+      <text class="lbl" x="200" y="58" font-size="30">CX</text>
+      <text class="lbl" x="200" y="112" font-size="28">UX</text>
+      <text class="lbl" x="200" y="204" font-size="30">UI</text>
+      <text class="sub" x="200" y="228" font-size="13">+ USABILIDAD</text>
+      <text class="sub" x="200" y="426" font-size="15">DCU · EL PROCESO QUE LO RODEA</text>
+    </svg>
+    <ul class="rings-key">
+      <li class="fx"><span class="sw"></span>CX<p class="desc">Toda la relación con la empresa</p></li>
+      <li class="fx"><span class="sw"></span>UX<p class="desc">La experiencia con el producto</p></li>
+      <li class="fx"><span class="sw"></span>UI y usabilidad<p class="desc">Se ve y funciona</p></li>
+    </ul>
+  </div>
+  <aside class="notes">UI y UX no son sinónimos: son capas anidadas. La CX es todo lo que la persona vive con la empresa; la UX, su experiencia con el producto; adentro están la usabilidad y la UI. El DCU es el proceso que atraviesa todas las capas.</aside>
+</section>

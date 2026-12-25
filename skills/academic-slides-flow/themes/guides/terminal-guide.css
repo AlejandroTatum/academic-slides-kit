@@ -1,0 +1,129 @@
+/* Terminal A4 cue sheet. Independent of the Terminal deck and Metro guide. */
+@page terminal-guide { size: A4; margin: 0 }
+
+body.terminal-guide {
+  --paper: #F4F4F7;
+  --ink: #17181C;
+  --bg: #0B0F0C;
+  --fg: #D7FFD9;
+  --muted: #6FA77A;
+  --a1: #39FF88;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+  --gutter: clamp(20px, 6vw, 52px);
+  --label: 700 14px/1.4 var(--mono);
+  --title-ink: var(--paper);
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 var(--body);
+}
+
+.terminal-guide .tg-sheet,
+.terminal-guide .tg-sheet * { box-sizing: border-box }
+.terminal-guide .tg-sheet :where(h1, h2, p, figure, dl, dd) { margin: 0 }
+.terminal-guide .tg-sheet {
+  width: min(100%, 210mm);
+  min-height: 297mm;
+  margin: auto;
+  background: var(--paper);
+}
+.terminal-guide :is(.tg-header, .tg-script, .tg-footer) { padding-inline: var(--gutter) }
+.terminal-guide .tg-header {
+  padding-block: 26px 32px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.terminal-guide :is(.tg-status, .tg-cue, .tg-reading dt, .tg-readout-caption, .tg-pause, .tg-footer) {
+  font: var(--label);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.terminal-guide .tg-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  border-bottom: 1px solid var(--muted);
+  padding-bottom: 12px;
+}
+.terminal-guide .tg-live::before {
+  content: '';
+  display: inline-block;
+  width: .58em;
+  height: .58em;
+  margin-right: .65em;
+  background: var(--a1);
+  border-radius: 50%;
+  vertical-align: .06em;
+}
+.terminal-guide .tg-title {
+  margin-block: 20px;
+  color: var(--title-ink);
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.terminal-guide .tg-readout-panel { border: 1px solid var(--muted) }
+.terminal-guide .tg-readout-caption { padding: 8px 14px; border-bottom: 1px solid var(--muted) }
+.terminal-guide .tg-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.terminal-guide .tg-reading { padding: 9px clamp(10px, 3vw, 24px) 15px }
+.terminal-guide .tg-reading + .tg-reading { border-left: 1px solid var(--muted) }
+.terminal-guide .tg-reading dd {
+  color: var(--a1);
+  font: 700 clamp(52px, 12vw, 92px)/1.04 var(--mono);
+  letter-spacing: -.085em;
+}
+.terminal-guide .tg-unit { font-size: .55em; vertical-align: .32em; letter-spacing: -.04em }
+
+.terminal-guide .tg-script { padding-block: 23px 26px }
+.terminal-guide .tg-key { margin-bottom: 17px; font-size: 15px }
+.terminal-guide .tg-cue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 5px;
+}
+.terminal-guide .tg-time { font-size: 15px; letter-spacing: 0 }
+.terminal-guide .tg-spoken {
+  max-width: 48ch;
+  font-size: clamp(20px, 3vw, 25px);
+  line-height: 1.35;
+  letter-spacing: -.016em;
+}
+.terminal-guide .tg-pause { display: flex; align-items: center; gap: 12px; margin-block: 12px }
+.terminal-guide .tg-pause::after { content: ''; flex: 1; border-top: 1px dashed currentColor }
+.terminal-guide .tg-beat + .tg-beat { margin-top: 16px }
+.terminal-guide .tg-beat.tg-close {
+  margin-top: 20px;
+  padding: 12px 16px 15px;
+  border: solid var(--ink);
+  border-width: 1px 1px 1px 5px;
+}
+.terminal-guide .tg-close .tg-spoken { font-size: clamp(23px, 3.5vw, 30px); line-height: 1.2 }
+.terminal-guide .tg-footer { border-top: 1px solid var(--ink); padding-block: 10px 13px }
+
+@media screen and (max-width: 420px) {
+  .terminal-guide :is(.tg-reading dt, .tg-readout-caption) { letter-spacing: 0 }
+  .terminal-guide .tg-reading { padding-inline: 10px }
+}
+
+@media print {
+  body.terminal-guide {
+    --bg: transparent;
+    --paper: #FFF;
+    --fg: var(--ink);
+    --a1: var(--ink);
+    --muted: var(--ink);
+    --title-ink: var(--ink);
+    --gutter: 15mm;
+  }
+  .terminal-guide .tg-sheet { page: terminal-guide; width: 210mm; min-height: 0; padding-block: 10mm }
+  .terminal-guide .tg-header { padding-block: 0 4mm }
+  .terminal-guide .tg-title { font-size: 34pt; margin-block: 4mm }
+  .terminal-guide .tg-reading dd { font-size: 48pt }
+  .terminal-guide .tg-script { padding-block: 4mm }
+  .terminal-guide .tg-spoken { max-width: none; font-size: 17pt }
+  .terminal-guide .tg-close .tg-spoken { font-size: 21pt }
+}

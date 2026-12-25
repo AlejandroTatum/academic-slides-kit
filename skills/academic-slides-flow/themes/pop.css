@@ -1,0 +1,128 @@
+/* Theme pop — comic halftone, thick outlines, hard shadows. Waking up the room, dynamics.
+   Link after deck-base.css. a1 red, a2 blue, a3 ink. */
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow"; src: url(../assets/fonts/barlow-800.woff2) format("woff2"); font-weight: 800; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #FFE14D; --fg: #111111; --muted: #3A3A3A;
+  --a1: #FF3B30; --a2: #0057FF; --a3: #111111;
+  --a1-ink: #BE160C; --a2-ink: #0048D6; --dot-fg: #FFFFFF;
+  --alt-bg: #FF3B30; --alt-fg: #FFFFFF;
+  --display: "Barlow", sans-serif; --body: "Barlow", sans-serif; --mono: "Barlow", sans-serif;
+  --dw: 800; --tt: uppercase; --ls: -0.01em;
+  --motion: pop;
+}
+.slide { background-image: radial-gradient(#00000026 3px, transparent 3.5px); background-size: 26px 26px; }
+p { font-weight: 700; }
+.kicker { align-self: flex-start; background: #111; color: #FFE14D; padding: 10px 22px; font-weight: 800; letter-spacing: .18em; }
+.title { align-self: flex-start; background: #fff; color: #111; border: 8px solid #111; padding: 20px 44px;
+  box-shadow: 16px 16px 0 #111; transform: rotate(-1.5deg); }
+.title.sm { font-size: 72px; padding: 14px 34px; } /* the boxed title eats height: keep dense slides on budget */
+.slide.center > :is(.kicker, .title) { align-self: center; } /* a centered composition centers its header too */
+.icon-row li { background: #fff; color: #111; border: 7px solid #111; box-shadow: 12px 12px 0 #111; padding: 40px 20px; }
+.flow-steps .dot, .recap .dot { border: 7px solid #111; box-shadow: 10px 10px 0 #111; color: #fff !important; }
+.big-number .num { color: var(--a1); /* the ink outline makes it readable */ -webkit-text-stroke: 8px #111; text-shadow: 14px 14px 0 #111; }
+.icon-row .icon { background: none; padding: 20px; } /* the card is the tile */
+/* Solid comic cards: every card-like component is a white panel with ink outline and hard shadow;
+   the category color stays as a thick top band. */
+.deck-case-map .case-node, .deck-compare .compare-side, .stat-cards li, .stair-steps li {
+  background: #fff; color: #111; border: 7px solid #111; border-radius: 0; box-shadow: 12px 12px 0 #111; }
+.deck-case-map .case-node { border-top: 24px solid var(--node); }
+.deck-compare .compare-side { border-top: 24px solid var(--side); }
+.stair-steps li { border-top: 24px solid var(--k); }
+.stat-cards li.k1 { border-top: 24px solid var(--a1); } .stat-cards li.k2 { border-top: 24px solid var(--a2); } .stat-cards li.k3 { border-top: 24px solid var(--a3); }
+.deck-case-map .case-link::after { color: #111; }
+.rail-timeline .pt { border: 7px solid #111; box-shadow: 8px 8px 0 #111; color: #fff; }
+.rail-timeline .chip { background: #fff; border: 5px solid #111; color: #111; box-shadow: 6px 6px 0 #111; }
+.rail-timeline .node:not(:last-child)::before { background: #111; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: #111; }
+/* Icon tiles as solid stickers, same language as the numbered dots. */
+.icon-row .icon { width: 120px; height: 120px; padding: 34px; border-radius: 50%; background: var(--a1); stroke: #fff; stroke-width: 2.25;
+  border: 7px solid #111; box-shadow: 10px 10px 0 #111; }
+.icon-row li:nth-child(3n+2) .icon { background: var(--a2); }
+.icon-row li:nth-child(3n) .icon { background: var(--a3); }
+/* Nested rings as comic stickers: ink outlines and a hard shadow on the whole drawing. */
+.nested-rings .r-cx, .nested-rings .r-ux, .nested-rings .r-in { filter: drop-shadow(8px 8px 0 #111); }
+.nested-rings .r-cx, .nested-rings .r-ux, .nested-rings .r-in { stroke: #111; stroke-width: 5; }
+.nested-rings .r-cx { fill: #fff; } .nested-rings .r-ux { fill: #FFB3AD; } .nested-rings .r-in { fill: #A8C4FF; }
+.rings-key .sw { border: 6px solid #111; box-shadow: 6px 6px 0 #111; }
+.rings-key li:nth-child(1) .sw { background: #fff; } .rings-key li:nth-child(2) .sw { background: #FFB3AD; } .rings-key li:nth-child(3) .sw { background: #A8C4FF; }
+/* Cycle grid: white comic cards with the step color as a thick left band; the hub is an ink sticker. */
+.cycle-grid .cyc { background: #fff; color: #111; border: 7px solid #111; border-left: 24px solid var(--k); box-shadow: 12px 12px 0 #111; }
+.cycle-grid .n { border: 6px solid #111; color: #fff; }
+.cycle-grid .out { background: #FFE14D; border-color: #111; }
+.cycle-grid .cyc::after { color: #111; }
+.cycle-grid .hub { background: #111; color: #FFE14D; border: 8px solid #fff; box-shadow: 10px 10px 0 #111; }
+/* Extension (T3): the same comic language for the components the cards above do not reach yet. */
+.pipeline-flow .stage, .stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  background: #fff; color: #111; border: 7px solid #111; border-radius: 0; box-shadow: 12px 12px 0 #111; }
+.pipeline-flow .stage { border-top: 24px solid var(--node); }
+.pipeline-flow .stage.pass { background: var(--node); color: #fff; }
+.pipeline-flow .stage + .stage::before { border-left-color: #111; }
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-left: 24px solid var(--k); }
+.stair-steps .n { -webkit-text-stroke: 3px #111; }
+.flow-steps li:not(:last-child)::after, .cycle-grid .cyc::after { color: #111; }
+.avatar-cards li { background: #fff; color: #111; border: 6px solid #111; box-shadow: 8px 8px 0 #111; }
+.avatar-cards .avatar { border: 5px solid #111; color: #fff; }
+.avatar-cards .meter { border: 4px solid #111; height: 24px; }
+.scatter-cards .paper { border: 6px solid #111; border-radius: 0; box-shadow: 12px 12px 0 #111; }
+/* Small labels: ink on the red bars. */
+.demo-script:is([style*="--k: var(--a1)"], [style*="--k:var(--a1)"]), :is(.demo-cmd, .sheet-frame, .browser-frame, .terminal-frame):is(.k1, :is([style*="--k: var(--a1)"], [style*="--k:var(--a1)"])), .sheet-frame:not(.k2, .k3, :is([style*="--k: var(--a2)"], [style*="--k:var(--a2)"]), :is([style*="--k: var(--a3)"], [style*="--k:var(--a3)"])), .slide.block-split[style*="--a1"] > :is(.block-panel, .foot) { --dot-fg: #111; }
+.sheet-frame:not(.k2, .k3, :is([style*="--k: var(--a2)"], [style*="--k:var(--a2)"]), :is([style*="--k: var(--a3)"], [style*="--k:var(--a3)"])) .legend .pin, .alt.editorial-cover .subject { color: #111; }
+.slide.block-split > .block-panel > .kicker.block-role { color: #FFE14D; } /* the kicker is an ink chip on any panel */
+.chart-bars .bar.hi :is(.val, .cat) { color: var(--a1-ink); }
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border: 7px solid #111; border-radius: 0; box-shadow: 14px 14px 0 #111; }
+.demo-link, .demo-script .expect, .rail-timeline .chip, .cycle-grid .out, .deck-case-map .case-tag, .block-role { border-radius: 0; }
+.demo-link { border: 6px solid #111; box-shadow: 8px 8px 0 #111; color: #fff; }
+.pin { border: 4px solid #111; color: #fff; }
+.terminal-frame .pin { color: #111; }
+.quiz-choice button { background: #fff; color: #111; border: 7px solid #111; border-radius: 0; box-shadow: 10px 10px 0 #111; }
+.quiz-choice .key { border: 5px solid #111; color: #fff; }
+/* Code: a white panel with a red band and yellow highlighter on the key lines. */
+.deck-annotated-code .code-block { background: #fff; color: #111; border: 7px solid #111; border-left: 24px solid var(--a1); box-shadow: 12px 12px 0 #111; }
+.deck-annotated-code .code-block .hl { background: #FFE14D; }
+.deck-annotated-code .code-note::before { border: 6px solid #111; box-shadow: 6px 6px 0 #111; color: #fff; }
+/* Figure: fat strokes with a hard ink shadow; foot page as an ink sticker. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 10; stroke-linejoin: round; }
+.figure-full svg:where(:not(.mascot)) rect { fill: #fff; filter: drop-shadow(8px 8px 0 #111); }
+.figure-full svg:where(:not(.mascot)) text { font-weight: 800; text-transform: uppercase; }
+.foot { color: #111; }
+.foot .page { padding: 6px 18px; background: #111; color: #FFE14D; }
+/* .alt is the red slide (--alt-bg equals --a1): remap the three categories and muted to colors that read on red,
+   so accent text, chart marks and callouts never vanish. a1 yellow, a2 white, a3 ink. */
+.alt { --a1: #FFE14D; --a2: #FFFFFF; --a3: #111111; --muted: #4A0E0A; --dot-fg: #111111;
+  --a1-ink: #3A0500; --a2-ink: #00124D; --a3-ink: #111111; } /* only dark tones reach 4.5:1 on this red */
+.alt .lead { opacity: 1; color: #111111; } /* white on red is 3.5:1 */
+.alt .title .a { color: #FF3B30; } /* the title is a white box even on red */
+.alt .flow-steps .dot, .alt .recap .dot { color: #111 !important; }
+.alt .flow-steps li:nth-child(3n) .dot, .alt .recap li:nth-child(3n) .dot { color: #fff !important; }
+
+/* Comic strip: every step is an inked panel with a color field behind the drawing; the arrow is a sticker over the gutter. */
+.flow-steps:has(.state) { padding-inline: 40px 52px; } /* room for the panels and their shadow */
+.flow-steps:has(.state) > li { --field: #FFB3AD; padding: 30px 0 28px; color: #111; font: 800 48px/1.1 var(--display); text-transform: uppercase; }
+.flow-steps:has(.state) > li:nth-child(3n+2) { --field: #A8C4FF; }
+.flow-steps:has(.state) > li:nth-child(3n) { --field: #FFE14D; }
+.flow-steps:has(.state) > li::before { content: ""; position: absolute; z-index: -1; inset: 0 -32px; border: 7px solid #111; box-shadow: 12px 12px 0 #111;
+  background: linear-gradient(var(--field) 0 206px, #111 206px 213px, #fff 213px); }
+.flow-steps:has(.state) > li:nth-child(odd)::before { transform: rotate(-1deg); }
+.flow-steps:has(.state) > li:nth-child(even)::before { transform: rotate(.8deg); }
+.flow-steps .state { fill: #fff; }
+.alt .flow-steps .state { --a1: #FF3B30; --a2: #0057FF; } /* the panels stay white on red: the marks keep their colors */
+.flow-steps .state .steel { fill: #C9C9C9; }
+.slide .flow-steps:has(.state) > li:not(:last-child)::after { z-index: 1; top: 74px; width: 84px; height: 84px; border-radius: 50%; clip-path: none;
+  background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cpath fill='%23FFE14D' d='M18 35h24V21l27 21-27 21V49H18Z'/%3E%3C/svg%3E"); }
+.flow-steps:has(.state) .back { font-size: 40px; }
+.flow-steps:has(.state) .desc { padding-inline: 4px; font: 700 34px/1.2 var(--body); text-transform: none; opacity: 1; }
+
+/* Comic page: a wide first panel, the other two share the row below; the number is a sticker on the corner. */
+.recap-close .recap:has(.claim) { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 36px; padding: 24px 12px 12px 24px; }
+.recap-close .recap > li:has(.claim) { --field: #FFB3AD; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
+  padding: 34px 28px 28px 92px; border: 7px solid #111; box-shadow: 12px 12px 0 #111; background: linear-gradient(90deg, var(--field) 0 56px, #111 56px 63px, #fff 63px); color: #111; }
+.recap-close .recap > li:nth-child(3n+2) { --field: #A8C4FF; }
+.recap-close .recap > li:nth-child(3n) { --field: #FFE14D; }
+.recap-close .recap > li:is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+.recap-close .recap li:has(.claim) .dot { position: absolute; left: -31px; top: -31px; width: 96px; height: 96px; font-size: 52px; box-shadow: 6px 6px 0 #111; }
+.recap-close .recap .claim { align-self: auto; font-size: 58px; text-transform: uppercase; }
+.recap-close .recap li:first-child .claim { font-size: 78px; }
+.recap-close .recap .desc { font-size: 36px; font-weight: 700; color: #3A3A3A; }

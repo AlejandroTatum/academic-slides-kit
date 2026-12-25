@@ -1,0 +1,91 @@
+<!-- component: pipeline-flow | deck, every theme
+     One request travels a continuous track and changes state at every stage, not a bulleted process. Each .stage is a
+     card with a mono .tag (where it happens), a display .lbl (the stage or a status code) and an optional .desc.
+     On content slides labels never split a word: assets/fit picks the size where the longest one fits its column (not on .alt); only a
+     long machine .code may break.
+     Drawing (optional): give EVERY stage a last child .packet with the state of the same envelope at that stage, an
+     SVG .letter of 200x150 px resting on the track; add a fixed SVG .post of 300x220 px when something acts on it.
+     The envelope is neutral and only its mark (.tone) takes the stage color, so it reads as one object. On screen it
+     arrives stage by stage; print and reduced motion show all its states. Without .packet a triangle joins the cards.
+     Modifiers: .k1 .k2 .k3 color a stage by category (default a1); .pass fills the stage (the success exit);
+     .gate gives .lbl the size of a status code (add a .code line with the stable error code).
+     Sizes: .slim (one-line stages with a .pin, for a strip under a figure; no .packet) and .big (fills a closing slide).
+     3-5 stages; keep .lbl to 1-3 words. The transitions between stages are spoken, in .notes.
+     Distributions: center (demo), top. -->
+<style>
+  :where(.pipeline-flow) { align-self: stretch; list-style: none; margin: 0; padding: 0 12px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 64px; } /* 12px: corner ticks of the plano themes, or assets/fit counts them as overflow */
+  :where(.pipeline-flow .stage) { --node: var(--a1); --node-ink: var(--a1-ink, var(--a1)); position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 24px 30px;
+    border-top: 14px solid var(--node); background: color-mix(in srgb, var(--node) 10%, transparent); }
+  :where(.pipeline-flow .stage.k2) { --node: var(--a2); --node-ink: var(--a2-ink, var(--a2)); } :where(.pipeline-flow .stage.k3) { --node: var(--a3); --node-ink: var(--a3-ink, var(--a3)); }
+  :where(.pipeline-flow .stage + .stage)::before { content: ""; position: absolute; left: -48px; top: 50%; transform: translateY(-50%); width: 0; height: 0;
+    border-top: 22px solid transparent; border-bottom: 22px solid transparent; border-left: 30px solid var(--muted); }
+  :where(.pipeline-flow .tag) { font: 700 26px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--node-ink); }
+  :where(.pipeline-flow .lbl) { overflow-wrap: anywhere; font: var(--dw) 52px/1.05 var(--display); text-transform: var(--tt); letter-spacing: var(--ls); }
+  :where(.pipeline-flow .gate .lbl) { font-size: 128px; line-height: .95; color: var(--node-ink); }
+  :where(.pipeline-flow .desc) { font-size: 30px; line-height: 1.25; }
+  :where(.pipeline-flow .code) { font: 600 26px/1.2 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  :where(.pipeline-flow.slim) { gap: 56px; grid-auto-columns: auto; justify-content: space-between; }
+  :where(.pipeline-flow.slim .stage) { flex-direction: row; align-items: center; gap: 18px; padding: 12px 22px; border-top: 0; border-left: 10px solid var(--node); }
+  :where(.pipeline-flow.slim .stage .pin) { --pin: var(--node); flex: none; margin: 0; width: 44px; height: 44px; font-size: 26px; }
+  :where(.pipeline-flow.slim .lbl) { font-size: 38px; text-transform: none; white-space: nowrap; }
+  :where(.pipeline-flow.big .stage) { padding: 44px 40px 48px; gap: 20px; }
+  :where(.pipeline-flow.big .lbl) { font-size: 68px; }
+  :where(.pipeline-flow.big .desc) { font-size: 42px; }
+  :where(.pipeline-flow .stage.pass) { background: var(--node); color: var(--dot-fg, var(--bg)); }
+  :where(.pipeline-flow .stage.pass .tag, .pipeline-flow .stage.pass .lbl) { color: inherit; }
+  /* The track: each stage carries its stretch above the card, half a gap longer on both sides, so the stretches join. */
+  :where(.pipeline-flow .stage:has(.packet)) { margin-top: 268px; }
+  :where(.pipeline-flow .packet) { position: absolute; left: 0; right: 0; bottom: calc(100% + 48px); height: 220px; color: var(--fg); }
+  :where(.pipeline-flow .packet)::before { content: ""; position: absolute; left: -44px; right: -44px; bottom: 0; height: 30px;
+    background: color-mix(in srgb, var(--fg) 18%, var(--bg)); border-block: 5px solid var(--fg); }
+  :where(.pipeline-flow .stage:first-child .packet)::before { left: 0; }
+  :where(.pipeline-flow .stage:last-child .packet)::before { right: 0; }
+  :where(.pipeline-flow .stage + .stage .packet)::after { content: ""; position: absolute; left: -48px; bottom: -11px; width: 36px; height: 52px;
+    background: var(--fg); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  :where(.pipeline-flow .packet svg) { position: absolute; left: 50%; display: block; fill: var(--bg); stroke: var(--fg); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  :where(.pipeline-flow .packet .post) { bottom: 0; margin-left: -150px; }
+  :where(.pipeline-flow .packet .letter) { bottom: 28px; margin-left: -100px; }
+  :where(.pipeline-flow .stage:first-child .letter) { --from: 100px; } /* it enters at the start of the track */
+  :where(.pipeline-flow .packet .tone) { fill: var(--node); }
+  :where(.pipeline-flow .packet .steel) { fill: color-mix(in srgb, var(--fg) 18%, var(--bg)); }
+  :where(.pipeline-flow .packet .fine) { fill: none; stroke-width: 4; }
+  :where(.pipeline-flow .packet text) { font: 700 32px var(--mono); text-anchor: middle; fill: var(--fg); stroke: none; }
+  .pipeline-flow:has(.packet) .stage + .stage::before { content: none; } /* the track replaces the joint of any theme */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .pipeline-flow .letter { animation: pf-travel .9s ease-in-out .9s backwards; }
+    body:not(.print) .slide.active .pipeline-flow .stage:nth-child(2) .letter { animation-delay: 2s; }
+    body:not(.print) .slide.active .pipeline-flow .stage:nth-child(3) .letter { animation-delay: 3.1s; }
+    body:not(.print) .slide.active .pipeline-flow .stage:nth-child(4) .letter { animation-delay: 4.2s; }
+    body:not(.print) .slide.active .pipeline-flow .stage:nth-child(5) .letter { animation-delay: 5.3s; }
+    @keyframes pf-travel { from { left: var(--from, calc(-50% - 64px)); opacity: 0; } 15% { opacity: 1; } }
+  }
+</style>
+<section class="slide center" id="camino">
+  <p class="kicker">Ejemplo ilustrativo · Petición HTTP</p>
+  <h1 class="title sm">Una petición cruza tres etapas</h1>
+  <ol class="pipeline-flow">
+    <li class="stage k1 fx"><span class="tag">Entra</span><span class="lbl">Petición</span><span class="desc">Trae los datos</span>
+      <!-- Sealed envelope with its method. -->
+      <div class="packet" aria-hidden="true"><svg class="letter" width="200" height="150" viewBox="0 0 200 150">
+        <path d="M6 24h188v123H6Z"/><path class="steel" d="M6 24h188l-94 70Z"/>
+        <path d="M44 74h112v48H44Z"/><path class="tone" d="M44 122h112v11H44Z"/><text x="100" y="110">POST</text>
+      </svg></div></li>
+    <li class="stage k2 fx"><span class="tag">Decide</span><span class="lbl">Reglas</span><span class="desc">Valida y guarda</span>
+      <!-- The same envelope, open under the checkpoint. -->
+      <div class="packet" aria-hidden="true"><svg class="post" width="300" height="220" viewBox="0 0 300 220">
+        <path class="steel" d="M12 36h24v182H12Zm252 0h24v182h-24Z"/><path class="tone" d="M4 4h292v36H4Z"/>
+        <path d="M138 22a12 12 0 1 0 24 0 12 12 0 1 0-24 0"/>
+      </svg><svg class="letter" width="200" height="150" viewBox="0 0 200 150">
+        <path class="steel" d="M6 70l94-44 94 44v77H6Z"/><path d="M32 18h136v110H32Z"/>
+        <path class="fine" d="M88 42h62M88 72h62"/><path fill="none" stroke="var(--node)" stroke-width="9" d="M48 41l9 9 15-18M48 71l9 9 15-18"/>
+        <path d="M6 70l94 50 94-50v77H6Z"/>
+      </svg></div></li>
+    <li class="stage k3 pass fx"><span class="tag">Sale</span><span class="lbl">Respuesta</span><span class="desc">201: recurso creado</span>
+      <!-- It leaves carrying the status. -->
+      <div class="packet" aria-hidden="true"><svg class="letter" width="200" height="150" viewBox="0 0 200 150">
+        <path class="steel" d="M6 70l94-56 94 56v77H6Z"/><path d="M32 4h136v124H32Z"/><path class="tone" d="M32 4h136v14H32Z"/>
+        <text x="100" y="72" style="font-size: 52px">201</text><path d="M6 78l94 46 94-46v69H6Z"/>
+      </svg></div></li>
+  </ol>
+  <aside class="notes">Ejemplo ilustrativo sin datos medidos. Seguir el mismo sobre de izquierda a derecha: entra cerrado con POST, las reglas lo abren y lo revisan, y sale con el código 201.</aside>
+</section>

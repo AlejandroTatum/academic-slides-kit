@@ -1,0 +1,179 @@
+<!-- component: cache-route | deck, every theme
+     Distributions: top. Read-through cache: first a hit, then a miss.
+     Keep the four directed tracks visible. The moving packets reuse their geometry.
+     If repeating this slide, rename its IDs and matching hrefs together. -->
+<style>
+  .cache-route {
+    --hit: color-mix(in srgb, var(--a1) 73%, var(--fg));
+    --miss: color-mix(in srgb, var(--a2) 67%, var(--fg));
+    --metal: color-mix(in srgb, var(--fg) 16%, var(--bg));
+    --edge: color-mix(in srgb, var(--fg) 44%, var(--bg));
+    margin: 0;
+  }
+  .cache-route svg {
+    display: block; width: 100%; max-height: 550px; fill: var(--bg); stroke: var(--fg);
+    stroke-width: 4; stroke-linejoin: round; stroke-linecap: round;
+  }
+  .cache-route text {
+    text-anchor: middle; font: 700 44px var(--body); fill: var(--fg); stroke: none;
+  }
+  .cache-route .leg { font: 500 34px var(--body); }
+  .cache-route .shadow { fill: var(--fg); opacity: .13; stroke: none; }
+  .cache-route .metal { fill: var(--metal); }
+  .cache-route .edge { fill: var(--edge); }
+  .cache-route .ink { fill: var(--fg); }
+  .cache-route .fine { fill: none; stroke-width: 2.5; }
+  .cache-route .local { color: var(--hit); }
+  .cache-route .remote { color: var(--miss); }
+  .cache-route .wire { fill: none; stroke: currentColor; stroke-width: 8; }
+  .cache-route .head { fill: currentColor; stroke: none; }
+  .cache-route .port { fill: currentColor; stroke: var(--fg); stroke-width: 4; }
+  .cache-route .packet { display: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .cache-route .packet {
+      display: inline; fill: none; stroke: var(--fg); stroke-width: 22;
+      stroke-dasharray: .035 1.1;
+    }
+    .cache-route .packet use {
+      opacity: 0; animation: cache-travel 1.2s ease-in-out var(--start);
+    }
+    body:not(.print) .slide.active .cache-route .outcome {
+      animation: cache-focus var(--duration) ease-in-out var(--start);
+    }
+    @keyframes cache-travel {
+      0% { stroke-dashoffset: 0; opacity: 0; }
+      10%, 90% { opacity: 1; }
+      100% { stroke-dashoffset: -.965; opacity: 0; }
+    }
+    @keyframes cache-focus {
+      10%, 90% { fill: currentColor; }
+    }
+  }
+</style>
+<section class="slide" id="ruta-cache">
+  <p class="kicker">Arquitectura · Lectura en caché</p>
+  <h1 class="title sm">Un acierto evita consultar la base de datos</h1>
+  <figure class="cache-route">
+    <svg viewBox="0 0 1640 520" role="img" aria-label="El cliente pide un dato a la caché. Si está, la caché responde directamente. Si falta, primero lo busca en la base de datos y luego responde al cliente.">
+      <!-- Contact shadows and construction lines on the same ground plane. -->
+      <g class="shadow">
+        <path d="M22 298l242-121 158 103-228 145Z"/>
+        <path d="M616 323l208-104 207 104-207 104Z"/>
+        <ellipse cx="1459" cy="348" rx="167" ry="73"/>
+      </g>
+      <path class="fine" opacity=".27" stroke-dasharray="8 10"
+        d="M16 352l224 112M364 367l-180 90M593 354l210 105M1047 354L837 459M1268 355l180 90 180-90"/>
+
+      <!-- Laptop: screen in elevation, then the keyboard on its receding plane. -->
+      <g transform="translate(38 124) skewY(-26.565)">
+        <rect class="edge" width="230" height="180" rx="11"/>
+        <rect class="ink" x="10" y="9" width="230" height="180" rx="11"/>
+        <rect x="21" y="24" width="208" height="148" rx="3"/>
+        <circle cx="125" cy="16" r="3" fill="var(--bg)" stroke="none"/>
+        <path class="metal" d="M21 24H229V54H21Z"/>
+        <path stroke-width="8" stroke-dasharray="1 13" d="M34 39h32"/>
+        <path class="fine" d="M89 39h125"/>
+        <path fill="none" stroke-width="9" d="M45 83l21 16-21 16m34 0h28"/>
+        <path stroke="var(--hit)" stroke-width="10" d="M44 144h104m15 0h28"/>
+        <path class="fine" d="M44 165h58"/>
+      </g>
+      <path class="edge" d="M48 308l230-115 133 67v18L181 393 48 326Z"/>
+      <path class="metal" d="M48 308l230-115 133 67-230 115Z"/>
+      <path class="fine" d="M181 375v18m-90-54 43 22"/>
+      <g transform="matrix(1 -.5 1 .5 72 308)" stroke-width="2.5">
+        <rect class="edge" width="204" height="69" rx="4"/>
+        <path stroke-width="11" stroke-dasharray="10 10" stroke-linecap="butt"
+          d="M7 10h190M12 26h180M7 42h190M12 58h40m100 0h40"/>
+        <path stroke-width="9" d="M67 58h70"/>
+        <rect x="62" y="78" width="80" height="27" rx="4"/>
+      </g>
+      <path stroke-width="7" d="M210 369l36-18m17-9 9-4"/>
+
+      <!-- Three socketed memory boards. Each left face carries contacts, each right face a bus. -->
+      <g id="cache-board">
+        <path class="metal" d="M644 277l176-88 176 88v37l-176 88-176-88Z"/>
+        <path class="edge" d="M820 365l176-88v37l-176 88Z"/>
+        <path d="M644 277l176-88 176 88-176 88Z"/>
+        <path class="ink" d="M667 289v-28l153-76 153 76v28l-153 76Z"/>
+        <path stroke-width="9" stroke-dasharray="2 14" d="M709 328l97 49"/>
+        <path class="fine" d="M839 367l81-40m-81 50 81-40"/>
+        <circle cx="969" cy="307" r="6" fill="var(--hit)"/>
+      </g>
+      <use href="#cache-board" y="-65"/>
+      <use href="#cache-board" y="-130"/>
+      <path class="metal" d="M644 147v-25l176-88 176 88v25l-176 88Z"/>
+      <path fill="var(--hit)" d="M644 122l176-88 176 88-176 88Z"/>
+      <path class="fine" d="M820 210v25M670 122l150-75 150 75-150 75Z"/>
+      <g transform="matrix(1 .5 -1 .5 820 47)">
+        <path class="fine" d="M0 50h29l14 14h65l13-14h29M0 100h29l14-14h65l13 14h29M50 0v29l14 14v65l-14 13v29M100 0v29L86 43v65l14 13v29"/>
+        <path stroke-width="14" stroke-dasharray="3 11" d="M44 31h64M44 119h64M31 44v64M119 44v64"/>
+        <rect class="ink" x="35" y="35" width="80" height="80" rx="5"/>
+        <rect x="48" y="48" width="54" height="54" rx="3"/>
+        <path fill="none" stroke="var(--hit)" stroke-width="9" d="M60 75l11 11 20-23"/>
+      </g>
+
+      <!-- Database: turned rim, recessed seams, status lights and spindle. -->
+      <g id="cache-disk">
+        <path class="ink" d="M1319 257h268v84a134 57 0 0 1-268 0Z"/>
+        <path class="metal" d="M1307 247h292v83a146 59 0 0 1-292 0Z"/>
+        <path fill="var(--miss)" stroke="none" d="M1310 254h65v124q-65-20-65-48Z"/>
+        <path class="edge" stroke="none" d="M1536 254h60v76q0 27-60 47Z"/>
+        <path class="fine" d="M1328 291v52m14-43v55m205-44v54m15-65v55m13-65v54"/>
+        <path stroke-width="11" stroke-dasharray="1 17" d="M1400 356q23 5 44 5"/>
+        <path stroke-width="7" d="M1473 361l38-5"/>
+        <ellipse cx="1453" cy="247" rx="146" ry="59"/>
+      </g>
+      <use href="#cache-disk" y="-87"/>
+      <use href="#cache-disk" y="-174"/>
+      <ellipse cx="1453" cy="73" rx="123" ry="46" fill="var(--miss)"/>
+      <ellipse class="fine" cx="1453" cy="73" rx="97" ry="35"/>
+      <ellipse class="fine" cx="1453" cy="73" rx="75" ry="26"/>
+      <ellipse cx="1453" cy="73" rx="42" ry="16"/>
+      <ellipse class="ink" cx="1453" cy="73" rx="18" ry="6"/>
+
+      <!-- Paths run in transmission order; arrowheads remain even without motion. -->
+      <g class="local">
+        <g class="wire">
+          <path id="cache-request" pathLength="1" d="M382 282l93-78q10-8 24-8h61q14 0 25 6l75 38"/>
+          <path id="cache-reply" pathLength="1" d="M680 314l-92 46q-12 6-26 6H443q-14 0-26-6l-99-47"/>
+        </g>
+        <path class="head" d="M549 196l-35-19v38ZM479 366l35-19v38Z"/>
+        <g class="port">
+          <circle cx="382" cy="282" r="12"/><circle cx="660" cy="240" r="12"/>
+          <circle cx="680" cy="314" r="12"/><circle cx="318" cy="313" r="12"/>
+        </g>
+        <text class="outcome" x="501" y="77" style="--start: .5s; --duration: 2.8s">Acierto</text>
+        <text class="leg" x="518" y="155">Solicitud</text>
+        <text class="leg" x="505" y="427">Respuesta</text>
+      </g>
+      <g class="remote">
+        <g class="wire">
+          <path id="cache-lookup" pathLength="1" d="M980 240l75-38q11-6 25-6h133q14 0 26 6l76 38"/>
+          <path id="cache-data" pathLength="1" d="M1315 314l-92 46q-12 6-26 6h-119q-14 0-26-6l-92-46"/>
+        </g>
+        <path class="head" d="M1166 196l-35-19v38ZM1118 366l35-19v38Z"/>
+        <g class="port">
+          <circle cx="980" cy="240" r="12"/><circle cx="1315" cy="240" r="12"/>
+          <circle cx="1315" cy="314" r="12"/><circle cx="960" cy="314" r="12"/>
+        </g>
+        <text class="outcome" x="1144" y="77" style="--start: 4.2s; --duration: 5.6s">Fallo</text>
+        <text class="leg" x="1144" y="155">Consulta</text>
+        <text class="leg" x="1144" y="427">Dato</text>
+      </g>
+      <g class="packet" data-route="hit">
+        <use href="#cache-request" style="--start: .6s"/>
+        <use href="#cache-reply" style="--start: 2s"/>
+      </g>
+      <g class="packet" data-route="miss">
+        <use href="#cache-request" style="--start: 4.3s"/>
+        <use href="#cache-lookup" style="--start: 5.7s"/>
+        <use href="#cache-data" style="--start: 7.1s"/>
+        <use href="#cache-reply" style="--start: 8.5s"/>
+      </g>
+      <text x="206" y="497">Cliente</text>
+      <text x="820" y="497">Caché</text>
+      <text x="1453" y="497">Base de datos</text>
+    </svg>
+  </figure>
+  <aside class="notes">Seguí dos lecturas. En la primera, la caché ya tiene el dato. En la segunda, lo pide a la base, guarda una copia y responde. ¿Qué recorrido hará otra lectura si la copia sigue vigente?</aside>
+</section>

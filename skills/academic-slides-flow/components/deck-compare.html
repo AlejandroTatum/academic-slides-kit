@@ -1,0 +1,86 @@
+<!-- component: deck-compare | deck, every theme
+     Two alternatives answer ONE question (.compare-criterion): the same drawing on both sides, then the same traits
+     in the same order, then the verdict (.compare-takeaway) with what you gain and what it costs.
+     Drawing (optional): a .compare-draw between the h2 and the traits of BOTH sides. To use another subject keep the
+     figure and replace the content of its SVG: same viewBox, scale and position of the parts on both sides, so the
+     only thing that changes is the difference (two circuits, two maps at one scale, two versions of a sentence).
+     Paint with classes: .tone (the part that answers the question, side accent), .steel (the rest), .pale (empty or
+     waiting), .fine (thin line), .dash (dashed line). Text in the SVG is 40px. Give it an aria-label with the reading.
+     .play (optional, on a group with the same extent on both sides) reveals both drawings at once, left to right.
+     Without .compare-draw the panels keep only their traits.
+     Traits: .compare-trait, 1 to 3 per side, only what the drawing does not already say; the text names the trait and an optional <b> holds its value, at the
+     right edge. data-mark="yes|no" adds a check or a cross: who wins on that trait.
+     Accent 1 marks the first alternative; accent 2 marks the second.
+     To follow one resource on a single shared time axis, with its events aligned, use schedule-compare.
+     Distribution: top (default, demo); the criterion, pair and takeaway need the full width. -->
+<style>
+  :where(.deck-compare .compare-pair) { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; padding-right: 12px; } /* 12px: corner ticks of the plano themes, or assets/fit counts them as overflow */
+  :where(.deck-compare .compare-side) { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 24px 44px; border-top: 12px solid var(--side); background: color-mix(in srgb, var(--side) 9%, transparent); }
+  :where(.deck-compare .compare-side h2) { margin: 0 0 6px; font: var(--dw) 62px/1 var(--display); }
+  :where(.deck-compare .compare-trait) { display: flex; align-items: center; gap: 24px; padding: 6px 0; border-top: 2px solid color-mix(in srgb, var(--fg) 14%, transparent); }
+  :where(.deck-compare .compare-trait)::before { content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--side); }
+  :where(.deck-compare .compare-trait[data-mark])::before { box-sizing: border-box; width: 52px; height: 52px; display: grid; place-items: center; font: 700 44px/1 var(--body); color: var(--dot-fg, var(--bg)); }
+  :where(.deck-compare .compare-trait[data-mark="yes"])::before { content: '✓'; }
+  :where(.deck-compare .compare-trait[data-mark="no"])::before { content: '✕'; background: var(--muted); }
+  :where(.deck-compare .compare-trait b) { margin-left: auto; font: var(--dw) 52px/1 var(--display); white-space: nowrap; }
+  :where(.deck-compare .compare-takeaway) { padding: 12px 40px; background: var(--fg); color: var(--bg); }
+  .deck-compare > .fit { gap: 28px; }
+  .deck-compare .compare-side { --side: var(--a1); }
+  .deck-compare .compare-side + .compare-side { --side: var(--a2); }
+  /* Text sizes carry two classes: with :where() alone the p { font-size } of deck-base and the themes would win. */
+  .deck-compare .compare-criterion { font-size: 42px; font-weight: 600; line-height: 1.2; }
+  .deck-compare .compare-trait { font-size: 40px; line-height: 1.2; }
+  .deck-compare .compare-takeaway { font-size: 46px; font-weight: 700; line-height: 1.2; }
+  /* With drawings the parts of both sides share their rows: name, drawing and each trait stand at the same height. */
+  :where(.deck-compare .compare-pair:has(.compare-draw)) { grid-template-rows: auto auto repeat(3, auto); align-content: center; }
+  :where(.deck-compare .compare-pair:has(.compare-draw) .compare-side) { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; gap: 0; align-items: center; }
+  :where(.deck-compare .compare-draw) { margin: 20px 0 18px; }
+  :where(.deck-compare .compare-draw svg) { --tone: var(--on, var(--side)); display: block; max-width: 100%; height: auto; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; } /* --on: text color of the solid panels of bauhaus */
+  :where(.deck-compare .compare-draw .tone) { fill: var(--tone); }
+  :where(.deck-compare .compare-draw .steel) { fill: color-mix(in srgb, currentColor 34%, transparent); }
+  :where(.deck-compare .compare-draw .pale) { fill: color-mix(in srgb, var(--tone) 16%, transparent); stroke-dasharray: 10 8; }
+  :where(.deck-compare .compare-draw .dash) { stroke-dasharray: 4 10; }
+  :where(.deck-compare .compare-draw .fine) { stroke-width: 3; }
+  :where(.deck-compare .compare-draw text) { font: 500 40px var(--body); fill: currentColor; stroke: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .compare-draw .play { animation: compare-play 2.6s linear 1s backwards; }
+    @keyframes compare-play { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px); } }
+  }
+</style>
+<section class="slide deck-compare" id="comparacion">
+  <p class="kicker">Ejemplo ilustrativo · Planificación</p>
+  <h1 class="title sm">Los turnos reparten la CPU</h1>
+  <p class="compare-criterion">¿Cuándo arranca el navegador?</p>
+  <div class="compare-pair">
+    <div class="compare-side"><h2>FCFS</h2>
+      <!-- 1 ms = 64 units from x = 236. Block: uses the CPU. Dashed line: waits. -->
+      <figure class="compare-draw"><svg width="880" height="234" viewBox="0 0 880 234" role="img" aria-label="FCFS: el antivirus usa la CPU de 0 a 6 ms, la música de 6 a 8 y el navegador espera 8 ms y corre de 8 a 10.">
+        <text x="0" y="42">Antivirus</text><text x="0" y="102">Música</text><text x="0" y="162">Navegador</text>
+        <g class="play">
+          <path class="steel" d="M236 4h384v48h-384Z"/>
+          <path class="dash" d="M236 88h384"/><path class="steel" d="M620 64h128v48h-128Z"/>
+          <path class="pale" d="M236 124h512v48h-512Z"/><path class="tone" d="M748 124h128v48h-128Z"/>
+          <text x="492" y="162" text-anchor="middle">espera 8 ms</text>
+        </g>
+        <path class="fine" d="M236 186h640M236 180v12M556 180v12M876 180v12"/>
+        <text x="236" y="228" text-anchor="middle">0</text><text x="556" y="228" text-anchor="middle">5</text><text x="880" y="228" text-anchor="end">10 ms</text>
+      </svg></figure>
+      <p class="compare-trait" data-mark="yes">Cambios de proceso <b>2</b></p></div>
+    <div class="compare-side"><h2>Round robin</h2>
+      <!-- Same scale, turns of 1 ms. -->
+      <figure class="compare-draw"><svg width="880" height="234" viewBox="0 0 880 234" role="img" aria-label="Round robin con turnos de 1 ms: antivirus, música y navegador se alternan. El navegador espera 2 ms y corre de 2 a 3 y de 5 a 6. El antivirus termina a los 10 ms.">
+        <text x="0" y="42">Antivirus</text><text x="0" y="102">Música</text><text x="0" y="162">Navegador</text>
+        <g class="play">
+          <path class="dash" d="M300 28h128M492 28h128"/><path class="steel" d="M236 4h64v48h-64ZM428 4h64v48h-64ZM620 4h256v48h-256Z"/>
+          <path class="dash" d="M236 88h64M364 88h128"/><path class="steel" d="M300 64h64v48h-64ZM492 64h64v48h-64Z"/>
+          <path class="pale" d="M236 124h128v48h-128Z"/><path class="dash" d="M428 148h128"/><path class="tone" d="M364 124h64v48h-64ZM556 124h64v48h-64Z"/>
+          <text x="300" y="162" text-anchor="middle">2 ms</text>
+        </g>
+        <path class="fine" d="M236 186h640M236 180v12M556 180v12M876 180v12"/>
+        <text x="236" y="228" text-anchor="middle">0</text><text x="556" y="228" text-anchor="middle">5</text><text x="880" y="228" text-anchor="end">10 ms</text>
+      </svg></figure>
+      <p class="compare-trait" data-mark="no">Cambios de proceso <b>6</b></p></div>
+  </div>
+  <p class="compare-takeaway">Arrancar antes cuesta cambios.</p>
+  <aside class="notes">Ejemplo ilustrativo, no medición. Los tres llegan en 0 ms, en este orden: antivirus (6 ms de CPU), música (2) y navegador (2). FCFS atiende por orden de llegada y no interrumpe: el navegador espera a los dos. Round robin con turnos de 1 ms lo atiende a los 2 ms, pero la CPU cambia de proceso 6 veces en lugar de 2, y cada cambio real cuesta tiempo. El dibujo no cuenta ese costo: por eso ambos terminan a los 10 ms.</aside>
+</section>

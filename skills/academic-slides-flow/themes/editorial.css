@@ -1,0 +1,164 @@
+/* Theme editorial — magazine page. Theory-heavy courses, readings, essays.
+   Link after deck-base.css. One red accent; a2 is ink, a3 is a warm grey. */
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "C059"; src: url(../assets/fonts/c059-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Inter"; src: url(../assets/fonts/inter-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url(../assets/fonts/inter-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #F6F1E7; --fg: #121212; --muted: #625A4F;
+  --a1: #B3122B; --a2: #121212; --a3: #86704F;
+  --a3-ink: #77613F; --dot-fg: #FFFFFF;
+  --alt-bg: #121212; --alt-fg: #F6F1E7;
+  --display: "C059", Georgia, serif; --body: "Inter", system-ui, sans-serif; --mono: "Inter", system-ui, sans-serif;
+  --dw: 400; --ls: -0.022em;
+  --motion: fade;
+}
+.slide { border-top: 22px solid #121212; padding-top: 150px; }
+.slide.alt { --a1-ink: #F0596C; --a2-ink: #F6F1E7; --a3-ink: #B89F78; }
+.slide::before { content: ""; position: absolute; left: 140px; right: 140px; top: 100px; height: 3px; background: currentColor; }
+.kicker { font-family: var(--body); font-weight: 600; letter-spacing: .28em; }
+.title { font-size: 124px; line-height: 1.02; }
+.title .a { font-style: italic; }
+.lead { font-family: var(--display); font-style: italic; }
+.flow-steps .dot, .recap .dot { border-radius: 0 !important; background: transparent !important; color: inherit !important;
+  border-top: 8px solid var(--a1); font-style: italic; }
+
+/* Identity: magazine page. Hairline rules instead of filled cards, italic serif numerals as markers,
+   square corners everywhere; the category color lives only in the top rule and the numeral. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  background: none; border: 0; border-radius: 0; border-top: 4px solid var(--fg); border-bottom: 2px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  padding-left: 0; padding-right: 0; }
+.stat-cards li.k1 { border-top-color: var(--a1); } .stat-cards li.k2 { border-top-color: var(--a2); } .stat-cards li.k3 { border-top-color: var(--a3); }
+.deck-compare .compare-side { border-top-color: var(--side); }
+.deck-case-map .case-node { border-top-color: var(--node); }
+.pipeline-flow .stage { border-top-color: var(--node); }
+.pipeline-flow .stage.pass { background: none; color: inherit; }
+.pipeline-flow .stage.pass .lbl { color: var(--node); font-style: italic; }
+.cycle-grid .cyc, .stair-steps li { border-top-color: var(--k); }
+.cycle-grid .cyc { padding-left: 0; }
+.stat-cards .big, .stat-hero .hero-num .count, .big-number .num { font-style: italic; }
+.deck-case-map .case-node strong, .deck-compare .compare-side h2 { font-weight: 400; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip { border-radius: 0; border-width: 0 0 3px; padding: 2px 0; }
+.deck-case-map .case-tag.on { background: none; color: var(--node); }
+/* Markers: an italic serif numeral on a short rule; rail and cycle points are hairline rings. */
+.flow-steps .dot, .recap .dot { border-radius: 0 !important; background: transparent !important; color: var(--a1-ink) !important;
+  border-top: 6px solid currentColor; font-style: italic; }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { color: var(--a2-ink) !important; }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { color: var(--a3-ink) !important; }
+.rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before {
+  background: var(--bg); color: var(--k-ink, var(--k, var(--a1-ink))); border: 3px solid currentColor; font-family: var(--display); font-weight: 400; font-style: italic; }
+.pin { background: var(--bg); color: var(--pin); border: 3px solid currentColor; font: italic 400 30px/1 var(--display); }
+.terminal-frame .pin { background: var(--fg); color: var(--bg); }
+.sheet-frame .legend .pin { color: var(--k-ink, var(--k)); }
+.stair-steps .n { font-style: italic; font-weight: 400; }
+.rail-timeline .node:not(:last-child)::before { height: 3px; top: 39px; background: var(--fg); }
+.rail-timeline .node:not(:last-child)::after { border-left-color: var(--fg); }
+.flow-steps li:not(:last-child)::after, .deck-case-map .case-link::after { font-family: var(--display); font-weight: 400; }
+/* Code: a set-off block between two rules, no fill. */
+.deck-annotated-code .code-block { background: none; border-left: 0; border-top: 4px solid var(--fg); border-bottom: 2px solid var(--fg); padding-left: 0; padding-right: 0; }
+.deck-annotated-code .code-block .hl { margin: 0; padding: 0; background: color-mix(in srgb, var(--a1) 12%, transparent); }
+/* Frames and lists: square, unshadowed, hairline. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-radius: 0; border-width: 3px; box-shadow: none; }
+.browser-frame .url, .terminal-frame .ttl, .demo-link, .demo-script .expect { border-radius: 0; }
+.demo-link { box-shadow: none; }
+.avatar-cards li { background: none; border-radius: 0; border-bottom: 2px solid color-mix(in srgb, var(--fg) 22%, transparent); padding-left: 0; }
+.avatar-cards .meter, .avatar-cards .meter::before { border-radius: 0; height: 8px; }
+.scatter-cards .paper { border-radius: 0; box-shadow: none; border-top: 8px solid var(--a1); }
+.quiz-choice button { border-radius: 0; background: none; border-width: 0 0 3px; }
+.icon-row .icon { background: none; border-radius: 0; border-top: 4px solid currentColor; padding: 36px 48px 48px; stroke-width: 1.25; }
+/* Figure: thin square strokes, serif labels. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path, line, polyline, circle, ellipse) { stroke-width: 3; }
+.figure-full svg:where(:not(.mascot)) rect { rx: 0; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--display); font-weight: 400; }
+.figure-full figcaption { font-family: var(--display); font-style: italic; }
+/* Page foot: a running rule with an italic folio. */
+.foot { border-top: 2px solid currentColor; padding-top: 14px; font-family: var(--body); }
+.foot .page { font: italic 400 34px/1 var(--display); letter-spacing: 0; }
+
+/* A full-width masthead and colophon frame the illustrated cover. */
+.slide.alt.cover.has-mascot:has(> .mascot.in) {
+  background: var(--bg); color: var(--fg); --a1-ink: var(--a1);
+  border-top: 0; padding-top: 90px; gap: 32px;
+  &::before { content: none; }
+  & > .kicker {
+    margin: 0 -520px 0 0; padding: 22px 0 18px;
+    border-top: 12px solid var(--fg); border-bottom: 5px double var(--fg);
+    font: 700 48px/1.1 var(--display); letter-spacing: .065em; text-align: center;
+  }
+  & > .title { margin-block: auto; }
+  & > .title:not(.xl) { font-size: 100px; }
+  & > .lead { margin-top: 0; padding: 0; border-top: 5px double; border-bottom: 3px solid; }
+}
+
+/* Column rule, section heads and a pull quote below the two columns. */
+.deck-compare:has(.compare-draw) {
+  & .compare-criterion { font: italic 400 48px/1.1 var(--display); }
+  & .compare-pair {
+    padding: 0; column-gap: 88px;
+    background: linear-gradient(var(--muted), var(--muted)) center / 2px 100% no-repeat;
+  }
+  & .compare-side { padding-block: 14px; border-top-width: 8px; }
+  & .compare-side h2 { color: var(--side); text-align: center; }
+  & .compare-trait b { font-weight: 700; }
+  & .compare-takeaway {
+    display: flex; align-items: center; justify-content: center; gap: 24px;
+    padding: 8px 0; background: none; color: var(--fg); font: italic 400 60px/1.1 var(--display);
+  }
+  & .compare-takeaway::before { content: "“"; color: var(--a1); font: 700 112px/.5 var(--display); padding-top: 24px; }
+}
+
+/* Data feature: a narrow headline column beside a captioned plate. */
+.slide.split:not(.rev):has(.chart-bars) {
+  grid-template-rows: 1fr auto auto 1fr;
+  & > .kicker { align-self: end; padding-bottom: 24px; border-bottom: 8px solid; }
+  & > .title { font-size: 98px; text-wrap: balance; }
+}
+.chart-bars {
+  & .unit { order: -1; margin-bottom: 80px; border-block: 2px solid; padding: 10px 0;
+    font: italic 400 34px/1.1 var(--display); letter-spacing: 0; text-transform: none; text-align: left; opacity: 1; }
+  /* Full-height bar: 104px offset plus the ruled callout and up to two lines. */
+  .slide.split &:has(.call) .unit { margin-bottom: 204px; }
+  .slide:not(.split) &:has(.call) {
+    & .unit { order: 0; margin-bottom: 0; }
+    & :is(.unit, .cat) { font-size: 36px; }
+  }
+  & .fill { border-radius: 0; }
+  & .bar:not(.hi, .k1, .k2, .k3) .fill { background: currentColor; }
+  & .val { width: max-content; margin-inline: auto; padding-inline: 6px; background: var(--bg); font-style: italic; }
+  .alt & .val { background: var(--alt-bg); }
+  & .call { border-width: 0 0 3px; border-radius: 0; padding: 6px 0; color: var(--a1-ink); font: italic 400 38px/1 var(--display); }
+}
+
+/* A two-column heading leaves the full measure for the time scale. */
+.slide:has(.illustrated-timeline) {
+  display: grid; grid-template-columns: fit-content(66%) minmax(0, 1fr); gap: 24px 48px;
+  & > .kicker { grid-column: 1 / -1; }
+  & > .title { font-size: 86px; }
+  & > .lead { align-self: center; border-left: 3px solid var(--a1); padding-left: 44px; text-wrap: balance; }
+  & > :is(.fit, .illustrated-timeline) { grid-column: 1 / -1; }
+  & .fcfs text { font: 700 56px var(--display); }
+  & .wait { stroke: var(--a1); }
+  & svg > text:last-child { font: italic 400 46px var(--display); fill: var(--a1-ink); }
+}
+
+/* Process plate: keep the return path above the illustrations and rule off the captions. */
+.slide:has(.flow-steps .state) {
+  &:not(.split) { gap: 24px; }
+  & > .title { max-width: none; text-align: center; border-bottom: 5px double; padding-bottom: 20px; }
+  & .flow-steps li { font: 700 54px/1.1 var(--display); gap: 24px; }
+  & .state { margin-bottom: 12px; }
+  & .desc { width: 100%; padding-top: 16px; border-top: 3px solid; font: 400 32px/1.25 var(--body); }
+  & .back { color: var(--a1-ink); font: italic 400 40px/1.1 var(--display); }
+}
+
+/* Final plate above a signed-off headline and italic closing line. */
+.slide.visual-close {
+  gap: 20px;
+  & .turn { color: var(--a1-ink); }
+  & > svg { order: -1; max-width: 1460px; }
+  & > h2 { padding-top: 24px; border-top: 8px solid; font-size: 112px; }
+  & > p { font: italic 400 48px/1.2 var(--display); }
+}

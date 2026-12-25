@@ -1,0 +1,84 @@
+<!-- component: illustrated-timeline | deck, every theme
+     Distribution: top. Keep one continuous scene; the three poses follow C, not the CPU owner.
+     x = 100 + 140 × ms. Move the ticks, wait line and poses with the intervals.
+     The wait grows up to C's turn; print and reduced motion show the whole span. -->
+<style>
+  .illustrated-timeline { margin: 0; }
+  .illustrated-timeline svg { display: block; width: 100%; max-height: 550px; }
+  .illustrated-timeline text { font: 700 38px var(--mono); text-anchor: middle; fill: var(--fg); stroke: none; }
+  .illustrated-timeline .fcfs text { font: 800 54px var(--body); }
+  .illustrated-timeline .fcfs rect { stroke: var(--fg); stroke-width: 4; }
+  .illustrated-timeline .poses { stroke: var(--fg); stroke-width: 8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .illustrated-timeline .poses circle { fill: var(--bg); stroke-width: 7; }
+  .illustrated-timeline .poses .rim { fill: var(--a3); }
+  .illustrated-timeline .poses text { font: 900 36px var(--body); }
+  .illustrated-timeline .wait { stroke: color-mix(in srgb, var(--a3) 55%, var(--fg)); stroke-width: 12; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:not(.print) .slide.active .illustrated-timeline .wait {
+      stroke-dasharray: 1; animation: fcfs-wait 2s linear .4s both;
+    }
+    body:not(.print) .slide.active .illustrated-timeline .launch {
+      animation: fcfs-launch .55s ease-out 2.4s both;
+    }
+    @keyframes fcfs-wait { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes fcfs-launch { from { transform: translateX(-110px); } }
+  }
+</style>
+<section class="slide" id="espera-fcfs" data-dense>
+  <p class="kicker">Simulación · FCFS</p>
+  <h1 class="title sm">C espera 8 ms</h1>
+  <p class="lead">Cola inicial: A (6 ms), B (2 ms) y C (2 ms).</p>
+  <figure class="illustrated-timeline">
+    <svg viewBox="0 0 1600 550" role="img" aria-label="FCFS atiende por orden de llegada. A ocupa la CPU de 0 a 6 ms y B de 6 a 8 ms. C espera ambos turnos y se ejecuta de 8 a 10 ms.">
+      <g class="poses">
+        <!-- C llega con el brazo en alto. -->
+        <g transform="translate(150 160)">
+          <path d="M-30 66l-14 56h27 M31 64l14 58h27 M-72 22q-44-8-45-69m-12-17 12 17 13-20 M72 8q38 6 40 44"/>
+          <path d="M0-76v-24m-16 0h32 M45-60l15-19"/>
+          <circle class="rim" r="80"/><circle r="62"/>
+          <path d="M-19-23v12m39-12v12 M-12 1q12 14 24 0"/>
+          <text y="47">C</text>
+        </g>
+        <!-- El tiempo pasa, pero el siguiente turno todavía es de B. -->
+        <path d="M326 187H726" stroke-dasharray="3 32" opacity=".45"/>
+        <g transform="translate(940 182)">
+          <path d="M-34 60q-4 39 54 39l7-13 M28 66q20 31 66 27l5-15 M-70 10q-33 25-41 84h-23"/>
+          <g transform="rotate(13)">
+            <path d="M0-76v-24m-16 0h32 M45-60l15-19"/>
+            <circle class="rim" r="80"/><circle r="62"/>
+            <path d="M-34-14h20m20 0h20 M-9 6q10-10 20 0"/>
+            <text y="47">C</text>
+          </g>
+          <path d="M73 23q38 47 4 51L39 13l14-6 M-110-93q-22 17 0 30m-25-50q-33 29-6 58"/>
+        </g>
+        <!-- C por fin corre. -->
+        <g class="launch">
+          <g transform="translate(1360 147)">
+            <path d="M-37 62l-60 56-50-19-9 17 M24 70l59-7 24 61 23-7 M-68-24l-53-7-32 36 M68 20q53 3 64-55"/>
+            <path d="M-204 34h99m-68 27h44m-38-76h-39" stroke-width="5"/>
+            <g transform="rotate(22)">
+              <path d="M0-76v-24m-16 0h32 M45-60l15-19"/>
+              <circle class="rim" r="80"/><circle r="62"/>
+              <path d="M-16-16q7-19 14 0m20 0q7-19 14 0 M-7-1q16 26 33 0Z"/>
+              <text y="48">C</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="fcfs">
+        <g><rect x="100" y="290" width="840" height="90" fill="color-mix(in srgb, var(--a1) 38%, var(--bg))"/><text x="520" y="354">A</text></g>
+        <g><rect x="940" y="290" width="280" height="90" fill="color-mix(in srgb, var(--a2) 38%, var(--bg))"/><text x="1080" y="354">B</text></g>
+        <g><rect x="1220" y="290" width="280" height="90" fill="color-mix(in srgb, var(--a3) 38%, var(--bg))"/><text x="1360" y="354">C</text></g>
+      </g>
+      <g class="ticks">
+        <text x="100" y="429">0</text><text x="940" y="429">6</text>
+        <text x="1220" y="429">8</text><text x="1500" y="429">10</text>
+      </g>
+      <text x="1570" y="429">ms</text>
+      <path d="M100 449v32 M1220 449v32" stroke="currentColor" stroke-width="6"/>
+      <line class="wait" x1="100" x2="1220" y1="465" y2="465" pathLength="1"/>
+      <text x="660" y="528">Espera de C: 6 + 2 = 8 ms</text>
+    </svg>
+  </figure>
+  <aside class="notes">Caso simulado sin costo de cambio de contexto. FCFS respeta la cola inicial y deja terminar cada ráfaga. El reloj representa siempre a C. ¿Por qué espera cuatro veces lo que tarda en ejecutarse?</aside>
+</section>

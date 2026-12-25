@@ -1,0 +1,125 @@
+/* Theme retro — 90s desktop window. Operating systems, history of computing.
+   Link after deck-base.css. a1 navy, a2 maroon, a3 green. .alt is the blue screen. */
+@font-face { font-family: "Iosevka Term"; src: url(../assets/fonts/iosevka-term-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Iosevka Term"; src: url(../assets/fonts/iosevka-term-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "DejaVu Sans"; src: url(../assets/fonts/dejavu-sans-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "DejaVu Sans"; src: url(../assets/fonts/dejavu-sans-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #C0C0C0; --fg: #000000; --muted: #222222;
+  --a1: #000080; --a2: #800000; --a3: #006400;
+  --a3-ink: #005200; --dot-fg: #FFFFFF;
+  --alt-bg: #0000AA; --alt-fg: #FFFFFF;
+  --display: "Iosevka Term", monospace; --body: "DejaVu Sans", sans-serif; --mono: "Iosevka Term", monospace;
+  --dw: 700;
+  --motion: window;
+}
+.slide { background: #008080; padding: 214px 200px 150px; }
+.slide::before { content: ""; position: absolute; inset: 90px 120px 110px; background: #C0C0C0; border: 6px solid;
+  border-color: #fff #404040 #404040 #fff; z-index: 0; }
+.slide::after { content: attr(data-window); position: absolute; left: 126px; right: 126px; top: 96px; height: 62px; z-index: 0;
+  background: #000080; color: #fff; font: 700 32px/62px var(--mono); padding: 12px 24px; }
+.slide:has(> .foot) { padding-bottom: 186px; } /* the footer sits inside the window */
+.slide.alt { background: var(--alt-bg); padding: 96px 140px 150px; }
+.slide.alt::before, .slide.alt::after { display: none; }
+.title { font-size: 92px; letter-spacing: -0.02em; line-height: 1.06; }
+.title.xl { font-size: 112px; }
+.icon-row li { background: #C0C0C0; border: 6px solid; border-color: #fff #404040 #404040 #fff; padding: 30px 10px; }
+.flow-steps .dot, .recap .dot { background: #C0C0C0 !important; border: 6px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0 !important; }
+.alt :is(.flow-steps, .recap) .dot { --a1-ink: #000080; --a2-ink: #800000; --a3-ink: #005200; } /* the buttons stay grey on the blue screen */
+.foot { color: #000; left: 200px; right: 200px; bottom: 130px; }
+.alt .foot { color: inherit; left: 140px; right: 140px; bottom: 46px; }
+.alt { --a1: #FFFF55; --a2: #55FFFF; --a3: #FFFFFF; --muted: #C0C0FF; --dot-fg: #000000; }
+.flow-steps .dot, .recap .dot { color: var(--a1-ink); }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { color: var(--a2-ink); }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { color: var(--a3-ink); }
+.icon-row .icon { background: none; padding: 20px; } /* the card is the tile */
+
+/* Identity: 90s desktop. Cards are raised grey panels with a bevel and a title strip in their category color,
+   markers are bevelled square buttons, code and inputs are sunken white fields, frames are windows with square buttons. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li, .avatar-cards li, .quiz-choice button {
+  --win: var(--k, var(--a1)); background: #C0C0C0; color: #000; border: 5px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; }
+.stat-cards li.k1 { --win: var(--a1); } .stat-cards li.k2 { --win: var(--a2); } .stat-cards li.k3 { --win: var(--a3); }
+.stat-cards li:not([class]) { --win: #808080; }
+.deck-compare .compare-side { --win: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --win: var(--node); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .stair-steps li, .pipeline-flow .stage { box-shadow: inset 0 18px 0 var(--win); padding-top: 50px; }
+.cycle-grid .cyc { box-shadow: inset 18px 0 0 var(--win); padding-left: 50px; }
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li { box-shadow: inset 12px 0 0 var(--win); padding-left: 36px; }
+.stair-steps li { background: #C0C0C0; }
+.stat-cards .big { font-size: 96px; white-space: nowrap; }
+.pipeline-flow .stage.pass { background: #C0C0C0; color: #000; border-color: #404040 #fff #fff #404040; }
+.pipeline-flow .stage.pass .lbl { color: var(--node); }
+.deck-case-map .case-role, .pipeline-flow .code { color: #222; }
+.deck-compare .compare-trait { border-top: 2px solid #808080; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip, .demo-script .expect, .demo-link, .block-role { border-radius: 0; }
+.cycle-grid .hub { border-radius: 0; background: #000080; color: #fff; border: 5px solid; border-color: #fff #404040 #404040 #fff; }
+.cycle-grid .cyc::after, .flow-steps li:not(:last-child)::after, .deck-case-map .case-link::after { color: #000; }
+/* Markers: bevelled square buttons; the number keeps its category color. */
+.rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before, .pin {
+  background: #C0C0C0; color: var(--k-ink, var(--k, var(--a1-ink))); border: 5px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; box-shadow: none; }
+.pin { color: var(--pin); }
+.sheet-frame .legend .pin { color: var(--k-ink, var(--k)); }
+.quiz-choice .key { color: var(--a3-ink); }
+.terminal-frame .pin { background: #C0C0C0; color: #000; }
+.rail-timeline .node:not(:last-child)::before { height: 10px; top: 35px; background: #808080; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: #808080; }
+.avatar-cards .meter { border-radius: 0; height: 22px; background: #fff; border: 3px solid; border-color: #404040 #fff #fff #404040; }
+.avatar-cards .meter::before { border-radius: 0; }
+.stair-steps .n { color: var(--k); }
+/* Code: a sunken white text field. */
+.deck-annotated-code .code-block { background: #fff; color: #000; border: 5px solid; border-color: #404040 #fff #fff #404040; }
+.deck-annotated-code .code-block span::before { color: #808080; }
+.deck-annotated-code .code-block .hl { background: #000080; color: #fff; }
+/* Raised frames with a category-colored title bar. */
+.slide figure.browser-frame, .slide figure.terminal-frame, .sheet-frame, .demo-cmd { border: 6px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; box-shadow: none; background: #C0C0C0; }
+.browser-frame figcaption.bar, .terminal-frame figcaption.bar { background: var(--k); color: var(--dot-fg); padding: 12px 18px; border: 0; }
+.browser-frame div.bar i, .terminal-frame div.bar i { border-radius: 0; background: #C0C0C0; opacity: 1; border: 3px solid; border-color: #fff #404040 #404040 #fff; width: 22px; height: 22px; }
+.browser-frame div.bar .url, .terminal-frame div.bar .ttl { border-radius: 0; background: #fff; color: #000; }
+.browser-frame table { background: #fff; color: #000; }
+.terminal-frame pre, .demo-cmd pre { background: #000; color: #C0C0C0; }
+.demo-cmd { color: #C0C0C0; background: #000; }
+.scatter-cards .paper { border-radius: 0; box-shadow: none; border: 5px solid; border-color: #fff #404040 #404040 #fff; }
+/* Figure: square strokes, terminal labels. */
+.figure-full svg:where(:not(.mascot)) :is(rect, path) { stroke-width: 5; stroke-linejoin: miter; stroke-linecap: square; }
+.figure-full svg:where(:not(.mascot)) rect { rx: 0; }
+.figure-full svg:where(:not(.mascot)) text { font-family: var(--mono); }
+/* Foot: page number as a bevelled button. */
+.foot .page { padding: 4px 16px; background: #C0C0C0; color: #000; border: 4px solid; border-color: #fff #404040 #404040 #fff; letter-spacing: .04em; }
+
+/* One recessed process view, with the descriptions in a shared status strip. */
+.slide:not(.alt) .flow-steps:has(.state) {
+  background: #fff; border: 5px solid; border-color: #404040 #fff #fff #404040;
+  box-sizing: border-box; min-width: min-content; /* the panel always holds its drawings */
+  padding-inline: 28px; padding-top: 30px;
+}
+.slide:not(.alt) .flow-steps:has(.state):has(.back) { padding-top: 176px; }
+.flow-steps:has(.state) li { font: 700 52px/1.1 var(--mono); gap: 18px; }
+.flow-steps .state { stroke-linejoin: miter; stroke-linecap: square; }
+.slide:not(.alt) .flow-steps .state .steel { fill: #a8a8a8; }
+.slide:not(.alt) .flow-steps:has(.state) .back { color: var(--a1); }
+.slide:not(.alt) .flow-steps:has(.state) .desc {
+  flex: 1; align-self: stretch; max-width: none; margin: 0 -48px; padding: 12px 30px;
+  background: var(--bg); opacity: 1; border: 4px solid; border-color: #fff #404040 #404040 #fff;
+  font: 400 36px/1.2 var(--body);
+}
+.slide:not(.alt) .flow-steps:has(.state) li:first-child .desc { margin-left: -28px; padding-left: 10px; }
+.slide:not(.alt) .flow-steps:has(.state) li:last-child .desc { margin-right: -28px; padding-right: 10px; }
+
+/* List view: row selector, process condition and scheduler response. */
+.recap-close:not(.alt) .recap {
+  background: #fff; border: 5px solid; border-color: #404040 #fff #fff #404040;
+}
+.recap-close .recap li:has(.claim) {
+  grid-template-columns: 88px 1.2fr 1fr;
+  padding: 0; gap: 0; border: 0; align-items: stretch;
+}
+.recap-close .recap li:has(.claim) .dot { grid-row: auto; width: auto; height: auto; font-size: 48px; }
+.recap-close .recap :is(.claim, .desc) {
+  display: block; align-self: center; padding: 28px 22px; text-align: left;
+}
+.recap-close .recap .claim { font-size: 52px; }
+.recap-close .recap .claim:last-child { grid-column: 2 / -1; grid-row: auto; }
+.recap-close .recap .desc { font-size: 34px; }
+.recap-close:not(.alt) .recap li + li { border-top: 2px solid #aaa; }
