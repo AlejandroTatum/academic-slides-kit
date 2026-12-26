@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -143,3 +144,14 @@ def test_the_tests_run_in_parallel_only_with_xdist(repo: Path, stub: dict[str, s
     assert done.returncode == 0, done.stderr
     call = next(line for line in (repo / ".venv/calls").read_text(encoding="utf-8").splitlines() if line.startswith("-m pytest"))
     assert ("-n 4 --dist loadfile" in call) is parallel and ("-n" in call.split()) is parallel
+
+
+@pytest.mark.parametrize("name, text", [("pytest.ini", "[pytest]\naddopts = --collect-only\n"),
+                                        ("conftest.py", "def pytest_collection_modifyitems(items):\n    items.clear()\n")])
+def test_pytest_configuration_outside_the_skill_does_not_reach_the_gate(repo: Path, name: str, text: str) -> None:
+    write(repo / name, text)
+    write(repo / SKILL / "tools/test_it.py", "def test_it():\n    assert False\n")
+    # Run the real pytest with the arguments the script gives it.
+    done = run(repo, "--apply", STUB_PYTEST=f'"{sys.executable}" "$@"')
+    assert done.returncode != 0 and "1 failed" in done.stdout
+    assert not (repo / KEY).exists() and installed(repo) == [None] * 3

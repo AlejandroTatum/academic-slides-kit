@@ -625,6 +625,7 @@ def main(argv: list[str] | None = None) -> int:
         lines = check(args.html[0])
         sys.stdout.write("\n".join(lines) + "\n")
         return 0 if all(passing(line) for line in lines) else 1
+    sys.stdout.reconfigure(errors="backslashreplace")  # a file name may not be valid UTF-8
     passed = True
     with ThreadPoolExecutor(MAX_PARALLEL) as pool:
         for name, lines in zip(args.html, pool.map(check_or_report, args.html)):

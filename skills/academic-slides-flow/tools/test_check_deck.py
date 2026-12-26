@@ -589,6 +589,11 @@ class SeveralDecksTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertEqual(proc.stdout, f"== bad.html\nread: error ValueError\n== b.html\n{self.PASS}")
 
+    def test_a_file_name_that_is_not_utf_8_does_not_hide_the_others(self):
+        proc, _ = run_many({os.fsdecode(b"\xff.html"): DECK_OK, "b.html": DECK_OK}, *self.ARGS)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout, f"== \\udcff.html\n{self.PASS}== b.html\n{self.PASS}")
+
     def test_a_single_deck_prints_no_header(self):
         proc, _ = run_many({"a.html": DECK_OK}, *self.ARGS)
         self.assertEqual(proc.returncode, 0, proc.stderr)

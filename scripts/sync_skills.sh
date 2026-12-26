@@ -91,7 +91,9 @@ else
     PARALLEL=(-n 4 --dist loadfile)
   fi
   echo "==> Running tool tests"
-  PYTHONDONTWRITEBYTECODE=1 "$PY" -m pytest -q -p no:cacheprovider "${PARALLEL[@]}" "$SRC/$SKILL/tools"
+  # No configuration file or conftest.py from outside the skill: the key does not cover them.
+  PYTHONDONTWRITEBYTECODE=1 "$PY" -m pytest -q -p no:cacheprovider -c /dev/null \
+    --rootdir "$SRC/$SKILL" --confcutdir "$SRC/$SKILL" "${PARALLEL[@]}" "$SRC/$SKILL/tools"
   for mode in deck guide; do
     echo "==> Checking $mode fixture"
     "$PY" "$SRC/$SKILL/tools/check_deck.py" "$SRC/$SKILL/examples/$mode/index.html" \
