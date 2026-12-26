@@ -44,7 +44,7 @@ flowchart TB
 
 ## Skill
 
-`sync_skills.sh` corre los controles antes de copiar, incluso sin `--apply`. Si alguno falla, no llega a la copia. Un directorio de destino que no existe se omite con un aviso.
+`sync_skills.sh` corre los controles antes de copiar, incluso sin `--apply`. Si alguno falla, no llega a la copia. Si todos pasan, anota el árbol comprobado en `.venv/sync-verified` y no los repite mientras no cambien la skill, el script, Python, `pytest` ni el navegador. Un directorio de destino que no existe se omite con un aviso.
 
 La copia usa `--delete`: el destino queda como espejo exacto y se pierde cualquier edición hecha ahí. Los pasos están en [publicar y volver atrás](../operations/deploy-and-rollback.md).
 

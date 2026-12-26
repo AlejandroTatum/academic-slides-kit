@@ -33,9 +33,10 @@ Los resultados salen por stdout. Las líneas `warn:` nunca cambian el código de
 | `density: … (max N)` | Demasiados ítems o palabras | Recortar o usar `data-dense` |
 | `overflow: … exceeds page` | Un elemento sale de la página | Achicar o reorganizar |
 | `collision: …` | Contenido sobre el pie, o texto fuera del marco de su figura | Reubicarlo |
+| `read: error …` | Con varios HTML, no se pudo leer ese archivo; los demás se controlan igual | Corregir la ruta y repetir |
 | `overflow: error …` | El navegador falta, falló, tardó más de 30 s o no devolvió el informe | Revisar la instalación y repetir |
 
-Si el archivo HTML o el outline no existe, no hay un mensaje propio: sale un `FileNotFoundError` de Python con código 1.
+Con un solo HTML, si ese archivo no existe no hay un mensaje propio: sale un `FileNotFoundError` de Python con código 1. Lo mismo pasa si no existe el outline.
 
 ## `outline.py`
 

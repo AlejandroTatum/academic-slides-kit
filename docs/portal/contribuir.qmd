@@ -12,9 +12,11 @@ Se aceptan issues y pull requests.
 ## Pruebas
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest
-.venv/bin/python -m pytest -q skills/academic-slides-flow/tools scripts
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist
+.venv/bin/python -m pytest -q -n 4 --dist loadfile skills/academic-slides-flow/tools scripts
 ```
+
+Si no instalás `pytest-xdist`, sacá `-n 4 --dist loadfile`. No uses `-n` sin `--dist loadfile`: tarda más que en serie.
 
 Sin un navegador, las pruebas que lo necesitan se omiten: mirá también la cantidad de `skipped`. Las pull requests solo comprueban este sitio, no las pruebas, así que correlas antes de abrir una.
 

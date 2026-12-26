@@ -39,6 +39,27 @@ def run(html: str, *args: str, files: dict[str, str] | None = None, fake_dom: bo
         return proc, before == after
 
 
+def run_many(decks: dict[str, str | None], *args: str, browser: str | None = None):
+    """One call over several decks, by relative path; None stands for a file that does not exist."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name, html in decks.items():
+            if html is not None:
+                (root / name).write_text(html, encoding="utf-8")
+        env = None
+        if browser:
+            (root / "bin").mkdir()
+            brave = root / "bin" / "brave"
+            brave.write_text(browser, encoding="utf-8")
+            brave.chmod(0o755)
+            env = {**os.environ, "PATH": str(root / "bin") + os.pathsep + os.environ.get("PATH", "")}
+        proc = subprocess.run(
+            [sys.executable, str(TOOL), *decks, *args], text=True, capture_output=True, check=False, cwd=root, env=env
+        )
+        live = root / "live.log"
+        return proc, [int(n) for n in live.read_text().split()] if live.exists() else []
+
+
 GUIDE_OK = """<!DOCTYPE html>
 <html data-mode="guide"><head><style>
 html, body { font-size: 10.5pt; }
@@ -467,7 +488,7 @@ html, body { font-size: 10.5pt; }"""
         self.assertEqual(proc.returncode, 2)
         self.assertEqual(proc.stdout, "")
         self.assertTrue(same)
-        self.assertEqual(proc.stderr, "usage: check_deck.py HTML --mode deck|guide (--expect N | --outline FILE) [--dom] [--max-items N] [--max-words N]\n--dom: checks page-boundary overflow only; not inter-element overlaps, composition, or visual quality\n"
+        self.assertEqual(proc.stderr, "usage: check_deck.py HTML [HTML ...] --mode deck|guide (--expect N | --outline FILE) [--dom] [--max-items N] [--max-words N]\n--dom: checks page-boundary overflow only; not inter-element overlaps, composition, or visual quality\n"
             "--dom in deck mode also fails: content over the .foot strip; text outside its own bordered figure\n"
             "deck density: a data-dense slide may pass 3 items and 30 words, but not 60 words (or --max-words, if higher); purely numeric table and matrix cells are not words\n"
             "deck warnings (exit code unchanged): over 25% data-dense slides, empty titles, a main component on 3+ slides or 2 in a row\n")
@@ -531,6 +552,65 @@ html, body { font-size: 10.5pt; }"""
         self.assertEqual(proc.returncode, 2)
         self.assertIn("usage:", proc.stderr)
         self.assertEqual(proc.stdout, "")
+
+
+class SeveralDecksTests(unittest.TestCase):
+    ARGS = ("--mode", "deck", "--expect", "1")
+    PASS = (
+        "count: pass\nanchors: pass\nfonts: local\nfont-size: pass\n"
+        "density: slide 1 (#s1): 0 items, 3 words\ndensity: pass\noverflow: skipped\n"
+    )
+
+    def test_several_passing_decks_exit_0(self):
+        proc, _ = run_many({"b.html": DECK_OK, "a.html": DECK_OK}, *self.ARGS)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout, f"== b.html\n{self.PASS}== a.html\n{self.PASS}")
+        self.assertEqual(proc.stderr, "")
+
+    def test_one_failing_deck_exits_1_and_keeps_the_order_given(self):
+        proc, _ = run_many({"c.html": DECK_OK, "a.html": deck(FOUR_ITEMS), "b.html": DECK_OK}, *self.ARGS)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        failed = self.PASS.replace("0 items, 3 words", "4 items, 5 words").replace(
+            "density: pass", "density: slide 1 (#s1) has 4 items (max 3)"
+        )
+        self.assertEqual(proc.stdout, f"== c.html\n{self.PASS}== a.html\n{failed}== b.html\n{self.PASS}")
+
+    def test_a_missing_file_does_not_hide_the_others(self):
+        proc, _ = run_many({"a.html": DECK_OK, "gone.html": None, "b.html": DECK_OK}, *self.ARGS)
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(
+            proc.stdout, f"== a.html\n{self.PASS}== gone.html\nread: error FileNotFoundError\n== b.html\n{self.PASS}"
+        )
+        self.assertEqual(proc.stderr, "")
+
+    def test_an_unusable_link_does_not_hide_the_others(self):
+        bad = DECK_OK.replace("<style>", '<link rel="stylesheet" href="a%00.css"><style>')
+        proc, _ = run_many({"bad.html": bad, "b.html": DECK_OK}, *self.ARGS)
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(proc.stdout, f"== bad.html\nread: error ValueError\n== b.html\n{self.PASS}")
+
+    def test_a_single_deck_prints_no_header(self):
+        proc, _ = run_many({"a.html": DECK_OK}, *self.ARGS)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout, self.PASS)
+        proc, _ = run_many({"gone.html": None}, *self.ARGS)
+        self.assertEqual((proc.returncode, proc.stdout), (1, ""))
+        self.assertIn("FileNotFoundError", proc.stderr)
+
+    def test_browsers_run_together_but_never_more_than_4(self):
+        browser = """#!/bin/sh
+mkdir -p live && : > "live/$$"
+ls live | wc -l >> live.log
+sleep 0.3
+rm "live/$$"
+printf '<pre id="check-report">[]</pre>\\n'
+"""
+        proc, live = run_many({f"{n}.html": DECK_OK for n in range(8)}, *self.ARGS, "--dom", browser=browser)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(proc.stdout.count("overflow: pass\n"), 8)
+        self.assertEqual(len(live), 8)
+        self.assertGreater(max(live), 1)
+        self.assertLessEqual(max(live), 4)
 
 
 if __name__ == "__main__":

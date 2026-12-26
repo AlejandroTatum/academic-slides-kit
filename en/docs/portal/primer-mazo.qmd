@@ -9,7 +9,7 @@ title: First deck and installation
 | Every tool | Python 3, without extra packages |
 | PDF and checks with `--dom` | Brave, Chromium or Google Chrome, on the `PATH` |
 | Page thumbnails | Poppler (`pdftoppm`): `poppler-utils` on Debian and Ubuntu, `poppler` on Arch and Homebrew |
-| Installing the skill and running the tests | `pytest`, in a virtual environment, and `rsync` |
+| Installing the skill and running the tests | `pytest`, in a virtual environment, and `rsync`; `pytest-xdist` is optional and runs the tests in parallel |
 
 It has been run on Linux, with Python 3.14 and Chromium. No other systems are recorded as tested.
 
@@ -54,12 +54,12 @@ Open `index.html` in the browser.
 ## Install the skill {#instalar}
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest   # once
-./scripts/sync_skills.sh                                # dry run: shows what would change
-./scripts/sync_skills.sh --apply                        # writes the changes
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist   # once
+./scripts/sync_skills.sh                                             # dry run: shows what would change
+./scripts/sync_skills.sh --apply                                     # writes the changes
 ```
 
-It copies the skill to `~/.claude/skills`, `~/.codex/skills` and `~/.pi/agent/skills`, and skips the folders that do not exist. Before that it runs the tests, the examples and a catalog check, also in the dry run; if anything fails, it copies nothing.
+It copies the skill to `~/.claude/skills`, `~/.codex/skills` and `~/.pi/agent/skills`, and skips the folders that do not exist. Before that it runs the tests, the examples and a catalog check, also in the dry run; if anything fails, it copies nothing. If they already passed and nothing changed, it does not repeat them.
 
 ::: {.callout-warning}
 The installed copies are mirrors: syncing loses whatever you edited or added in them. Edit in `skills/` and sync again.

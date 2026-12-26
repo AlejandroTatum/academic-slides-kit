@@ -12,7 +12,7 @@ status: current
 
 ## Medición con `--dom`
 
-Los controles estáticos ya corrieron cuando empieza este flujo (`check_deck.py:main`). La medición está en `check_deck.py:dom_overflow`.
+Los controles estáticos ya corrieron cuando empieza este flujo (`check_deck.py:check_file`). La medición está en `check_deck.py:dom_overflow`. Con varios HTML, este flujo corre una vez por archivo, hasta 4 a la vez, cada uno con su carpeta temporal y su navegador.
 
 ```mermaid
 sequenceDiagram
@@ -59,7 +59,7 @@ sequenceDiagram
 
 ### Fallas
 
-Todas las fallas de este flujo terminan en código 1, y no hay reintentos. Un error de uso termina antes, con código 2. Si el HTML no existe, Python corta con `FileNotFoundError` y código 1, sin imprimir hallazgos. El detalle está en el [catálogo de errores](../../operations/errors.md).
+Todas las fallas de este flujo terminan en código 1, y no hay reintentos. Un error de uso termina antes, con código 2. Si el HTML no existe, Python corta con `FileNotFoundError` y código 1, sin imprimir hallazgos. Con varios HTML, el que no se puede leer se informa como `read: error` y el tipo de excepción, y los demás se controlan igual. El detalle está en el [catálogo de errores](../../operations/errors.md).
 
 Un código distinto de 0 del navegador no alcanza para fallar: si stdout contiene `check-report`, la herramienta sigue y busca el informe.
 

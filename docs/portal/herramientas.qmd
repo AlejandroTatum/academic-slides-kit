@@ -8,7 +8,7 @@ Están en `skills/academic-slides-flow/tools/`. En los ejemplos, `$SKILL` y `$DE
 |---|---|
 | `outline.py` | Revisa un outline e imprime el plan de tiempos y expositores |
 | `render.sh` | Pasa el HTML a PDF y crea una miniatura por página |
-| `check_deck.py` | Controla un mazo o una guía; nunca modifica el HTML |
+| `check_deck.py` | Controla uno o más mazos o guías, hasta 4 a la vez; nunca modifica el HTML |
 | `speaker_guide.py` | Genera la [guía de expositores](guias.qmd#expositores) |
 | `icons.py` | Busca íconos e imprime el sprite |
 | `build_catalog.py` | Regenera el catálogo |

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -47,8 +48,8 @@ def repo(tmp_path: Path) -> Path:
     return root
 
 
-def run(repo: Path, target: Path, content: Path | None = None, *args: str) -> subprocess.CompletedProcess[str]:
-    env = {**os.environ, "REPORT_CONTENT_ROOT": str(content or repo.parent / "content")}
+def run(repo: Path, target: Path, content: Path | None = None, *args: str, **extra: str) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "REPORT_CONTENT_ROOT": str(content or repo.parent / "content"), **extra}
     return subprocess.run(["bash", str(repo / "scripts" / SCRIPT.name), str(target), *args], cwd=repo, env=env,
                           capture_output=True, text=True, check=False)
 
@@ -62,6 +63,26 @@ def test_exports_the_commit_without_the_private_folders(repo: Path, tmp_path: Pa
     assert (target / PROFILES).parent.is_dir() and not (target / PROFILES).exists()
     assert (target / "README.md").read_text(encoding="utf-8") == "Hola\n"  # the public one, not the private one
     assert "logo.png" in done.stdout  # binary files are listed for a person to look at
+
+
+def test_only_binary_files_are_listed_for_a_person(repo: Path, tmp_path: Path) -> None:
+    commit(repo, "empty.txt", "")
+    (repo / "docs/a b.bin").write_bytes(b"x\x00\n")
+    commit(repo, "docs/sin-salto.md", "Texto")
+    done = run(repo, tmp_path / "out")
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.splitlines()[:-1] == ["Binary files, look at each one:", "./docs/a b.bin", "./logo.png"]
+
+
+def test_the_exit_code_of_the_binary_list_does_not_stop_the_export(repo: Path, tmp_path: Path) -> None:
+    # "grep -L" exits 1 when it lists every file, or, in grep 3.2 to 3.4, when it lists none.
+    shim = tmp_path / "bin/grep"
+    shim.parent.mkdir()
+    shim.write_text(f'#!/bin/sh\n"{shutil.which("grep")}" "$@"\ncode=$?\n[ "$1" != -LI ] || exit 1\nexit $code\n', encoding="utf-8")
+    shim.chmod(0o755)
+    done = run(repo, tmp_path / "out", PATH=f"{shim.parent}{os.pathsep}{os.environ['PATH']}")
+    assert done.returncode == 0, done.stderr
+    assert "./logo.png" in done.stdout and (tmp_path / "out/README.md").is_file()
 
 
 def test_public_files_replace_the_root_ones_and_join_its_folders(repo: Path, tmp_path: Path) -> None:

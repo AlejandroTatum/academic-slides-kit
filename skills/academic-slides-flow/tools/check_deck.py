@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Mechanical checks for an academic-slides-flow deck or study guide.
+"""Mechanical checks for academic-slides-flow decks or study guides.
 
 Does not modify the HTML. Findings go to stdout, one per line. Exit 0 only
 when every check passes. Exit 2 is usage. Exit 1 is a failed check. Lines that
 start with "warn: " (deck mode) ask for a look and never change the exit code.
+Several files are checked together; each group of findings follows "== PATH".
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import sys
 import tempfile
 import unicodedata
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -42,10 +44,11 @@ RULE = re.compile(r"([^{}]+)\{([^{}]*)\}", re.S)
 LENGTH = re.compile(r"(\d*\.?\d+)\s*(px|pt)\b", re.I)
 URL = re.compile(r"url\(\s*['\"]?([^)'\"]+)", re.I)
 USAGE = (
-    "usage: check_deck.py HTML --mode deck|guide (--expect N | --outline FILE) [--dom]"
+    "usage: check_deck.py HTML [HTML ...] --mode deck|guide (--expect N | --outline FILE) [--dom]"
     " [--max-items N] [--max-words N]"
 )
 DOM_SCOPE = "page-boundary overflow only; not inter-element overlaps, composition, or visual quality"
+MAX_PARALLEL = 4
 MAX_ITEMS = 3
 MAX_WORDS = 30
 MAX_DENSE_WORDS = 60
@@ -554,40 +557,7 @@ def passing(line: str) -> bool:
     }
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="check_deck.py", usage=USAGE, add_help=False)
-    parser.add_argument("html")
-    parser.add_argument("--mode", choices=("deck", "guide"))
-    parser.add_argument("--expect", type=int)
-    parser.add_argument("--outline")
-    parser.add_argument("--dom", action="store_true")
-    parser.add_argument("--max-items")
-    parser.add_argument("--max-words")
-    parser.add_argument("-h", "--help", action="store_true")
-    args = parser.parse_args(argv)
-    if args.help or not args.mode or (args.expect is None and not args.outline) or not args.html:
-        print(USAGE, file=sys.stderr)
-        if args.help:
-            print(f"--dom: checks {DOM_SCOPE}\n{DECK_HELP}", file=sys.stderr)
-        return 2
-    limits_given = args.max_items is not None or args.max_words is not None
-    if limits_given and args.mode != "deck":
-        print(USAGE, file=sys.stderr)
-        return 2
-    try:
-        max_items = positive(args.max_items) if args.max_items is not None else MAX_ITEMS
-        max_words = positive(args.max_words) if args.max_words is not None else MAX_WORDS
-    except ValueError:
-        print(USAGE, file=sys.stderr)
-        return 2
-    html_path = Path(args.html)
-    expected = args.expect
-    if args.outline:
-        outlined = outline_count(Path(args.outline))
-        if expected is not None and expected != outlined:
-            print(USAGE, file=sys.stderr)
-            return 2
-        expected = outlined
+def check_file(html_path: Path, args: argparse.Namespace, expected: int, max_items: int, max_words: int) -> list[str]:
     html = html_path.read_text(encoding="utf-8")
     doc = Collected()
     doc.feed(html)
@@ -605,8 +575,62 @@ def main(argv: list[str] | None = None) -> int:
         lines.extend(dom_overflow(html_path, args.mode))
     else:
         lines.append("overflow: skipped")
-    sys.stdout.write("\n".join(lines) + "\n")
-    return 0 if all(passing(line) for line in lines) else 1
+    return lines
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="check_deck.py", usage=USAGE, add_help=False)
+    parser.add_argument("html", nargs="+")
+    parser.add_argument("--mode", choices=("deck", "guide"))
+    parser.add_argument("--expect", type=int)
+    parser.add_argument("--outline")
+    parser.add_argument("--dom", action="store_true")
+    parser.add_argument("--max-items")
+    parser.add_argument("--max-words")
+    parser.add_argument("-h", "--help", action="store_true")
+    args = parser.parse_args(argv)
+    if args.help or not args.mode or (args.expect is None and not args.outline) or not all(args.html):
+        print(USAGE, file=sys.stderr)
+        if args.help:
+            print(f"--dom: checks {DOM_SCOPE}\n{DECK_HELP}", file=sys.stderr)
+        return 2
+    limits_given = args.max_items is not None or args.max_words is not None
+    if limits_given and args.mode != "deck":
+        print(USAGE, file=sys.stderr)
+        return 2
+    try:
+        max_items = positive(args.max_items) if args.max_items is not None else MAX_ITEMS
+        max_words = positive(args.max_words) if args.max_words is not None else MAX_WORDS
+    except ValueError:
+        print(USAGE, file=sys.stderr)
+        return 2
+    expected = args.expect
+    if args.outline:
+        outlined = outline_count(Path(args.outline))
+        if expected is not None and expected != outlined:
+            print(USAGE, file=sys.stderr)
+            return 2
+        expected = outlined
+
+    def check(name: str) -> list[str]:
+        return check_file(Path(name), args, expected, max_items, max_words)
+
+    def check_or_report(name: str) -> list[str]:
+        try:
+            return check(name)
+        except (OSError, ValueError) as exc:  # one unreadable file must not hide the others
+            return [f"read: error {exc.__class__.__name__}"]
+
+    if len(args.html) == 1:
+        lines = check(args.html[0])
+        sys.stdout.write("\n".join(lines) + "\n")
+        return 0 if all(passing(line) for line in lines) else 1
+    passed = True
+    with ThreadPoolExecutor(MAX_PARALLEL) as pool:
+        for name, lines in zip(args.html, pool.map(check_or_report, args.html)):
+            sys.stdout.write("\n".join([f"== {name}", *lines]) + "\n")
+            passed = passed and all(passing(line) for line in lines)
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":

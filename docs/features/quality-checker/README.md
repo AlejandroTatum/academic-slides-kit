@@ -12,7 +12,7 @@ status: current
 
 # Control de calidad
 
-`check_deck.py` aplica controles mecánicos al HTML de un mazo o una guía e imprime un hallazgo por línea. No modifica el HTML. `SKILL.md` exige correrlo antes de mostrar el trabajo, y `references/flow.md` pide código 0 antes de mostrar el PDF.
+`check_deck.py` aplica controles mecánicos al HTML de uno o más mazos o guías e imprime un hallazgo por línea. No modifica el HTML. `SKILL.md` exige correrlo antes de mostrar el trabajo, y `references/flow.md` pide código 0 antes de mostrar el PDF.
 
 Pasar el control no es una aprobación: el gate 2 sigue siendo una revisión humana.
 
@@ -22,19 +22,21 @@ Pasar el control no es una aprobación: el gate 2 sigue siendo una revisión hum
 flowchart LR
     html["HTML"] --> main["main"]
     outline["outline.txt"] --> ocount["outline_count"] --> main
-    main --> collected["Collected"]
+    main -->|"cada HTML"| check["check_file"]
+    check --> collected["Collected"]
     collected --> anchors["anchor_lines"]
     collected --> sheets["local_sheets"]
     sheets --> fonts["font_lines"]
     sheets --> sizes["font_findings"]
-    main -->|"modo deck"| density["density_lines"]
-    main -->|"modo deck"| warn["warning_lines"]
-    main -->|"--dom"| dom["dom_overflow"]
+    check -->|"modo deck"| density["density_lines"]
+    check -->|"modo deck"| warn["warning_lines"]
+    check -->|"--dom"| dom["dom_overflow"]
     dom --> browser["Navegador headless"]
 ```
 
 | Componente | Responsabilidad |
 |---|---|
+| `check_file` | Corre todos los controles sobre un HTML y devuelve sus líneas |
 | `Collected` | Junta ids, enlaces, estilos y la cantidad de `.slide` y `.page` |
 | `Density` | Cuenta ítems y palabras, y detecta título y componente principal por diapositiva |
 | `local_sheets` | Lee los estilos incluidos y las hojas locales enlazadas |
@@ -61,6 +63,8 @@ Todos están en `tools/check_deck.py`, relativo a `skills/academic-slides-flow/`
 
 Detalles que cambian el resultado:
 
+- Con varios HTML, `--mode`, el conteo y los límites valen para todos. Se controlan hasta 4 a la vez (`MAX_PARALLEL`) y los resultados salen en el orden dado, cada grupo después de una línea `== RUTA`. El código es 0 solo si todos pasan.
+- Con un solo HTML no hay línea `== RUTA`.
 - `--max-items` y `--max-words` reemplazan los límites normales. Solo valen en modo deck.
 - Un ítem es un `<li>` o un elemento `.item`. No cuentan las notas, el kicker, el pie, el código ni los SVG (`DENSITY_SKIP_CLASSES`, `DENSITY_SKIP_TAGS`).
 - Un número solo en una celda de tabla o matriz no cuenta como palabra (`NUMBER`). Fuera de una celda, sí.

@@ -73,7 +73,9 @@ if [[ -n "$found" ]]; then
   exit 1
 fi
 echo "Binary files, look at each one:"
-find . -type f -exec sh -c 'grep -qI "" "$1" || { [ -s "$1" ] && echo "$1"; }' _ {} \; | sort
+# One grep for many files: -L lists those where -I finds no text; empty files are not binary.
+# Its exit 1 only says how many it listed, and which case gives it depends on the grep version.
+find . -type f -size +0 -exec sh -c 'grep -LI "" "$@" || [ $? -eq 1 ]' _ {} + | sort
 cd - >/dev/null
 mkdir -p "$(dirname "$target")"
 cp -r "$work/tree" "$target"

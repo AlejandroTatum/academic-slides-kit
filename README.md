@@ -13,7 +13,7 @@ El kit resuelve el diseño, los tiempos y los controles mecánicos. Lo que dicen
 - Python 3, sin paquetes adicionales.
 - Brave, Chromium o Google Chrome, para el PDF y los controles de desborde.
 - Poppler (`pdftoppm`), para las miniaturas: `poppler-utils` en Debian y Ubuntu, `poppler` en Arch y Homebrew.
-- `pytest` y `rsync`, solo para instalar la skill.
+- `pytest` y `rsync`, solo para instalar la skill. `pytest-xdist` es opcional: corre las pruebas en paralelo.
 
 Se probó en Linux, con Python 3.14 y Chromium.
 
@@ -38,9 +38,9 @@ Abrí `index.html` en el navegador para presentar; al lado queda `index.pdf`. Pa
 ## Instalar la skill
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest   # una sola vez
-./scripts/sync_skills.sh                                # simulación
-./scripts/sync_skills.sh --apply                        # escribe los cambios
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist   # una sola vez
+./scripts/sync_skills.sh                                             # simulación
+./scripts/sync_skills.sh --apply                                     # escribe los cambios
 ```
 
 Copia la skill a `~/.claude/skills`, `~/.codex/skills` y `~/.pi/agent/skills`; omite las carpetas que no existen y reemplaza lo que hayas editado en esas copias. Después pedile a tu agente un mazo o una guía: te va a consultar dos veces, por el outline y por el PDF.

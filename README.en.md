@@ -13,7 +13,7 @@ The kit takes care of the layout, the timing and the mechanical checks. What the
 - Python 3, without extra packages.
 - Brave, Chromium or Google Chrome, for the PDF and the overflow checks.
 - Poppler (`pdftoppm`), for the thumbnails: `poppler-utils` on Debian and Ubuntu, `poppler` on Arch and Homebrew.
-- `pytest` and `rsync`, only to install the skill.
+- `pytest` and `rsync`, only to install the skill. `pytest-xdist` is optional: it runs the tests in parallel.
 
 It has been run on Linux, with Python 3.14 and Chromium.
 
@@ -38,9 +38,9 @@ Open `index.html` in the browser to present; `index.pdf` is beside it. For a com
 ## Install the skill
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest   # once
-./scripts/sync_skills.sh                                # dry run
-./scripts/sync_skills.sh --apply                        # writes the changes
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist   # once
+./scripts/sync_skills.sh                                             # dry run
+./scripts/sync_skills.sh --apply                                     # writes the changes
 ```
 
 It copies the skill to `~/.claude/skills`, `~/.codex/skills` and `~/.pi/agent/skills`; it skips the folders that do not exist and replaces whatever you edited in those copies. Then ask your agent for a deck or a guide: it will consult you twice, on the outline and on the PDF.

@@ -47,7 +47,7 @@ any language.
 | Every tool | Python 3, without extra packages |
 | PDF and `--dom` checks | Brave, Chromium or Google Chrome, on the `PATH` |
 | Page thumbnails | Poppler (`pdftoppm`): `poppler-utils` on Debian and Ubuntu, `poppler` on Arch and Homebrew |
-| Tests and `sync_skills.sh` | `pytest`, in a virtual environment |
+| Tests and `sync_skills.sh` | `pytest`, in a virtual environment; `pytest-xdist` is optional and runs them in parallel |
 | `sync_skills.sh` | `rsync` |
 
 It has been run on Linux with Python 3.14 and Chromium. No other versions or systems are recorded as tested.
@@ -93,14 +93,17 @@ For a complete talk of six slides, open `skills/academic-slides-flow/examples/de
 ## Install the skill
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest   # once
-./scripts/sync_skills.sh                                # dry run: shows what would change
-./scripts/sync_skills.sh --apply                        # writes the changes
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist   # once
+./scripts/sync_skills.sh                                             # dry run: shows what would change
+./scripts/sync_skills.sh --apply                                     # writes the changes
 ```
 
 - It copies the skill to `~/.claude/skills`, `~/.codex/skills` and `~/.pi/agent/skills`, and skips the ones that do not
   exist.
 - It runs the tests, the examples and a catalog check first, also in the dry run, and copies nothing if one fails.
+- When all of them pass, it records that in `.venv/sync-verified` and skips them while the skill, the script, Python,
+  `pytest` and the browser stay the same, so `--apply` right after a dry run only copies. Delete that file to run them
+  again.
 - The installed copies are mirrors: a file edited there is overwritten, and a file that is not in this repository is
   deleted. Edit in `skills/`, then sync.
 
@@ -275,7 +278,7 @@ In `skills/academic-slides-flow/tools/`:
 | --- | --- |
 | `outline.py` | checks an outline and prints the time and speaker plan |
 | `render.sh` | HTML to PDF, and a thumbnail per page |
-| `check_deck.py` | checks a deck or guide; it never changes the HTML |
+| `check_deck.py` | checks one or more decks or guides, 4 at a time; it never changes the HTML |
 | `speaker_guide.py` | speaker guide from a deck and its outline |
 | `icons.py` | finds icons and prints the sprite |
 | `build_catalog.py` | regenerates the catalog |
@@ -297,9 +300,13 @@ back are in [docs/operations/deploy-and-rollback.md](docs/operations/deploy-and-
 ## Tests
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest
-.venv/bin/python -m pytest -q skills/academic-slides-flow/tools scripts
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist
+.venv/bin/python -m pytest -q -n 4 --dist loadfile skills/academic-slides-flow/tools scripts
 ```
+
+`pytest-xdist` is optional: without it, leave out `-n 4 --dist loadfile`, and `sync_skills.sh` runs the tests one by one.
+Keep `--dist loadfile` with `-n`: without it each worker repeats the browser renders and the run is slower than a serial
+one.
 
 Tests that need a browser are skipped when there is none: look at the `skipped` count too. No continuous
 integration runs them, so run them before opening a pull request.

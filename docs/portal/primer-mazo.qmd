@@ -9,7 +9,7 @@ title: Primer mazo e instalación
 | Todas las herramientas | Python 3, sin paquetes adicionales |
 | PDF y control con `--dom` | Brave, Chromium o Google Chrome, en el `PATH` |
 | Miniaturas de las páginas | Poppler (`pdftoppm`): `poppler-utils` en Debian y Ubuntu, `poppler` en Arch y Homebrew |
-| Instalar la skill y correr las pruebas | `pytest`, en un entorno virtual, y `rsync` |
+| Instalar la skill y correr las pruebas | `pytest`, en un entorno virtual, y `rsync`; `pytest-xdist` es opcional y corre las pruebas en paralelo |
 
 Se probó en Linux, con Python 3.14 y Chromium. No hay registro de pruebas en otros sistemas.
 
@@ -54,12 +54,12 @@ Abrí `index.html` en el navegador.
 ## Instalar la skill {#instalar}
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest   # una sola vez
-./scripts/sync_skills.sh                                # simulación: muestra qué cambiaría
-./scripts/sync_skills.sh --apply                        # escribe los cambios
+python3 -m venv .venv && .venv/bin/pip install pytest pytest-xdist   # una sola vez
+./scripts/sync_skills.sh                                             # simulación: muestra qué cambiaría
+./scripts/sync_skills.sh --apply                                     # escribe los cambios
 ```
 
-Copia la skill a `~/.claude/skills`, `~/.codex/skills` y `~/.pi/agent/skills`, y omite las carpetas que no existen. Antes corre las pruebas, los ejemplos y un control del catálogo, incluso en la simulación; si algo falla, no copia nada.
+Copia la skill a `~/.claude/skills`, `~/.codex/skills` y `~/.pi/agent/skills`, y omite las carpetas que no existen. Antes corre las pruebas, los ejemplos y un control del catálogo, incluso en la simulación; si algo falla, no copia nada. Si ya pasaron y nada cambió, no los repite.
 
 ::: {.callout-warning}
 Las copias instaladas son espejos: al sincronizar se pierde lo que hayas editado o agregado en ellas. Editá en `skills/` y volvé a sincronizar.

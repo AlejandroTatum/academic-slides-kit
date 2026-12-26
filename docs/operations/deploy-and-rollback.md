@@ -28,10 +28,12 @@ sequenceDiagram
     participant T as tools/
     participant R as Directorios de destino
     P->>S: --apply
-    S->>T: pytest
-    S->>T: check_deck.py sobre los ejemplos deck y guide
-    S->>T: outline.py y check_deck.py sobre la guía de expositores
-    S->>T: speaker_guide.py y build_catalog.py en rutas temporales
+    opt este árbol todavía no pasó los controles
+        S->>T: pytest
+        S->>T: check_deck.py sobre los ejemplos deck y guide
+        S->>T: outline.py y check_deck.py sobre la guía de expositores
+        S->>T: speaker_guide.py y build_catalog.py en rutas temporales
+    end
     alt falla un control o hay un archivo generado desactualizado
         S-->>P: error, sin copiar nada
     else todo pasa
@@ -41,6 +43,14 @@ sequenceDiagram
         S-->>P: lista de cambios
     end
 ```
+
+Cuando todos los controles pasan, el script lo anota en `.venv/sync-verified`. Si nada cambió desde entonces, avisa `Checks skipped` y va directo a la copia: por eso `--apply` después de la simulación tarda alrededor de un segundo. Para forzar los controles, borrá ese archivo:
+
+```bash
+rm .venv/sync-verified
+```
+
+Cualquier cambio en los archivos de la skill (también los que git no sigue), en el script o en las versiones de Python, `pytest` o el navegador los vuelve a correr. Las fuentes del sistema no cuentan: si las cambiás, borrá el archivo.
 
 El script copia el árbol de trabajo tal como está, no el último commit. Revisá `git status` antes de aplicar.
 
